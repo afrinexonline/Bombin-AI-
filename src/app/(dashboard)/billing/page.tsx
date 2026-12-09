@@ -1,6 +1,6 @@
 "use client";
 
-import { CreditCard, Check, Sparkles, Zap, Receipt } from "lucide-react";
+import { CreditCard, Check, Zap, Receipt } from "lucide-react";
 import EmptyState from "../../components/EmptyState";
 
 // Real invoices arrive with payments (later milestone). Never show fake ones.
@@ -54,7 +54,7 @@ export default function BillingPage() {
       {/* Page Header */}
       <div className="flex items-center gap-3 animate-fade-up">
         <div
-          className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan/15 to-purple-light/15 flex items-center justify-center"
+          className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan/15 to-navy/15 flex items-center justify-center"
           style={{ border: "1px solid var(--border-card)" }}
         >
           <CreditCard className="w-5 h-5 text-cyan" />
@@ -73,7 +73,7 @@ export default function BillingPage() {
       <div className="glass-card p-5 animate-fade-up delay-1">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan to-purple-light flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan to-navy flex items-center justify-center">
               <Zap className="w-4.5 h-4.5 text-white" />
             </div>
             <div>
@@ -109,7 +109,7 @@ export default function BillingPage() {
             {plan.highlight && (
               <div
                 className="absolute top-0 right-0 px-3 py-1 text-[10px] font-semibold text-white rounded-bl-lg"
-                style={{ background: "linear-gradient(135deg, #00C9FF, #7B2FBE)" }}
+                style={{ background: "linear-gradient(135deg, #01C4FA 0%, #0E7FC0 50%, #233067 100%)" }}
               >
                 Most Popular
               </div>

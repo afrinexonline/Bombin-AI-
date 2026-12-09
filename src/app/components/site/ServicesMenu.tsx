@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal, flushSync } from "react-dom";
 import Link from "next/link";
-import { Bot, Camera, ChevronDown, Globe, Megaphone, Menu, MessageCircle, Music, X, type LucideIcon } from "lucide-react";
+import { Camera, ChevronDown, Globe, Megaphone, Menu, MessageCircle, Music, X, type LucideIcon } from "lucide-react";
+import { Dove } from "../icons/DoveIcons";
 import WaitlistDialog from "./WaitlistDialog";
 import type { WaitlistChoice } from "../../lib/waitlist";
 
@@ -18,7 +19,7 @@ import type { WaitlistChoice } from "../../lib/waitlist";
 export interface ServiceLink {
   label: string;
   description: string;
-  icon: LucideIcon;
+  icon: LucideIcon | typeof Dove;
   href?: string;
   soon?: boolean;
   /** Coming-soon items open the waitlist pop-up with this choice. */
@@ -31,7 +32,7 @@ export const SERVICE_LINKS: ServiceLink[] = [
   { label: "TikTok Assistant", description: "Turn TikTok interest into sales.", icon: Music, soon: true, waitlist: "tiktok" },
   { label: "Website Development", description: "Fast, beautiful websites that sell.", icon: Globe, href: "/services/website-development" },
   { label: "AI Marketing", description: "Content, SEO and ads that bring buyers.", icon: Megaphone, href: "/services/ai-marketing" },
-  { label: "AI Automation", description: "AI agents that do the busywork.", icon: Bot, href: "/services/ai-automation" },
+  { label: "AI Automation", description: "AI agents that do the busywork.", icon: Dove, href: "/services/ai-automation" },
 ];
 
 type Tone = "dark" | "auto";

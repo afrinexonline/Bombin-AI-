@@ -177,8 +177,8 @@ export default function OnboardingPage() {
           <button
             onClick={prevStep}
             disabled={isSyncing}
-            className="glass-pill px-5 py-2.5 text-sm font-medium flex items-center gap-2 transition-all hover:scale-105 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-            style={{ color: "var(--text-secondary)" }}
+            style={{ touchAction: "manipulation" }}
+            className="glass-pill btn-back pointer-events-auto relative z-30 touch-action-manipulation px-5 py-2.5 text-sm font-medium flex items-center gap-2 transition-all hover:scale-105 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed text-[var(--text-secondary)] light:font-semibold light:text-[#233067]"
           >
             <ArrowLeft size={16} />
             Back

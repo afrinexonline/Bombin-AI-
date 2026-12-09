@@ -48,8 +48,8 @@ const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?:
       style={{ background: "var(--bg-card)", border: "1px solid var(--border-card)" }}
     >
       <p className="font-medium mb-1" style={{ color: "var(--text-primary)" }}>{label}</p>
-      <p style={{ color: "#00C9FF" }}>Sales: ₦{payload[0].value.toLocaleString()}</p>
-      {payload[1] && <p style={{ color: "#7B2FBE" }}>Deals: {payload[1].value}</p>}
+      <p style={{ color: "#01C4FA" }}>Sales: ₦{payload[0].value.toLocaleString()}</p>
+      {payload[1] && <p style={{ color: "#0E7FC0" }}>Deals: {payload[1].value}</p>}
     </div>
   );
 };
@@ -76,7 +76,7 @@ export default function AnalyticsSection() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div className="flex items-center gap-3">
             <div
-              className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan/15 to-purple-light/15 flex items-center justify-center"
+              className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan/15 to-navy/15 flex items-center justify-center"
               style={{ border: "1px solid var(--border-card)" }}
             >
               <BarChart3 className="w-4.5 h-4.5 text-cyan" />
@@ -148,12 +148,12 @@ export default function AnalyticsSection() {
               <AreaChart data={data} margin={{ top: 5, right: 5, bottom: 5, left: -15 }}>
                 <defs>
                   <linearGradient id="salesGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#00C9FF" stopOpacity={0.25} />
-                    <stop offset="100%" stopColor="#00C9FF" stopOpacity={0} />
+                    <stop offset="0%" stopColor="#01C4FA" stopOpacity={0.25} />
+                    <stop offset="100%" stopColor="#01C4FA" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="dealsGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#7B2FBE" stopOpacity={0.2} />
-                    <stop offset="100%" stopColor="#7B2FBE" stopOpacity={0} />
+                    <stop offset="0%" stopColor="#0E7FC0" stopOpacity={0.2} />
+                    <stop offset="100%" stopColor="#0E7FC0" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -163,7 +163,7 @@ export default function AnalyticsSection() {
                 <Area
                   type="monotone"
                   dataKey="sales"
-                  stroke="#00C9FF"
+                  stroke="#01C4FA"
                   strokeWidth={2}
                   fill="url(#salesGradient)"
                   animationDuration={800}
@@ -171,7 +171,7 @@ export default function AnalyticsSection() {
                 <Area
                   type="monotone"
                   dataKey="deals"
-                  stroke="#7B2FBE"
+                  stroke="#0E7FC0"
                   strokeWidth={2}
                   fill="url(#dealsGradient)"
                   animationDuration={1000}
@@ -181,12 +181,12 @@ export default function AnalyticsSection() {
               <BarChart data={data} margin={{ top: 5, right: 5, bottom: 5, left: -15 }}>
                 <defs>
                   <linearGradient id="barSalesGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#00C9FF" stopOpacity={0.9} />
-                    <stop offset="100%" stopColor="#00C9FF" stopOpacity={0.4} />
+                    <stop offset="0%" stopColor="#01C4FA" stopOpacity={0.9} />
+                    <stop offset="100%" stopColor="#01C4FA" stopOpacity={0.4} />
                   </linearGradient>
                   <linearGradient id="barDealsGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#7B2FBE" stopOpacity={0.9} />
-                    <stop offset="100%" stopColor="#7B2FBE" stopOpacity={0.4} />
+                    <stop offset="0%" stopColor="#0E7FC0" stopOpacity={0.9} />
+                    <stop offset="100%" stopColor="#0E7FC0" stopOpacity={0.4} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -205,7 +205,7 @@ export default function AnalyticsSection() {
       <div className="lg:col-span-4 glass-card p-5" id="closing-categories">
         <div className="flex items-center gap-3 mb-5">
           <div
-            className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan/15 to-purple-light/15 flex items-center justify-center"
+            className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan/15 to-navy/15 flex items-center justify-center"
             style={{ border: "1px solid var(--border-card)" }}
           >
             <PieChartIcon className="w-4.5 h-4.5 text-cyan" />

@@ -86,7 +86,7 @@ export default function WhatsAppModal({ isOpen, onClose }: WhatsAppModalProps) {
             <p className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
               WhatsApp connection coming soon
             </p>
-            <p className="text-xs text-white/50 leading-relaxed max-w-[320px] mx-auto">
+            <p className="text-xs text-white/50 light:text-[#4E566E] leading-relaxed max-w-[320px] mx-auto">
               We&apos;re still building the secure link to WhatsApp. When it&apos;s ready you&apos;ll scan a QR code here to connect your business number.
             </p>
           </div>
@@ -108,7 +108,7 @@ export default function WhatsAppModal({ isOpen, onClose }: WhatsAppModalProps) {
           {/* Close Action Button */}
           <button
             onClick={onClose}
-            className="w-full py-2.5 px-4 rounded-xl text-xs font-medium border border-white/10 hover:bg-white/[0.08] transition-all cursor-pointer pointer-events-auto text-white/70 hover:text-white"
+            className="w-full py-2.5 px-4 rounded-xl text-xs font-medium border border-white/10 hover:bg-white/[0.08] transition-all cursor-pointer pointer-events-auto text-white/70 hover:text-white light:border-[#233067]/25 light:text-[#233067] light:hover:bg-[#233067]/[0.06] light:hover:text-[#121833]"
           >
             Close
           </button>

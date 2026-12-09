@@ -1,13 +1,13 @@
 "use client";
 
 import {
-  Sparkles,
   Image as ImageIcon,
   Send,
   Camera,
   MessageSquare,
   HelpCircle,
 } from "lucide-react";
+import { Dove } from "./icons/DoveIcons";
 import { useState } from "react";
 
 /*
@@ -36,8 +36,8 @@ export default function HybridAssistant() {
       {/* Header */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan/15 to-purple-light/15 border flex items-center justify-center" style={{ borderColor: "var(--border-card)" }}>
-            <Sparkles className="w-4.5 h-4.5 text-cyan" />
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan/15 to-navy/15 border flex items-center justify-center" style={{ borderColor: "var(--border-card)" }}>
+            <Dove className="w-4.5 h-4.5 text-cyan" />
           </div>
           <div>
             <h2 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>

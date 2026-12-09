@@ -31,8 +31,8 @@ export default function StepStoreConfig() {
         <div
           className="w-10 h-10 rounded-xl flex items-center justify-center"
           style={{
-            background: "rgba(0, 201, 255, 0.1)",
-            border: "1px solid rgba(0, 201, 255, 0.15)",
+            background: "rgba(1, 196, 250, 0.1)",
+            border: "1px solid rgba(1, 196, 250, 0.15)",
           }}
         >
           <Store size={18} className="text-cyan" />

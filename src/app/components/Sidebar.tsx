@@ -3,12 +3,12 @@
 import {
   Home,
   Zap,
-  Brain,
   BarChart3,
   CreditCard,
   User,
   MessageSquare,
 } from "lucide-react";
+import { DoveBrain } from "./icons/DoveIcons";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -16,7 +16,7 @@ import { usePathname } from "next/navigation";
 const navItems = [
   { icon: Home, label: "Home", id: "home", href: "/dashboard" },
   { icon: Zap, label: "Momentum", id: "momentum", href: "/momentum" },
-  { icon: Brain, label: "AI Training", id: "training", href: "/training" },
+  { icon: DoveBrain, label: "AI Training", id: "training", href: "/training" },
   { icon: BarChart3, label: "Analytics", id: "analytics", href: "/analytics" },
   { icon: CreditCard, label: "Billing", id: "billing", href: "/billing" },
   { icon: User, label: "Profile", id: "profile", href: "/profile" },

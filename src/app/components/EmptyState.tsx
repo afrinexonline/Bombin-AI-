@@ -21,7 +21,7 @@ export default function EmptyState({
       style={{ borderColor: "var(--border-card)" }}
     >
       <div
-        className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan/10 to-purple-light/10 flex items-center justify-center"
+        className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan/10 to-navy/10 flex items-center justify-center"
         style={{ border: "1px solid var(--border-card)" }}
       >
         <Icon className="w-5 h-5 text-cyan/70" />

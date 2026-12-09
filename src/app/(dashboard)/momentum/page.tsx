@@ -18,7 +18,7 @@ export default function MomentumPage() {
       <div className="flex items-center justify-between animate-fade-up">
         <div className="flex items-center gap-3">
           <div
-            className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan/15 to-purple-light/15 flex items-center justify-center"
+            className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan/15 to-navy/15 flex items-center justify-center"
             style={{ border: "1px solid var(--border-card)" }}
           >
             <Zap className="w-5 h-5 text-cyan" />

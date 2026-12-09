@@ -128,7 +128,7 @@ export default function StepPayoutConfig() {
         
         {/* Honest note: there is no real bank check yet */}
         <p className="flex items-start gap-1.5 mt-2 text-[11px] leading-relaxed" style={{ color: "var(--text-muted)" }}>
-          <Info size={13} className="shrink-0 mt-[1px] text-blue-400" />
+          <Info size={13} className="shrink-0 mt-[1px] text-[#01C4FA]" />
           We save your account name and number exactly as you type them. Checking them with your bank is coming later, so please double-check they are correct.
         </p>
       </div>
@@ -145,10 +145,10 @@ export default function StepPayoutConfig() {
           className="glass-input w-full px-4 py-3 text-sm cursor-pointer flex justify-between items-center"
           onClick={() => setIsBankOpen(!isBankOpen)}
         >
-          <span className={data.bankName ? "text-white" : "text-gray-400"}>
+          <span className={data.bankName ? "text-white light:text-[#121833]" : "text-gray-400 light:text-[#5A6179]"}>
             {data.bankName || "Select your bank"}
           </span>
-          <ChevronDown size={16} className={`transition-transform text-gray-400 ${isBankOpen ? "rotate-180" : ""}`} />
+          <ChevronDown size={16} className={`transition-transform text-gray-400 light:text-[#5A6179] ${isBankOpen ? "rotate-180" : ""}`} />
         </div>
 
         {isBankOpen && (

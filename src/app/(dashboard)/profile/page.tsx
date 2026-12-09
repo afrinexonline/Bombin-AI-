@@ -29,8 +29,8 @@ export default function ProfilePage() {
           <div
             className="w-9 h-9 rounded-xl flex items-center justify-center"
             style={{
-              background: "linear-gradient(135deg, rgba(0,201,255,0.15), rgba(123,47,190,0.15))",
-              border: "1px solid rgba(0,201,255,0.2)",
+              background: "linear-gradient(135deg, rgba(1, 196, 250, 0.15), rgba(35, 48, 103, 0.15))",
+              border: "1px solid rgba(1, 196, 250, 0.2)",
             }}
           >
             <User className="w-4.5 h-4.5 text-cyan" />
@@ -51,9 +51,9 @@ export default function ProfilePage() {
         <div
           className="w-[72px] h-[72px] rounded-full flex items-center justify-center text-2xl font-bold tracking-wide"
           style={{
-            background: "linear-gradient(135deg, #00C9FF, #7B2FBE)",
+            background: "linear-gradient(135deg, #01C4FA 0%, #0E7FC0 50%, #233067 100%)",
             color: "white",
-            boxShadow: "0 0 30px rgba(0,201,255,0.25), 0 0 60px rgba(123,47,190,0.15)",
+            boxShadow: "0 0 30px rgba(1, 196, 250, 0.25), 0 0 60px rgba(35, 48, 103, 0.15)",
           }}
         >
           {initials}
@@ -118,7 +118,7 @@ export default function ProfilePage() {
             <Edit3 className="w-3.5 h-3.5" />
           </button>
           <div className="flex items-center gap-2 mb-5">
-            <Mic className="w-4 h-4 text-purple-light" />
+            <Mic className="w-4 h-4 text-cyan" />
             <h3 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
               Voice Settings
             </h3>
@@ -143,7 +143,7 @@ export default function ProfilePage() {
             <Edit3 className="w-3.5 h-3.5" />
           </button>
           <div className="flex items-center gap-2 mb-5">
-            <Landmark className="w-4 h-4 text-success" />
+            <Landmark className="w-4 h-4 text-cyan" />
             <h3 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
               Financial Details
             </h3>
@@ -209,7 +209,7 @@ export default function ProfilePage() {
             <Edit3 className="w-3.5 h-3.5" />
           </button>
           <div className="flex items-center gap-2 mb-5">
-            <Mail className="w-4 h-4 text-warning" />
+            <Mail className="w-4 h-4 text-cyan" />
             <h3 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
               Contact
             </h3>

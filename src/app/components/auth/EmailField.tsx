@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AlertCircle, CheckCircle2, Loader2, Sparkles } from "lucide-react";
+import { AlertCircle, CheckCircle2, Lightbulb, Loader2 } from "lucide-react";
 import {
   EMAIL_PROBLEM_TEXT,
   emailDomain,
@@ -124,7 +124,7 @@ export default function EmailField({
 
   const inputClass = dark
     ? "w-full bg-white/[0.05] border backdrop-blur-xl rounded-xl pl-4 pr-10 py-3 text-sm text-white placeholder-white/20 focus:outline-none transition-colors " +
-      (hasError ? "border-rose-400/60 focus:border-rose-400/80" : "border-white/10 focus:border-[#00C9FF]/50")
+      (hasError ? "border-rose-400/60 focus:border-rose-400/80" : "border-white/10 focus:border-[#01C4FA]/50")
     : `${authInput} pr-10 ${hasError ? "!border-rose-400/60" : ""}`;
 
   const messageId = `${id}-help`;
@@ -178,7 +178,7 @@ export default function EmailField({
               dark ? "" : "light:border-[#233067]/15 light:bg-[#233067]/[0.05] light:text-[#233067]/80"
             }`}
           >
-            <Sparkles className={`h-3.5 w-3.5 shrink-0 text-[#01C4FA] ${dark ? "" : "light:text-[#233067]"}`} />
+            <Lightbulb className={`h-3.5 w-3.5 shrink-0 text-[#01C4FA] ${dark ? "" : "light:text-[#233067]"}`} />
             <span className="min-w-0 break-all">
               Did you mean{" "}
               <strong className={`font-semibold text-white ${dark ? "" : "light:text-[#233067]"}`}>{suggestion}</strong>?

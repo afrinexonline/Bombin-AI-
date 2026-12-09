@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { ArrowDown, Clock, MessageCircle, Sparkles } from "lucide-react";
+import { ArrowDown, Clock, MessageCircle } from "lucide-react";
+import { DoveSpark } from "../icons/DoveIcons";
 import SiteHeader from "../site/SiteHeader";
 import CalculatorCard from "./CalculatorCard";
 import AnimatedPrice from "./AnimatedPrice";
@@ -90,8 +91,8 @@ export default function ServicePage({ service, headline, subheadline }: { servic
       <main className="relative z-10 pb-40 lg:pb-20">
         {/* ── Intro ── */}
         <section className="mx-auto max-w-4xl px-5 pb-14 pt-14 text-center sm:pt-20">
-          <p className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-[#01C4FA]/25 bg-[#01C4FA]/[0.07] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#01C4FA] backdrop-blur-xl light:text-[#0b7fae]">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+          <p className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-[#01C4FA]/25 bg-[#01C4FA]/[0.07] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#01C4FA] backdrop-blur-xl light:text-[#0a6e96]">
+            <DoveSpark className="h-3.5 w-3.5" />
             {svc.name}
           </p>
           <h1 className="text-balance text-[34px] font-extrabold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">
@@ -169,7 +170,7 @@ export default function ServicePage({ service, headline, subheadline }: { servic
                   <div className="mt-1">
                     {renderPrice(true)}
                   </div>
-                  {secondLine && <p className="mt-1.5 text-sm font-semibold text-[#01C4FA] light:text-[#0b7fae]">{secondLine}</p>}
+                  {secondLine && <p className="mt-1.5 text-sm font-semibold text-[#01C4FA] light:text-[#0a6e96]">{secondLine}</p>}
                   {q.atMinimum && <p className="mt-1 text-xs text-[var(--text-muted)]">Our minimum for {svc.name}</p>}
                   <p className="mt-4 flex items-center gap-2 rounded-xl border border-[var(--border-card)] px-3 py-2.5 text-sm text-[var(--text-secondary)]">
                     <Clock className="h-4 w-4 shrink-0 text-[#01C4FA]" aria-hidden="true" />
@@ -213,7 +214,7 @@ export default function ServicePage({ service, headline, subheadline }: { servic
             <p className="text-xs font-semibold text-[var(--text-muted)]">{q.custom ? "Estimated price" : priceLabel}</p>
             {renderPrice()}
             <p className="mt-0.5 truncate text-xs text-[var(--text-muted)]">
-              {secondLine ? <span className="font-semibold text-[#01C4FA] light:text-[#0b7fae]">{secondLine} · </span> : null}
+              {secondLine ? <span className="font-semibold text-[#01C4FA] light:text-[#0a6e96]">{secondLine} · </span> : null}
               {q.deliveryText}
             </p>
           </div>

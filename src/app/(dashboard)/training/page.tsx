@@ -1,6 +1,7 @@
 "use client";
 
-import { Brain, Upload, Sparkles, Send, BookOpen, Lightbulb, MessageSquare } from "lucide-react";
+import { Upload, Send, BookOpen, Lightbulb, MessageSquare } from "lucide-react";
+import { DoveBrain, DoveSpark } from "../../components/icons/DoveIcons";
 import { useState } from "react";
 
 /*
@@ -33,10 +34,10 @@ export default function TrainingPage() {
       {/* Page Header */}
       <div className="flex items-center gap-3 animate-fade-up">
         <div
-          className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan/15 to-purple-light/15 flex items-center justify-center"
+          className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan/15 to-navy/15 flex items-center justify-center"
           style={{ border: "1px solid var(--border-card)" }}
         >
-          <Brain className="w-5 h-5 text-cyan" />
+          <DoveBrain className="w-5 h-5 text-cyan" />
         </div>
         <div>
           <h2 className="text-lg font-semibold" style={{ color: "var(--text-primary)" }}>
@@ -56,7 +57,7 @@ export default function TrainingPage() {
             <div key={mod.title} className="glass-card p-5 flex flex-col gap-3">
               <div className="flex items-start justify-between">
                 <div
-                  className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan/10 to-purple-light/10 flex items-center justify-center"
+                  className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan/10 to-navy/10 flex items-center justify-center"
                   style={{ border: "1px solid var(--border-card)" }}
                 >
                   <Icon className="w-4.5 h-4.5 text-cyan" />
@@ -87,7 +88,7 @@ export default function TrainingPage() {
       {/* Vibe Training */}
       <div className="glass-card p-6 animate-fade-up delay-2">
         <div className="flex items-center gap-3 mb-4">
-          <Sparkles className="w-5 h-5 text-cyan" />
+          <DoveSpark className="w-5 h-5 text-cyan" />
           <div>
             <h3 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
               Explain Your Vibe

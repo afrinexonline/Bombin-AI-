@@ -41,7 +41,7 @@ function DeviceCard({ d, onOpen }: { d: WebsiteDesign; onOpen: () => void }) {
           <p className="text-[15px] font-bold leading-snug text-[var(--text-primary)]">{d.title}</p>
           <p className="mt-0.5 text-[13px] text-[var(--text-muted)]">{d.brand}</p>
         </div>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#01C4FA]/30 bg-[#01C4FA]/10 text-[#01C4FA] transition-colors group-hover:bg-[#01C4FA]/20 light:text-[#0b7fae]" aria-hidden="true">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#01C4FA]/30 bg-[#01C4FA]/10 text-[#01C4FA] transition-colors group-hover:bg-[#01C4FA]/20 light:text-[#0a6e96]" aria-hidden="true">
           <Expand className="h-4 w-4" />
         </span>
       </div>

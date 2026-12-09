@@ -46,11 +46,7 @@ export default function StepToneSelection() {
     <div className="space-y-6">
       {/* ── Premium Language Toggle ── */}
       <div className="flex flex-col items-center justify-center text-center space-y-4 pt-2 pb-4">
-        <h2 className="text-xl sm:text-2xl font-bold leading-tight max-w-xl mx-auto" style={{
-          background: "linear-gradient(to right, #00C9FF, #7B2FBE)",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent"
-        }}>
+        <h2 className="text-xl sm:text-2xl font-bold leading-tight max-w-xl mx-auto bg-gradient-to-r from-[#01C4FA] to-[#9BE9FF] bg-clip-text text-transparent light:from-[#233067] light:to-[#01C4FA]">
           Do you want your AI employee to speak Pure street / Hyper-Local Pidgin?
         </h2>
         
@@ -58,10 +54,10 @@ export default function StepToneSelection() {
         <button
           type="button"
           onClick={() => updateField("speakPidgin", !data.speakPidgin)}
-          className={`relative w-16 h-8 rounded-full transition-all duration-300 shrink-0 border border-white/10 ${
+          className={`relative w-16 h-8 rounded-full transition-all duration-300 shrink-0 border border-white/10 light:border-[#233067]/20 ${
             data.speakPidgin 
-              ? "bg-purple-light shadow-[0_0_15px_rgba(123,47,190,0.6)]" 
-              : "bg-white/10 shadow-none"
+              ? "bg-gradient-to-r from-[#01C4FA] to-[#233067] shadow-[0_0_15px_rgba(1,196,250,0.45)]"
+              : "bg-white/10 shadow-none light:bg-[#233067]/15"
           }`}
         >
           <div 
@@ -78,8 +74,8 @@ export default function StepToneSelection() {
           <div
             className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
             style={{
-              background: "rgba(0, 201, 255, 0.1)",
-              border: "1px solid rgba(0, 201, 255, 0.15)",
+              background: "rgba(1, 196, 250, 0.1)",
+              border: "1px solid rgba(1, 196, 250, 0.15)",
             }}
           >
             <Mic size={18} className="text-cyan" />
@@ -132,8 +128,8 @@ export default function StepToneSelection() {
                     <div
                       className="w-5 h-5 rounded-full flex items-center justify-center shrink-0"
                       style={{
-                        background: "rgba(0, 201, 255, 0.15)",
-                        border: "1px solid rgba(0, 201, 255, 0.4)",
+                        background: "rgba(1, 196, 250, 0.15)",
+                        border: "1px solid rgba(1, 196, 250, 0.4)",
                       }}
                     >
                       <Check size={10} className="text-cyan stroke-[3]" />
@@ -147,12 +143,12 @@ export default function StepToneSelection() {
                     isSelected ? "max-h-40 opacity-100 mt-3" : "max-h-0 opacity-0 mt-0"
                   }`}
                 >
-                  <div className="pt-2 border-t border-white/5 space-y-2">
+                  <div className="pt-2 border-t border-white/5 light:border-[#233067]/10 space-y-2">
                     <p className="text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                      <span className="font-semibold text-white">Vibe:</span> {tone.vibe}
+                      <span className="font-semibold text-white light:text-[#121833]">Vibe:</span> {tone.vibe}
                     </p>
                     <p className="text-xs leading-relaxed" style={{ color: "var(--text-dimmed)" }}>
-                      <span className="font-semibold text-white/70">Best For:</span> {tone.bestFor}
+                      <span className="font-semibold text-white/70 light:text-[#233067]">Best For:</span> {tone.bestFor}
                     </p>
                   </div>
                 </div>
@@ -163,7 +159,7 @@ export default function StepToneSelection() {
       </div>
 
       {/* ── Intent Micro-Survey ── */}
-      <div className="pt-6 border-t border-white/[0.06] space-y-4">
+      <div className="pt-6 border-t border-white/[0.06] light:border-[#233067]/10 space-y-4">
         <div>
           <h2
             className="text-base font-semibold"
@@ -219,8 +215,8 @@ export default function StepToneSelection() {
                   <div
                     className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 border-2 transition-all ${
                       isSelected
-                        ? "border-[#00C9FF] bg-[#00C9FF]/15 text-[#00C9FF]"
-                        : "border-white/20 bg-transparent text-transparent"
+                        ? "border-[#01C4FA] bg-[#01C4FA]/15 text-[#01C4FA]"
+                        : "border-white/20 bg-transparent text-transparent light:border-[#233067]/30"
                     }`}
                   >
                     <Check size={12} className="stroke-[3]" />

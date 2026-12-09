@@ -12,8 +12,8 @@ export default function ProductCatalog() {
         <div
           className="w-8 h-8 rounded-lg flex items-center justify-center"
           style={{
-            background: "linear-gradient(135deg, rgba(0,201,255,0.15), rgba(123,47,190,0.15))",
-            border: "1px solid rgba(0,201,255,0.2)",
+            background: "linear-gradient(135deg, rgba(1, 196, 250, 0.15), rgba(35, 48, 103, 0.15))",
+            border: "1px solid rgba(1, 196, 250, 0.2)",
           }}
         >
           <Package className="w-4 h-4 text-cyan" />

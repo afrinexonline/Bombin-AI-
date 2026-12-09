@@ -1,6 +1,7 @@
 "use client";
 
-import { Camera, Sparkles, Copy, Check, Image as ImageIcon } from "lucide-react";
+import { Camera, Copy, Check, Image as ImageIcon } from "lucide-react";
+import { DoveChat, DoveSpark } from "./icons/DoveIcons";
 import { useState, useRef, useCallback } from "react";
 
 export default function InstantCloser() {
@@ -64,7 +65,7 @@ export default function InstantCloser() {
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan/15 to-purple-light/15 border border-white/5 flex items-center justify-center">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan/15 to-navy/15 border border-white/5 flex items-center justify-center">
             <Camera className="w-4.5 h-4.5 text-cyan" />
           </div>
           <div>
@@ -132,7 +133,7 @@ export default function InstantCloser() {
           {/* AI Response */}
           {isGenerating ? (
             <div className="chat-bubble p-4 flex items-center gap-3">
-              <Sparkles className="w-4 h-4 text-cyan animate-spin" />
+              <DoveSpark className="w-4 h-4 text-cyan animate-pulse" />
               <div className="flex gap-1">
                 <span className="w-2 h-2 bg-cyan/40 rounded-full animate-bounce" style={{ animationDelay: "0s" }} />
                 <span className="w-2 h-2 bg-cyan/40 rounded-full animate-bounce" style={{ animationDelay: "0.15s" }} />
@@ -144,7 +145,7 @@ export default function InstantCloser() {
             aiResponse && (
               <div className="chat-bubble p-4">
                 <div className="flex items-start gap-2 mb-2">
-                  <Sparkles className="w-3.5 h-3.5 text-cyan mt-0.5 shrink-0" />
+                  <DoveChat className="w-3.5 h-3.5 text-cyan mt-0.5 shrink-0" />
                   <span className="text-[10px] text-cyan/60 font-medium uppercase tracking-wider">
                     AI Suggested Response
                   </span>

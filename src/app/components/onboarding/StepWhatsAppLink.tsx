@@ -62,7 +62,7 @@ export default function StepWhatsAppLink() {
           style={{
             background: "rgba(37, 211, 102, 0.06)",
             border: "2px dashed rgba(37, 211, 102, 0.35)",
-            boxShadow: "0 0 60px rgba(0, 201, 255, 0.08)",
+            boxShadow: "0 0 60px rgba(1, 196, 250, 0.08)",
           }}
         >
           <Clock size={40} style={{ color: "#25D366" }} />

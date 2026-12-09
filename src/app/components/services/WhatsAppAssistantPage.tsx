@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { BellRing, Camera, Clock, Flame, Languages, MessageCircle, Music, ReceiptText, Sparkles, Tag, type LucideIcon } from "lucide-react";
+import { BellRing, Camera, Clock, Flame, Languages, MessageCircle, Music, ReceiptText, Tag, type LucideIcon } from "lucide-react";
+import { DoveSpark } from "../icons/DoveIcons";
 import SiteHeader from "../site/SiteHeader";
 import WhatsAppSimulator from "../site/WhatsAppSimulator";
 import WaitlistDialog from "../site/WaitlistDialog";
@@ -42,7 +43,7 @@ export default function WhatsAppAssistantPage() {
         style={{ touchAction: "manipulation" }}
         className={`${TOUCH} btn-gradient btn-ready flex items-center justify-center gap-2 px-7 py-3.5 text-base font-bold text-white`}
       >
-        <Sparkles className="h-5 w-5" aria-hidden="true" />
+        <DoveSpark className="h-5 w-5" />
         Join early access
       </Link>
       <a
@@ -71,7 +72,7 @@ export default function WhatsAppAssistantPage() {
       <main className="relative z-10 pb-24">
         {/* ── Intro ── */}
         <section className="mx-auto max-w-4xl px-5 pb-14 pt-14 text-center sm:pt-20">
-          <p className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-[#01C4FA]/30 bg-[#01C4FA]/[0.08] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#01C4FA] backdrop-blur-xl light:text-[#0b7fae]">
+          <p className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-[#01C4FA]/30 bg-[#01C4FA]/[0.08] px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#01C4FA] backdrop-blur-xl light:text-[#0a6e96]">
             <span className="relative flex h-2 w-2" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full rounded-full bg-[#01C4FA] opacity-60 motion-safe:animate-ping" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[#01C4FA]" />
@@ -98,7 +99,7 @@ export default function WhatsAppAssistantPage() {
               const Icon = f.icon;
               return (
                 <div key={f.title} className="glass-card group rounded-3xl p-6">
-                  <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#01C4FA]/30 bg-[#01C4FA]/10 text-[#01C4FA] shadow-[0_0_22px_rgba(1,196,250,0.22)] transition-transform duration-300 group-hover:scale-105 light:text-[#0b7fae]">
+                  <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#01C4FA]/30 bg-[#01C4FA]/10 text-[#01C4FA] shadow-[0_0_22px_rgba(1,196,250,0.22)] transition-transform duration-300 group-hover:scale-105 light:text-[#0a6e96]">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </span>
                   <h3 className="text-lg font-bold text-[var(--text-primary)]">{f.title}</h3>
@@ -137,7 +138,7 @@ export default function WhatsAppAssistantPage() {
                     <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border-card)] bg-white/[0.03] text-[var(--text-muted)]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <span className="rounded-full border border-[#01C4FA]/30 bg-[#01C4FA]/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#01C4FA] light:text-[#0b7fae]">
+                    <span className="rounded-full border border-[#01C4FA]/30 bg-[#01C4FA]/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#01C4FA] light:text-[#0a6e96]">
                       Coming soon
                     </span>
                   </div>
@@ -148,7 +149,7 @@ export default function WhatsAppAssistantPage() {
                       type="button"
                       onClick={() => setWaitlist(f.waitlist!)}
                       style={{ touchAction: "manipulation" }}
-                      className={`${TOUCH} mt-4 self-start rounded-xl border border-[#01C4FA]/35 px-4 py-2 text-sm font-semibold text-[#01C4FA] transition-colors hover:bg-[#01C4FA]/10 light:text-[#0b7fae]`}
+                      className={`${TOUCH} mt-4 self-start rounded-xl border border-[#01C4FA]/35 px-4 py-2 text-sm font-semibold text-[#01C4FA] transition-colors hover:bg-[#01C4FA]/10 light:text-[#0a6e96]`}
                     >
                       Join the waitlist
                     </button>

@@ -186,7 +186,7 @@ export default function CalculatorCard({
                 {locked && <span className="mt-0.5 block text-[13px] leading-snug text-[#01C4FA]">Packages are monthly</span>}
                 {(price || w) && (
                   <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px] font-semibold">
-                    {price && <span className="text-[#01C4FA] light:text-[#0b7fae]">{price}</span>}
+                    {price && <span className="text-[#01C4FA] light:text-[#0a6e96]">{price}</span>}
                     {w && <span className="font-medium text-[var(--text-muted)]">· {w}</span>}
                   </span>
                 )}
@@ -260,7 +260,7 @@ export default function CalculatorCard({
                         }`}
                       >
                         <span className="block text-sm font-semibold text-[var(--text-primary)]">{l.label}</span>
-                        {l.price > 0 && <span className="block text-xs font-semibold text-[#01C4FA] light:text-[#0b7fae]">{naira(l.price)}{monthly ? "/mo" : ""}</span>}
+                        {l.price > 0 && <span className="block text-xs font-semibold text-[#01C4FA] light:text-[#0a6e96]">{naira(l.price)}{monthly ? "/mo" : ""}</span>}
                       </button>
                     ))}
                   </div>
@@ -275,7 +275,7 @@ export default function CalculatorCard({
                 <Tile key={it.id} role="checkbox" selected={sel > 0} onClick={() => set(sel ? 0 : 1)}>
                   <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                     <span className="text-[15px] font-semibold leading-snug text-[var(--text-primary)]">{it.label}</span>
-                    <span className="text-[13px] font-semibold text-[#01C4FA] light:text-[#0b7fae]">{price}</span>
+                    <span className="text-[13px] font-semibold text-[#01C4FA] light:text-[#0a6e96]">{price}</span>
                   </span>
                   {it.hint && <span className="mt-0.5 block text-[13px] leading-snug text-[var(--text-muted)]">{it.hint}</span>}
                 </Tile>
@@ -293,7 +293,7 @@ export default function CalculatorCard({
                 <div className="min-w-0 flex-1 basis-40">
                   <p className="text-[15px] font-semibold leading-snug text-[var(--text-primary)]">{it.label}</p>
                   {it.hint && <p className="mt-0.5 text-[13px] leading-snug text-[var(--text-muted)]">{it.hint}</p>}
-                  <p className="mt-1 text-[13px] font-semibold text-[#01C4FA] light:text-[#0b7fae]">{priceText}</p>
+                  <p className="mt-1 text-[13px] font-semibold text-[#01C4FA] light:text-[#0a6e96]">{priceText}</p>
                   {it.note && <p className="mt-1 text-xs leading-snug text-[var(--text-muted)]">{it.note}</p>}
                 </div>
                 <Stepper value={sel} min={0} max={it.max} onChange={set} label={it.label} />

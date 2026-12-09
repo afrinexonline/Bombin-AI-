@@ -1,6 +1,7 @@
 "use client";
 
-import { MessageSquare, Bot, User as UserIcon, Send, Keyboard } from "lucide-react";
+import { MessageSquare, User as UserIcon, Send, Keyboard } from "lucide-react";
+import { Dove, DoveChat } from "../../components/icons/DoveIcons";
 import { useState, useRef, useEffect } from "react";
 import EmptyState from "../../components/EmptyState";
 
@@ -34,8 +35,8 @@ export default function ChatPage() {
           <div
             className="w-9 h-9 rounded-xl flex items-center justify-center"
             style={{
-              background: "linear-gradient(135deg, rgba(0,201,255,0.15), rgba(123,47,190,0.15))",
-              border: "1px solid rgba(0,201,255,0.2)",
+              background: "linear-gradient(135deg, rgba(1, 196, 250, 0.15), rgba(35, 48, 103, 0.15))",
+              border: "1px solid rgba(1, 196, 250, 0.2)",
             }}
           >
             <MessageSquare className="w-4.5 h-4.5 text-cyan" />
@@ -56,7 +57,7 @@ export default function ChatPage() {
         <div className="flex items-center justify-between gap-4">
           {/* Left Label */}
           <div className="flex items-center gap-2">
-            <Bot className="w-4 h-4 text-cyan" />
+            <DoveChat className="w-4 h-4 text-cyan" />
             <span className="text-sm font-medium" style={{ color: "var(--text-secondary)" }}>
               AI Autopilot
             </span>
@@ -70,7 +71,7 @@ export default function ChatPage() {
           >
             <div className="autopilot-toggle-knob">
               {isAutopilot ? (
-                <Bot className="w-3 h-3 text-white" />
+                <Dove className="w-3 h-3 text-white" />
               ) : (
                 <Keyboard className="w-3 h-3 text-white" />
               )}
@@ -128,7 +129,7 @@ export default function ChatPage() {
                     </>
                   ) : (
                     <>
-                      <Bot className="w-3 h-3 text-cyan" />
+                      <DoveChat className="w-3 h-3 text-cyan" />
                       <span className="text-[11px] font-semibold text-cyan">BOMBIN AI</span>
                     </>
                   )}
@@ -172,9 +173,9 @@ export default function ChatPage() {
               aria-label="Sending is coming soon"
               className="w-10 h-10 rounded-xl flex items-center justify-center cursor-not-allowed opacity-50"
               style={{
-                background: "linear-gradient(135deg, #00C9FF, #7B2FBE)",
+                background: "linear-gradient(135deg, #01C4FA 0%, #0E7FC0 50%, #233067 100%)",
                 color: "white",
-                boxShadow: "0 0 20px rgba(0,201,255,0.2)",
+                boxShadow: "0 0 20px rgba(1, 196, 250, 0.2)",
               }}
             >
               <Send className="w-4 h-4" />

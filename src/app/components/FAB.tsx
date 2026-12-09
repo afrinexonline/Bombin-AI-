@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Sparkles,
   X,
   Camera,
   Send,
@@ -9,6 +8,7 @@ import {
   HelpCircle,
   Image as ImageIcon,
 } from "lucide-react";
+import { Dove } from "./icons/DoveIcons";
 import { useState } from "react";
 import { AI_NOT_CONNECTED } from "./HybridAssistant";
 
@@ -41,7 +41,7 @@ export default function FAB() {
         id="fab-assistant"
         aria-label="AI Assistant"
       >
-        {isOpen ? <X className="w-6 h-6" /> : <Sparkles className="w-6 h-6" />}
+        {isOpen ? <X className="w-6 h-6" /> : <Dove className="w-7 h-7" />}
       </button>
 
       {isOpen && (
@@ -54,8 +54,8 @@ export default function FAB() {
             {/* Header */}
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan/15 to-purple-light/15 flex items-center justify-center" style={{ border: "1px solid var(--border-card)" }}>
-                  <Sparkles className="w-4 h-4 text-cyan" />
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan/15 to-navy/15 flex items-center justify-center" style={{ border: "1px solid var(--border-card)" }}>
+                  <Dove className="w-4 h-4 text-cyan" />
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>

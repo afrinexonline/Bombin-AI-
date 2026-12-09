@@ -131,7 +131,7 @@ function AIVisual() {
         <div
           key={b.text}
           className={`hero-bob absolute max-w-[46%] rounded-2xl px-2.5 py-1.5 text-[11px] font-semibold leading-snug min-[400px]:text-[12px] shadow-[0_8px_24px_rgba(0,0,0,0.35)] sm:text-[13px] ${b.pos} ${
-            b.side === "l" ? "rounded-tl-sm border border-white/15 bg-white/10 text-white backdrop-blur-md" : "rounded-tr-sm bg-gradient-to-br from-[#01C4FA] to-[#1a8fd6] text-white"
+            b.side === "l" ? "rounded-tl-sm border border-white/15 bg-white/10 text-white backdrop-blur-md" : "rounded-tr-sm bg-gradient-to-br from-[#01C4FA] to-[#0E7FC0] text-white"
           }`}
           style={{ animationDelay: b.delay }}
         >

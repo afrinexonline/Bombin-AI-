@@ -24,7 +24,6 @@ import {
   CheckCircle2,
   ChevronRight,
   ChevronDown,
-  Cpu,
   UserCheck,
   FileText,
   Tags,
@@ -34,6 +33,7 @@ import {
   Rocket,
   Shield,
 } from "lucide-react";
+import { Dove } from "./components/icons/DoveIcons";
 
 /* ═══════════════════════════════════════════════════
    BOMBIN AI — High-Fidelity Landing Page V4
@@ -315,7 +315,7 @@ export default function LandingPage() {
   };
 
   return (
-    <main className="relative min-h-screen bg-[#0a0a0c] overflow-x-hidden text-white font-sans selection:bg-[#00C9FF]/30 selection:text-white">
+    <main className="relative min-h-screen bg-[#0a0a0c] overflow-x-hidden text-white font-sans selection:bg-[#01C4FA]/30 selection:text-white">
 
       {/* ── TOP-BAR NAVIGATION ────────────────────────── */}
       <header className="relative z-50 w-full border-b border-white/[0.07] bg-transparent backdrop-blur-xl">
@@ -383,7 +383,7 @@ export default function LandingPage() {
       </section>
 
       {/* ── SOCIAL PROOF BAR ──────────────────────────── */}
-      <div className="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-x-8 gap-y-3 py-5 border-y border-blue-500/10 bg-white/[0.02] px-6 text-center">
+      <div className="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-x-8 gap-y-3 py-5 border-y border-[#01C4FA]/10 bg-white/[0.02] px-6 text-center">
         <span className="text-xs font-bold tracking-widest uppercase text-white/60">Built for West African vendors</span>
         <span className="hidden sm:block text-white/10">|</span>
         <span className="flex items-center gap-2">
@@ -403,7 +403,7 @@ export default function LandingPage() {
         <div className="text-center max-w-4xl mx-auto mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4 animate-fade-up">
             Chat with over{" "}
-            <span className="bg-gradient-to-r from-[#00C9FF] to-[#7B2FBE] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#01C4FA] to-[#9BE9FF] bg-clip-text text-transparent">
               1,000 customers
             </span>{" "}
             at the same time
@@ -417,16 +417,16 @@ export default function LandingPage() {
           {HOW_IT_WORKS.map((step, i) => {
             const StepIcon = step.icon;
             const stepColors = [
-              { bg: "bg-[#00C9FF]/10", border: "border-[#00C9FF]/20", text: "text-[#00C9FF]", num: "text-[#00C9FF]" },
-              { bg: "bg-[#7B2FBE]/10", border: "border-[#7B2FBE]/20", text: "text-[#7B2FBE]", num: "text-[#7B2FBE]" },
-              { bg: "bg-emerald-500/10", border: "border-emerald-500/20", text: "text-emerald-400", num: "text-emerald-400" },
-              { bg: "bg-amber-500/10", border: "border-amber-500/20", text: "text-amber-400", num: "text-amber-400" },
+              { bg: "bg-[#01C4FA]/10", border: "border-[#01C4FA]/20", text: "text-[#01C4FA]", num: "text-[#01C4FA]" },
+              { bg: "bg-[#01C4FA]/10", border: "border-[#01C4FA]/20", text: "text-[#01C4FA]", num: "text-[#01C4FA]" },
+              { bg: "bg-[#01C4FA]/10", border: "border-[#01C4FA]/20", text: "text-[#01C4FA]", num: "text-[#01C4FA]" },
+              { bg: "bg-[#01C4FA]/10", border: "border-[#01C4FA]/20", text: "text-[#01C4FA]", num: "text-[#01C4FA]" },
             ];
             const c = stepColors[i];
             return (
               <div
                 key={step.title}
-                className={`glass-heavy p-6 border border-white/10 shine-effect liquid-shimmer animate-shimmer animate-fade-up delay-${i + 1} group transition-all duration-300 hover:border-white/20 ${["neon-glow-cyan", "neon-glow-purple", "neon-glow-emerald", "neon-glow-cyan"][i]}`}
+                className={`glass-heavy p-6 border border-white/10 shine-effect liquid-shimmer animate-shimmer animate-fade-up delay-${i + 1} group transition-all duration-300 hover:border-white/20 ${"neon-glow-cyan"}`}
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className={`w-10 h-10 rounded-xl ${c.bg} ${c.border} border flex items-center justify-center ${c.text} group-hover:scale-110 transition-transform`}>
@@ -449,32 +449,32 @@ export default function LandingPage() {
         <section className="relative z-10 max-w-7xl mx-auto px-6 py-24 border-t border-white/[0.06]">
           <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white leading-tight mb-12 text-center max-w-3xl mx-auto">
             Get an advanced{" "}
-            <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-indigo-400 bg-clip-text text-transparent">AI employee</span>
+            <span className="bg-gradient-to-r from-[#01C4FA] via-[#9BE9FF] to-[#01C4FA] bg-clip-text text-transparent">AI employee</span>
             {" "}that{" "}
-            <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-indigo-400 bg-clip-text text-transparent">understands</span>
+            <span className="bg-gradient-to-r from-[#01C4FA] via-[#9BE9FF] to-[#01C4FA] bg-clip-text text-transparent">understands</span>
             {" "}customers,{" "}
-            <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-indigo-400 bg-clip-text text-transparent">answers</span>
+            <span className="bg-gradient-to-r from-[#01C4FA] via-[#9BE9FF] to-[#01C4FA] bg-clip-text text-transparent">answers</span>
             {" "}their questions, and{" "}
-            <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-indigo-400 bg-clip-text text-transparent">sells</span>
+            <span className="bg-gradient-to-r from-[#01C4FA] via-[#9BE9FF] to-[#01C4FA] bg-clip-text text-transparent">sells</span>
             {" "}to them.
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {/* Card A: Missed Leads */}
             <div className="relative overflow-hidden bg-zinc-950/40 backdrop-blur-xl border border-white/10 p-8 rounded-2xl shadow-2xl">
               <div className="absolute inset-0 pointer-events-none z-0 -translate-x-full animate-[shimmer_3.5s_infinite] bg-gradient-to-r from-transparent via-white/[0.06] to-transparent transform-gpu" />
-              <h3 className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent font-bold text-xl mb-3">Missed Leads</h3>
+              <h3 className="bg-gradient-to-r from-[#01C4FA] to-[#9BE9FF] bg-clip-text text-transparent font-bold text-xl mb-3">Missed Leads</h3>
               <p className="text-slate-400 text-sm leading-relaxed">Losing buyers because your team is asleep, offline, or stuck in power outages.</p>
             </div>
             {/* Card B: Slow Responses */}
             <div className="relative overflow-hidden bg-zinc-950/40 backdrop-blur-xl border border-white/10 p-8 rounded-2xl shadow-2xl">
               <div className="absolute inset-0 pointer-events-none z-0 -translate-x-full animate-[shimmer_3.5s_infinite_0.8s] bg-gradient-to-r from-transparent via-white/[0.06] to-transparent transform-gpu" />
-              <h3 className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent font-bold text-xl mb-3">Slow Responses</h3>
+              <h3 className="bg-gradient-to-r from-[#01C4FA] to-[#9BE9FF] bg-clip-text text-transparent font-bold text-xl mb-3">Slow Responses</h3>
               <p className="text-slate-400 text-sm leading-relaxed">Customers drop off to competitors if they do not get an immediate answer within 2 minutes.</p>
             </div>
             {/* Card C: Scale Limits */}
             <div className="relative overflow-hidden bg-zinc-950/40 backdrop-blur-xl border border-white/10 p-8 rounded-2xl shadow-2xl">
               <div className="absolute inset-0 pointer-events-none z-0 -translate-x-full animate-[shimmer_3.5s_infinite_1.6s] bg-gradient-to-r from-transparent via-white/[0.06] to-transparent transform-gpu" />
-              <h3 className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent font-bold text-xl mb-3">Scale Limits</h3>
+              <h3 className="bg-gradient-to-r from-[#01C4FA] to-[#9BE9FF] bg-clip-text text-transparent font-bold text-xl mb-3">Scale Limits</h3>
               <p className="text-slate-400 text-sm leading-relaxed">Human agents cannot physically type and chat with 100 frantic buyers simultaneously.</p>
             </div>
           </div>
@@ -489,9 +489,9 @@ export default function LandingPage() {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4 leading-tight text-white">
               Just{" "}
-              <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">connect</span>
+              <span className="bg-gradient-to-r from-[#01C4FA] to-[#9BE9FF] bg-clip-text text-transparent">connect</span>
               {" "}your existing{" "}
-              <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">WhatsApp number</span>
+              <span className="bg-gradient-to-r from-[#01C4FA] to-[#9BE9FF] bg-clip-text text-transparent">WhatsApp number</span>
               {" "}via QR code.
             </h2>
             <p className="text-slate-400 text-base md:text-lg text-center max-w-2xl mx-auto">
@@ -503,8 +503,8 @@ export default function LandingPage() {
             <div className="relative overflow-hidden bg-zinc-950/40 backdrop-blur-xl border border-white/10 p-8 rounded-2xl shadow-2xl">
               <div className="absolute inset-0 z-0 pointer-events-none -translate-x-full animate-[shimmer_3.5s_infinite] bg-gradient-to-r from-transparent via-white/[0.06] to-transparent transform-gpu" />
               <div className="relative z-10 w-full">
-                <span className="inline-block mb-3 text-[10px] font-semibold uppercase tracking-wider text-cyan-300 bg-cyan-400/10 border border-cyan-400/30 px-2 py-0.5 rounded-full">Coming soon</span>
-                <h3 className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent font-bold text-xl mb-3">Instant QR Pairing</h3>
+                <span className="inline-block mb-3 text-[10px] font-semibold uppercase tracking-wider text-[#9BE9FF] bg-[#01C4FA]/10 border border-[#01C4FA]/30 px-2 py-0.5 rounded-full">Coming soon</span>
+                <h3 className="bg-gradient-to-r from-[#01C4FA] to-[#9BE9FF] bg-clip-text text-transparent font-bold text-xl mb-3">Instant QR Pairing</h3>
                 <p className="text-slate-400 text-sm leading-relaxed">No complex business verification or corporate registration documents required. Sign up for early access and we'll help you set up.</p>
               </div>
             </div>
@@ -512,8 +512,8 @@ export default function LandingPage() {
             <div className="relative overflow-hidden bg-zinc-950/40 backdrop-blur-xl border border-white/10 p-8 rounded-2xl shadow-2xl">
               <div className="absolute inset-0 z-0 pointer-events-none -translate-x-full animate-[shimmer_3.5s_infinite_0.8s] bg-gradient-to-r from-transparent via-white/[0.06] to-transparent transform-gpu" />
               <div className="relative z-10 w-full">
-                <span className="inline-block mb-3 text-[10px] font-semibold uppercase tracking-wider text-cyan-300 bg-cyan-400/10 border border-cyan-400/30 px-2 py-0.5 rounded-full">Coming soon</span>
-                <h3 className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent font-bold text-xl mb-3">True AI Voice &amp; Media Understanding</h3>
+                <span className="inline-block mb-3 text-[10px] font-semibold uppercase tracking-wider text-[#9BE9FF] bg-[#01C4FA]/10 border border-[#01C4FA]/30 px-2 py-0.5 rounded-full">Coming soon</span>
+                <h3 className="bg-gradient-to-r from-[#01C4FA] to-[#9BE9FF] bg-clip-text text-transparent font-bold text-xl mb-3">True AI Voice &amp; Media Understanding</h3>
                 <p className="text-slate-400 text-sm leading-relaxed">Bombin AI understands Pidgin nuances. Coming soon: it will also process local voice notes and review payment screenshot images.</p>
               </div>
             </div>
@@ -521,7 +521,7 @@ export default function LandingPage() {
             <div className="relative overflow-hidden bg-zinc-950/40 backdrop-blur-xl border border-white/10 p-8 rounded-2xl shadow-2xl">
               <div className="absolute inset-0 z-0 pointer-events-none -translate-x-full animate-[shimmer_3.5s_infinite_1.6s] bg-gradient-to-r from-transparent via-white/[0.06] to-transparent transform-gpu" />
               <div className="relative z-10 w-full">
-                <h3 className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent font-bold text-xl mb-3">Zero Message Tolls</h3>
+                <h3 className="bg-gradient-to-r from-[#01C4FA] to-[#9BE9FF] bg-clip-text text-transparent font-bold text-xl mb-3">Zero Message Tolls</h3>
                 <p className="text-slate-400 text-sm leading-relaxed">Bypass Meta&apos;s expensive template markup fees completely. Engage in unlimited customer-initiated or business-driven conversations at zero added cost.</p>
               </div>
             </div>
@@ -534,7 +534,7 @@ export default function LandingPage() {
         <div className="text-center max-w-3xl mx-auto mb-20">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             Engineered to Convert. Built for the{" "}
-            <span className="bg-gradient-to-r from-[#00C9FF] to-[#7B2FBE] bg-clip-text text-transparent">Hustle.</span>
+            <span className="bg-gradient-to-r from-[#01C4FA] to-[#9BE9FF] bg-clip-text text-transparent">Hustle.</span>
           </h2>
           <p className="text-slate-400 leading-relaxed text-base">
             No more lost sales, delayed responses, or broken English. Bombin AI combines cultural nuances with bulletproof controls to closing deals instantly.
@@ -544,9 +544,9 @@ export default function LandingPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
           {/* Card 1: Tone & Language */}
-          <div className="glass-heavy neon-glow-cyan liquid-shimmer p-8 flex flex-col justify-between border border-white/10 hover:border-[#00C9FF]/30 transition-all group duration-300 shine-effect animate-shimmer animate-fade-up delay-1">
+          <div className="glass-heavy neon-glow-cyan liquid-shimmer p-8 flex flex-col justify-between border border-white/10 hover:border-[#01C4FA]/30 transition-all group duration-300 shine-effect animate-shimmer animate-fade-up delay-1">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-[#00C9FF]/10 border border-[#00C9FF]/20 flex items-center justify-center text-[#00C9FF] mb-6 group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-[#01C4FA]/10 border border-[#01C4FA]/20 flex items-center justify-center text-[#01C4FA] mb-6 group-hover:scale-110 transition-transform">
                 <Languages size={22} />
               </div>
               <h3 className="text-xl font-bold mb-3">Cultural & Language Selector</h3>
@@ -561,7 +561,7 @@ export default function LandingPage() {
                   style={{ touchAction: "manipulation" }}
                   className={`pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer py-2 text-xs font-semibold rounded-lg transition-all ${
                     activeTone === "pidgin"
-                      ? "bg-[#00C9FF]/20 text-[#00C9FF] border border-[#00C9FF]/30"
+                      ? "bg-[#01C4FA]/20 text-[#01C4FA] border border-[#01C4FA]/30"
                       : "text-white/40 hover:text-white"
                   }`}
                 >
@@ -572,7 +572,7 @@ export default function LandingPage() {
                   style={{ touchAction: "manipulation" }}
                   className={`pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer py-2 text-xs font-semibold rounded-lg transition-all ${
                     activeTone === "corporate"
-                      ? "bg-[#00C9FF]/20 text-[#00C9FF] border border-[#00C9FF]/30"
+                      ? "bg-[#01C4FA]/20 text-[#01C4FA] border border-[#01C4FA]/30"
                       : "text-white/40 hover:text-white"
                   }`}
                 >
@@ -587,7 +587,7 @@ export default function LandingPage() {
                   <span>Example preview</span>
                 </div>
                 <p className="text-white/50">Customer: &quot;How much is delivery to Lekki?&quot;</p>
-                <div className="pt-2 border-t border-white/[0.06] text-[#00C9FF]">
+                <div className="pt-2 border-t border-white/[0.06] text-[#01C4FA]">
                   {activeTone === "pidgin" ? (
                     <p className="leading-relaxed">AI Closer: &quot;Abeg tell me your location first make I check delivery cost. Base price na ₦25,000 only. Sharp delivery dey! 🚀&quot;</p>
                   ) : (
@@ -596,15 +596,15 @@ export default function LandingPage() {
                 </div>
               </div>
             </div>
-            <div className="pt-6 mt-6 border-t border-white/[0.06] text-[11px] text-[#00C9FF] font-semibold flex items-center gap-1.5">
+            <div className="pt-6 mt-6 border-t border-white/[0.06] text-[11px] text-[#01C4FA] font-semibold flex items-center gap-1.5">
               100% Culturally Intelligent Answers <CheckCircle2 size={12} />
             </div>
           </div>
 
           {/* Card 2: Analytics */}
-          <div className="glass-heavy neon-glow-purple liquid-shimmer p-8 flex flex-col justify-between border border-white/10 hover:border-[#7B2FBE]/30 transition-all group duration-300 shine-effect animate-shimmer animate-fade-up delay-2">
+          <div className="glass-heavy neon-glow-cyan liquid-shimmer p-8 flex flex-col justify-between border border-white/10 hover:border-[#01C4FA]/30 transition-all group duration-300 shine-effect animate-shimmer animate-fade-up delay-2">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-[#7B2FBE]/10 border border-[#7B2FBE]/20 flex items-center justify-center text-[#7B2FBE] mb-6 group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-[#01C4FA]/10 border border-[#01C4FA]/20 flex items-center justify-center text-[#01C4FA] mb-6 group-hover:scale-110 transition-transform">
                 <Activity size={22} />
               </div>
               <h3 className="text-xl font-bold mb-3">Sleek Analytics View</h3>
@@ -621,7 +621,7 @@ export default function LandingPage() {
                     style={{ touchAction: "manipulation" }}
                     className={`pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer text-xs px-3 py-1 rounded-full border transition-all ${
                       chartMetric === m
-                        ? "bg-[#7B2FBE]/20 text-[#c084fc] border-[#7B2FBE]/40"
+                        ? "bg-[#01C4FA]/20 text-[#01C4FA] border-[#01C4FA]/40"
                         : "text-white/40 border-white/10 hover:text-white"
                     }`}
                   >
@@ -644,36 +644,36 @@ export default function LandingPage() {
                 <svg className="w-full h-20 overflow-visible" viewBox="0 0 100 40">
                   <defs>
                     <linearGradient id="chartGlow" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor={chartMetric === "revenue" ? "#00C9FF" : "#7B2FBE"} stopOpacity={0.35} />
-                      <stop offset="100%" stopColor={chartMetric === "revenue" ? "#00C9FF" : "#7B2FBE"} stopOpacity={0} />
+                      <stop offset="0%" stopColor={chartMetric === "revenue" ? "#01C4FA" : "#0E7FC0"} stopOpacity={0.35} />
+                      <stop offset="100%" stopColor={chartMetric === "revenue" ? "#01C4FA" : "#0E7FC0"} stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   {chartMetric === "revenue" ? (
                     <>
                       <path d="M0 35 Q15 25 30 28 T60 15 T85 10 T100 5 L100 40 L0 40 Z" fill="url(#chartGlow)" />
-                      <path d="M0 35 Q15 25 30 28 T60 15 T85 10 T100 5" fill="none" stroke="#00C9FF" strokeWidth="1.5" strokeLinecap="round" className="drop-shadow-[0_0_4px_rgba(0,201,255,0.8)]" />
-                      <circle cx="100" cy="5" r="2" fill="#00C9FF" className="animate-pulse" />
+                      <path d="M0 35 Q15 25 30 28 T60 15 T85 10 T100 5" fill="none" stroke="#01C4FA" strokeWidth="1.5" strokeLinecap="round" className="drop-shadow-[0_0_4px_rgba(1,196,250,0.8)]" />
+                      <circle cx="100" cy="5" r="2" fill="#01C4FA" className="animate-pulse" />
                     </>
                   ) : (
                     <>
                       <path d="M0 25 Q20 30 40 18 T75 10 T100 8 L100 40 L0 40 Z" fill="url(#chartGlow)" />
-                      <path d="M0 25 Q20 30 40 18 T75 10 T100 8" fill="none" stroke="#7B2FBE" strokeWidth="1.5" strokeLinecap="round" className="drop-shadow-[0_0_4px_rgba(123,47,190,0.8)]" />
-                      <circle cx="100" cy="8" r="2" fill="#7B2FBE" className="animate-pulse" />
+                      <path d="M0 25 Q20 30 40 18 T75 10 T100 8" fill="none" stroke="#0E7FC0" strokeWidth="1.5" strokeLinecap="round" className="drop-shadow-[0_0_4px_rgba(14,127,192,0.9)]" />
+                      <circle cx="100" cy="8" r="2" fill="#0E7FC0" className="animate-pulse" />
                     </>
                   )}
                 </svg>
               </div>
             </div>
-            <div className="pt-6 mt-6 border-t border-white/[0.06] text-[11px] text-[#7B2FBE] font-semibold flex items-center gap-1.5">
+            <div className="pt-6 mt-6 border-t border-white/[0.06] text-[11px] text-[#01C4FA] font-semibold flex items-center gap-1.5">
               Live updates linked directly to Supabase <CheckCircle2 size={12} />
             </div>
           </div>
 
           {/* Card 3: Risk Controls */}
-          <div className="glass-heavy neon-glow-emerald liquid-shimmer p-8 flex flex-col justify-between border border-white/10 hover:border-emerald-500/30 transition-all group duration-300 shine-effect animate-shimmer animate-fade-up delay-3">
+          <div className="glass-heavy neon-glow-cyan liquid-shimmer p-8 flex flex-col justify-between border border-white/10 hover:border-[#01C4FA]/30 transition-all group duration-300 shine-effect animate-shimmer animate-fade-up delay-3">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-6 group-hover:scale-110 transition-transform">
-                <Cpu size={22} />
+              <div className="w-12 h-12 rounded-2xl bg-[#01C4FA]/10 border border-[#01C4FA]/20 flex items-center justify-center text-[#01C4FA] mb-6 group-hover:scale-110 transition-transform">
+                <Dove size={22} />
               </div>
               <h3 className="text-xl font-bold mb-3">Live Risk Controls</h3>
               <p className="text-slate-400 text-sm leading-relaxed mb-6">
@@ -699,7 +699,7 @@ export default function LandingPage() {
                   {autopilot ? (
                     <div className="space-y-2">
                       <div className="flex items-center justify-between text-[11px] text-emerald-400">
-                        <span className="flex items-center gap-1"><Cpu size={12} /> AI Autopilot Active</span>
+                        <span className="flex items-center gap-1"><Dove size={12} /> AI Autopilot Active</span>
                         <span className="animate-pulse">●</span>
                       </div>
                       <p className="text-[10px] text-white/30 italic">&quot;Generating payment links &amp; following up with user...&quot;</p>
@@ -716,15 +716,15 @@ export default function LandingPage() {
                 </div>
               </div>
             </div>
-            <div className="pt-6 mt-6 border-t border-white/[0.06] text-[11px] text-emerald-400 font-semibold flex items-center gap-1.5">
+            <div className="pt-6 mt-6 border-t border-white/[0.06] text-[11px] text-[#01C4FA] font-semibold flex items-center gap-1.5">
               Instant fail-safe guarantee <CheckCircle2 size={12} />
             </div>
           </div>
 
           {/* Card 4: Automated Invoice Generation */}
-          <div className="glass-heavy neon-glow-cyan liquid-shimmer p-8 flex flex-col justify-between border border-white/10 hover:border-[#00C9FF]/30 transition-all group duration-300 shine-effect animate-shimmer animate-fade-up delay-1">
+          <div className="glass-heavy neon-glow-cyan liquid-shimmer p-8 flex flex-col justify-between border border-white/10 hover:border-[#01C4FA]/30 transition-all group duration-300 shine-effect animate-shimmer animate-fade-up delay-1">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-[#00C9FF]/10 border border-[#00C9FF]/20 flex items-center justify-center text-[#00C9FF] mb-6 group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-[#01C4FA]/10 border border-[#01C4FA]/20 flex items-center justify-center text-[#01C4FA] mb-6 group-hover:scale-110 transition-transform">
                 <FileText size={22} />
               </div>
               <h3 className="text-xl font-bold mb-3">Automated Invoice Generation</h3>
@@ -746,21 +746,21 @@ export default function LandingPage() {
                   <span>Express Delivery (Abuja)</span>
                   <span className="text-white/70">₦35,000</span>
                 </div>
-                <div className="flex justify-between pt-2 border-t border-white/[0.06] text-[#00C9FF] font-bold">
+                <div className="flex justify-between pt-2 border-t border-white/[0.06] text-[#01C4FA] font-bold">
                   <span>Total</span>
                   <span>₦1,235,000</span>
                 </div>
               </div>
             </div>
-            <div className="pt-6 mt-6 border-t border-white/[0.06] text-[11px] text-[#00C9FF] font-semibold flex items-center gap-1.5">
+            <div className="pt-6 mt-6 border-t border-white/[0.06] text-[11px] text-[#01C4FA] font-semibold flex items-center gap-1.5">
               Zero manual spreadsheet work <CheckCircle2 size={12} />
             </div>
           </div>
 
           {/* Card 5: Smart CRM Auto-Tagging */}
-          <div className="glass-heavy neon-glow-purple liquid-shimmer p-8 flex flex-col justify-between border border-white/10 hover:border-[#7B2FBE]/30 transition-all group duration-300 shine-effect animate-shimmer animate-fade-up delay-2">
+          <div className="glass-heavy neon-glow-cyan liquid-shimmer p-8 flex flex-col justify-between border border-white/10 hover:border-[#01C4FA]/30 transition-all group duration-300 shine-effect animate-shimmer animate-fade-up delay-2">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-[#7B2FBE]/10 border border-[#7B2FBE]/20 flex items-center justify-center text-[#7B2FBE] mb-6 group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-[#01C4FA]/10 border border-[#01C4FA]/20 flex items-center justify-center text-[#01C4FA] mb-6 group-hover:scale-110 transition-transform">
                 <Tags size={22} />
               </div>
               <h3 className="text-xl font-bold mb-3">Smart CRM Auto-Tagging</h3>
@@ -779,20 +779,20 @@ export default function LandingPage() {
                   <span className="text-white/50">Chidi O. — Awaiting transfer</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded-full bg-[#00C9FF]/20 text-[#00C9FF] border border-[#00C9FF]/30 text-[10px]">NEW LEAD</span>
+                  <span className="px-2 py-0.5 rounded-full bg-[#01C4FA]/20 text-[#01C4FA] border border-[#01C4FA]/30 text-[10px]">NEW LEAD</span>
                   <span className="text-white/50">Funke A. — First inquiry</span>
                 </div>
               </div>
             </div>
-            <div className="pt-6 mt-6 border-t border-white/[0.06] text-[11px] text-[#7B2FBE] font-semibold flex items-center gap-1.5">
+            <div className="pt-6 mt-6 border-t border-white/[0.06] text-[11px] text-[#01C4FA] font-semibold flex items-center gap-1.5">
               Automatic buyer intelligence <CheckCircle2 size={12} />
             </div>
           </div>
 
           {/* Card 6: Multi-Dialect Context Engine */}
-          <div className="glass-heavy neon-glow-emerald liquid-shimmer p-8 flex flex-col justify-between border border-white/10 hover:border-emerald-500/30 transition-all group duration-300 shine-effect animate-shimmer animate-fade-up delay-3">
+          <div className="glass-heavy neon-glow-cyan liquid-shimmer p-8 flex flex-col justify-between border border-white/10 hover:border-[#01C4FA]/30 transition-all group duration-300 shine-effect animate-shimmer animate-fade-up delay-3">
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-6 group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 rounded-2xl bg-[#01C4FA]/10 border border-[#01C4FA]/20 flex items-center justify-center text-[#01C4FA] mb-6 group-hover:scale-110 transition-transform">
                 <Globe size={22} />
               </div>
               <h3 className="text-xl font-bold mb-3">Multi-Dialect Context Engine</h3>
@@ -807,12 +807,12 @@ export default function LandingPage() {
                   <p className="text-white/50">&quot;Oga how much be this shoe?&quot;</p>
                 </div>
                 <div>
-                  <span className="text-[10px] text-emerald-400 block mb-1">AI RESPONSE — Pidgin Mode</span>
-                  <p className="text-emerald-400/80 leading-relaxed">&quot;Bros, this shoe na ₦45,000. Pure original leather! I fit arrange express delivery give you sharp. You wan lock am?&quot;</p>
+                  <span className="text-[10px] text-[#01C4FA] block mb-1">AI RESPONSE — Pidgin Mode</span>
+                  <p className="text-[#9BE9FF]/85 leading-relaxed">&quot;Bros, this shoe na ₦45,000. Pure original leather! I fit arrange express delivery give you sharp. You wan lock am?&quot;</p>
                 </div>
               </div>
             </div>
-            <div className="pt-6 mt-6 border-t border-white/[0.06] text-[11px] text-emerald-400 font-semibold flex items-center gap-1.5">
+            <div className="pt-6 mt-6 border-t border-white/[0.06] text-[11px] text-[#01C4FA] font-semibold flex items-center gap-1.5">
               Context-aware dialect detection <CheckCircle2 size={12} />
             </div>
           </div>
@@ -825,7 +825,7 @@ export default function LandingPage() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 animate-fade-up">
             Built for Your{" "}
-            <span className="bg-gradient-to-r from-[#00C9FF] to-[#7B2FBE] bg-clip-text text-transparent">Exact Workflow</span>
+            <span className="bg-gradient-to-r from-[#01C4FA] to-[#9BE9FF] bg-clip-text text-transparent">Exact Workflow</span>
           </h2>
           <p className="text-slate-400 text-base leading-relaxed animate-fade-up delay-1">
             Every industry. Every niche. Bombin AI adapts to your business model.
@@ -842,12 +842,12 @@ export default function LandingPage() {
             {[...USE_CASES, ...USE_CASES].map((uc, i) => (
               <div
                 key={`${uc.industry}-${i}`}
-                className="flex-shrink-0 w-[340px] mx-3 glass-heavy p-6 border border-white/10 hover:border-[#00C9FF]/20 transition-all duration-300 cursor-default"
+                className="flex-shrink-0 w-[340px] mx-3 glass-heavy p-6 border border-white/10 hover:border-[#01C4FA]/20 transition-all duration-300 cursor-default"
                 style={{ height: '160px' }}
               >
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-base font-bold text-white">{uc.industry}</span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#00C9FF]/10 border border-[#00C9FF]/20 text-[#00C9FF] text-[10px] font-semibold">
+                  <span className="px-2 py-0.5 rounded-full bg-[#01C4FA]/10 border border-[#01C4FA]/20 text-[#01C4FA] text-[10px] font-semibold">
                     {uc.tag}
                   </span>
                 </div>
@@ -863,7 +863,7 @@ export default function LandingPage() {
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 animate-fade-up">
             Frequently Asked{" "}
-            <span className="bg-gradient-to-r from-[#00C9FF] to-[#7B2FBE] bg-clip-text text-transparent">Questions</span>
+            <span className="bg-gradient-to-r from-[#01C4FA] to-[#9BE9FF] bg-clip-text text-transparent">Questions</span>
           </h2>
           <p className="text-slate-400 text-base leading-relaxed animate-fade-up delay-1">
             Everything you need to know before launching your AI sales engine.
@@ -877,7 +877,7 @@ export default function LandingPage() {
               <div
                 key={idx}
                 className={`glass-heavy border transition-all duration-300 ${
-                  isOpen ? "border-[#00C9FF]/25" : "border-white/10 hover:border-white/15"
+                  isOpen ? "border-[#01C4FA]/25" : "border-white/10 hover:border-white/15"
                 }`}
               >
                 <button
@@ -885,13 +885,13 @@ export default function LandingPage() {
                   style={{ touchAction: "manipulation" }}
                   className="pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer w-full px-6 py-5 flex items-center justify-between text-left group"
                 >
-                  <span className={`text-sm font-semibold leading-snug pr-4 transition-colors ${isOpen ? "text-[#00C9FF]" : "text-white/80 group-hover:text-white"}`}>
+                  <span className={`text-sm font-semibold leading-snug pr-4 transition-colors ${isOpen ? "text-[#01C4FA]" : "text-white/80 group-hover:text-white"}`}>
                     {faq.q}
                   </span>
                   <ChevronDown
                     size={18}
                     className={`flex-shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-180 text-[#00C9FF]" : "text-white/30"
+                      isOpen ? "rotate-180 text-[#01C4FA]" : "text-white/30"
                     }`}
                   />
                 </button>
@@ -912,14 +912,14 @@ export default function LandingPage() {
 
       {/* ── CTA SECTION ───────────────────────────────── */}
       <section className="relative z-10 max-w-5xl mx-auto px-6 py-28 text-center">
-        <div className="absolute inset-0 bg-[#00C9FF]/[0.03] rounded-3xl filter blur-3xl pointer-events-none z-0" />
+        <div className="absolute inset-0 bg-[#01C4FA]/[0.03] rounded-3xl filter blur-3xl pointer-events-none z-0" />
 
         <div className="glass-heavy liquid-shimmer neon-glow-cyan p-10 sm:p-16 border border-white/10 relative overflow-hidden shine-effect animate-shimmer animate-fade-up delay-1">
-          <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-[#00C9FF]/[0.03] rounded-full blur-[80px] pointer-events-none z-0" />
+          <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-[#01C4FA]/[0.03] rounded-full blur-[80px] pointer-events-none z-0" />
 
           <h2 className="text-3xl sm:text-5xl font-black leading-tight tracking-tight mb-6">
             Ready to Connect &{" "}
-            <span className="bg-gradient-to-r from-[#00C9FF] to-[#7B2FBE] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#01C4FA] to-[#9BE9FF] bg-clip-text text-transparent">
               Start Closing?
             </span>
           </h2>
@@ -939,10 +939,10 @@ export default function LandingPage() {
           </div>
 
           <div className="flex flex-wrap justify-center gap-6 mt-12 text-xs text-white/30 font-mono border-t border-white/[0.06] pt-8">
-            <span className="flex items-center gap-1.5"><ChevronRight size={12} className="text-[#00C9FF]" /> 1. Store Config</span>
-            <span className="flex items-center gap-1.5"><ChevronRight size={12} className="text-[#00C9FF]" /> 2. Tone Selector</span>
-            <span className="flex items-center gap-1.5"><ChevronRight size={12} className="text-[#00C9FF]" /> 3. Financials Setup</span>
-            <span className="flex items-center gap-1.5"><ChevronRight size={12} className="text-[#00C9FF]" /> 4. Handshake Scan</span>
+            <span className="flex items-center gap-1.5"><ChevronRight size={12} className="text-[#01C4FA]" /> 1. Store Config</span>
+            <span className="flex items-center gap-1.5"><ChevronRight size={12} className="text-[#01C4FA]" /> 2. Tone Selector</span>
+            <span className="flex items-center gap-1.5"><ChevronRight size={12} className="text-[#01C4FA]" /> 3. Financials Setup</span>
+            <span className="flex items-center gap-1.5"><ChevronRight size={12} className="text-[#01C4FA]" /> 4. Handshake Scan</span>
           </div>
         </div>
       </section>
