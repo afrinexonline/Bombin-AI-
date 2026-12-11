@@ -3,6 +3,21 @@
 import { User, Building2, MapPin, Mail, CreditCard, Landmark, Mic, Shield, Edit3 } from "lucide-react";
 import { useOnboarding } from "../../context/OnboardingContext";
 import LogOutButton from "../../components/auth/LogOutButton";
+import { CardHeader, PageHeader } from "../../components/CardHeader";
+
+/* Same edit button as before (it has no action yet), now placed in the card header. */
+function EditButton() {
+  return (
+    <button
+      className="pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer w-8 h-8 rounded-lg flex items-center justify-center transition-colors hover:opacity-80"
+      style={{ background: "var(--bg-pill)", color: "var(--text-dimmed)" }}
+      title="Edit"
+      aria-label="Edit"
+    >
+      <Edit3 className="w-3.5 h-3.5" />
+    </button>
+  );
+}
 
 const toneLabels: Record<string, string> = {
   corporate: "🏢 Professional Corporate",
@@ -22,32 +37,11 @@ export default function ProfilePage() {
     : null;
 
   return (
-    <div className="space-y-8">
-      {/* Page Header */}
-      <div className="animate-fade-up">
-        <div className="flex items-center gap-3 mb-1">
-          <div
-            className="w-9 h-9 rounded-xl flex items-center justify-center"
-            style={{
-              background: "linear-gradient(135deg, rgba(1, 196, 250, 0.15), rgba(35, 48, 103, 0.15))",
-              border: "1px solid rgba(1, 196, 250, 0.2)",
-            }}
-          >
-            <User className="w-4.5 h-4.5 text-cyan" />
-          </div>
-          <div>
-            <h1 className="text-xl font-bold tracking-tight" style={{ color: "var(--text-primary)" }}>
-              Vendor Profile
-            </h1>
-            <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-              Your complete business configuration
-            </p>
-          </div>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <PageHeader icon={User} title="Vendor Profile" subtitle="Your complete business configuration" />
 
       {/* Avatar + Name Hero */}
-      <div className="animate-fade-up delay-1 flex flex-col items-center gap-3 py-6">
+      <div className="animate-fade-up delay-1 flex flex-col items-center gap-3 py-4">
         <div
           className="w-[72px] h-[72px] rounded-full flex items-center justify-center text-2xl font-bold tracking-wide"
           style={{
@@ -69,22 +63,10 @@ export default function ProfilePage() {
       </div>
 
       {/* Info Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5 items-stretch">
         {/* Business Info Card */}
-        <div className="glass-card p-6 rounded-2xl relative animate-fade-up delay-2">
-          <button
-            className="absolute top-4 right-4 w-7 h-7 rounded-lg flex items-center justify-center transition-colors hover:opacity-80"
-            style={{ background: "var(--bg-pill)", color: "var(--text-dimmed)" }}
-            title="Edit"
-          >
-            <Edit3 className="w-3.5 h-3.5" />
-          </button>
-          <div className="flex items-center gap-2 mb-5">
-            <Building2 className="w-4 h-4 text-cyan" />
-            <h3 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
-              Business Info
-            </h3>
-          </div>
+        <div className="glass-card dash-card animate-fade-up delay-2">
+          <CardHeader icon={Building2} title="Business Info" action={<EditButton />} />
           <div className="space-y-4">
             <div>
               <p className="text-[11px] font-medium uppercase tracking-wider mb-1" style={{ color: "var(--text-dimmed)" }}>
@@ -109,20 +91,8 @@ export default function ProfilePage() {
         </div>
 
         {/* Voice Settings Card */}
-        <div className="glass-card p-6 rounded-2xl relative animate-fade-up delay-3">
-          <button
-            className="absolute top-4 right-4 w-7 h-7 rounded-lg flex items-center justify-center transition-colors hover:opacity-80"
-            style={{ background: "var(--bg-pill)", color: "var(--text-dimmed)" }}
-            title="Edit"
-          >
-            <Edit3 className="w-3.5 h-3.5" />
-          </button>
-          <div className="flex items-center gap-2 mb-5">
-            <Mic className="w-4 h-4 text-cyan" />
-            <h3 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
-              Voice Settings
-            </h3>
-          </div>
+        <div className="glass-card dash-card animate-fade-up delay-3">
+          <CardHeader icon={Mic} title="Voice Settings" action={<EditButton />} />
           <div>
             <p className="text-[11px] font-medium uppercase tracking-wider mb-1" style={{ color: "var(--text-dimmed)" }}>
               Tone Preference
@@ -134,20 +104,8 @@ export default function ProfilePage() {
         </div>
 
         {/* Financial Details Card */}
-        <div className="glass-card p-6 rounded-2xl relative animate-fade-up delay-4">
-          <button
-            className="absolute top-4 right-4 w-7 h-7 rounded-lg flex items-center justify-center transition-colors hover:opacity-80"
-            style={{ background: "var(--bg-pill)", color: "var(--text-dimmed)" }}
-            title="Edit"
-          >
-            <Edit3 className="w-3.5 h-3.5" />
-          </button>
-          <div className="flex items-center gap-2 mb-5">
-            <Landmark className="w-4 h-4 text-cyan" />
-            <h3 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
-              Financial Details
-            </h3>
-          </div>
+        <div className="glass-card dash-card animate-fade-up delay-4">
+          <CardHeader icon={Landmark} title="Financial Details" action={<EditButton />} />
           <div className="space-y-4">
             <div>
               <p className="text-[11px] font-medium uppercase tracking-wider mb-1" style={{ color: "var(--text-dimmed)" }}>
@@ -200,20 +158,8 @@ export default function ProfilePage() {
         </div>
 
         {/* Contact Card */}
-        <div className="glass-card p-6 rounded-2xl relative animate-fade-up delay-5">
-          <button
-            className="absolute top-4 right-4 w-7 h-7 rounded-lg flex items-center justify-center transition-colors hover:opacity-80"
-            style={{ background: "var(--bg-pill)", color: "var(--text-dimmed)" }}
-            title="Edit"
-          >
-            <Edit3 className="w-3.5 h-3.5" />
-          </button>
-          <div className="flex items-center gap-2 mb-5">
-            <Mail className="w-4 h-4 text-cyan" />
-            <h3 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
-              Contact
-            </h3>
-          </div>
+        <div className="glass-card dash-card animate-fade-up delay-5">
+          <CardHeader icon={Mail} title="Contact" action={<EditButton />} />
           <div>
             <p className="text-[11px] font-medium uppercase tracking-wider mb-1" style={{ color: "var(--text-dimmed)" }}>
               Email Address
@@ -229,8 +175,8 @@ export default function ProfilePage() {
       </div>
 
       {/* Log out (Step 3E): asks first, then logs out safely */}
-      {/* Extra space on phones so the AI assistant button never covers it */}
-      <div className="pt-2 pb-20 lg:pb-4 animate-fade-up">
+      {/* The dashboard layout leaves room for the bottom bar and dove button */}
+      <div className="pt-1 animate-fade-up">
         <LogOutButton variant="profile" />
       </div>
     </div>

@@ -3,6 +3,7 @@
 import { Upload, Send } from "lucide-react";
 import { DoveBrain } from "./icons/DoveIcons";
 import { useState } from "react";
+import { CardHeader } from "./CardHeader";
 
 /*
  * AI Training box. Saving and training are not built yet, so the buttons
@@ -12,29 +13,13 @@ export default function AITrainingBox() {
   const [vibeText, setVibeText] = useState("");
 
   return (
-    <div className="glass-card p-5 animate-fade-up delay-4 flex flex-col" id="ai-training-box">
-      {/* Header */}
-      <div className="flex items-center gap-3 mb-4">
-        <div
-          className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan/15 to-navy/15 flex items-center justify-center"
-          style={{ border: "1px solid var(--border-card)" }}
-        >
-          <DoveBrain className="w-4.5 h-4.5 text-cyan" />
-        </div>
-        <div>
-          <h2 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
-            AI Training
-          </h2>
-          <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-            Teach your closer
-          </p>
-        </div>
-      </div>
+    <div className="glass-card dash-card animate-fade-up delay-4" id="ai-training-box">
+      <CardHeader icon={DoveBrain} title="AI Training" subtitle="Teach your closer" />
 
       {/* Vibe Textarea */}
       <div className="relative mb-3 flex-1">
         <textarea
-          className="glass-textarea w-full h-full min-h-[120px] p-4 text-sm leading-relaxed"
+          className="glass-textarea w-full h-full min-h-[140px] p-4 text-base sm:text-sm leading-relaxed resize-none"
           placeholder="Explain your vibe... How do you close deals? What tone should the AI use? Drop your personality here ✨"
           value={vibeText}
           onChange={(e) => setVibeText(e.target.value)}
@@ -48,11 +33,11 @@ export default function AITrainingBox() {
       </div>
 
       {/* Actions */}
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           disabled
-          className="btn-gradient px-4 py-2.5 flex items-center gap-2 text-xs font-medium flex-1 justify-center cursor-not-allowed opacity-50"
+          className="btn-gradient px-4 py-2.5 flex items-center gap-2 text-xs font-medium flex-1 min-w-[150px] justify-center whitespace-nowrap cursor-not-allowed opacity-50"
           id="save-vibe-btn"
         >
           <Send className="w-3.5 h-3.5" />
@@ -62,7 +47,7 @@ export default function AITrainingBox() {
         <button
           type="button"
           disabled
-          className="glass-pill px-4 py-2.5 flex items-center gap-2 text-xs cursor-not-allowed opacity-60"
+          className="glass-pill px-4 py-2.5 flex items-center justify-center gap-2 text-xs whitespace-nowrap cursor-not-allowed opacity-60"
           style={{ color: "var(--text-muted)" }}
           id="upload-chat-btn"
         >

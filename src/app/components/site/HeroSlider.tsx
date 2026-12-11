@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight, MessageCircle, Pause, Play } from "lucide-react";
 import { LaptopFrame, PhoneFrame, Scaled } from "../services/showcase/Frames";
 import { DESK, MOB, WEBSITE_DESIGNS } from "../services/showcase/WebsiteDesigns";
 import { MARKETING_PREVIEWS, PREVIEW_H, PREVIEW_W } from "../services/showcase/MarketingShowcase";
@@ -20,14 +20,16 @@ import { MARKETING_PREVIEWS, PREVIEW_H, PREVIEW_W } from "../services/showcase/M
 const TOUCH = "pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer";
 const AUTO_MS = 5000;
 
-type Btn = { label: string; kind: "primary" | "ghost"; onClick?: () => void; href?: string; icon?: boolean };
+type Btn = { label: string; kind: "primary" | "ghost" | "whatsapp"; onClick?: () => void; href?: string; icon?: boolean };
 
 function HeroButton({ b }: { b: Btn }) {
   const cls =
-    b.kind === "primary"
+    b.kind === "whatsapp"
+      ? `${TOUCH} btn-whatsapp inline-flex items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-base font-bold`
+      : b.kind === "primary"
       ? `${TOUCH} btn-gradient btn-ready inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base font-bold text-white`
       : `${TOUCH} inline-flex items-center justify-center gap-2 rounded-xl border border-[#01C4FA]/40 bg-[#01C4FA]/[0.07] px-7 py-3.5 text-base font-semibold text-white backdrop-blur-xl transition-colors hover:border-[#01C4FA]/70 hover:bg-[#01C4FA]/[0.14]`;
-  const inner = <>{b.label}{b.icon && <ArrowRight size={18} aria-hidden="true" />}</>;
+  const inner = <>{b.kind === "whatsapp" && <MessageCircle size={18} aria-hidden="true" />}{b.label}{b.icon && <ArrowRight size={18} aria-hidden="true" />}</>;
   if (b.href) return <Link href={b.href} className={cls} style={{ touchAction: "manipulation" }}>{inner}</Link>;
   return <button type="button" onClick={b.onClick} className={cls} style={{ touchAction: "manipulation" }}>{inner}</button>;
 }
@@ -201,7 +203,7 @@ export default function HeroSlider({ onSignUp }: { onSignUp: () => void }) {
         </>
       ),
       sub: "The only AI closer with Cultural Intelligence. Master English, Pidgin, and local context to close deals 24/7 while you sleep.",
-      buttons: [{ label: "Connect WhatsApp", kind: "primary", onClick: onSignUp, icon: true }],
+      buttons: [{ label: "Connect WhatsApp", kind: "whatsapp", onClick: onSignUp, icon: true }],
       extra: (
         <>
           <p className="mt-3 text-sm text-white/55">Now in early access. Launching soon.</p>

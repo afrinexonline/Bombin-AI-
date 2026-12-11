@@ -24,6 +24,7 @@ import {
   type ChartPoint,
 } from "../lib/dashboardData";
 import EmptyState from "./EmptyState";
+import { CardHeader } from "./CardHeader";
 
 /** Axis label in Naira, e.g. ₦4k / ₦1.2M */
 const nairaTick = (v: number) =>
@@ -64,32 +65,17 @@ export default function AnalyticsSection() {
   }, []);
 
   if (!isMounted) {
-    return <div className="h-[300px] animate-pulse bg-zinc-900/50 rounded-xl" />;
+    return <div className="glass-card-static h-[420px] animate-pulse" aria-hidden="true" />;
   }
 
   const data = dataMap[period];
 
   return (
-    <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 animate-fade-up delay-5">
+    <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-stretch animate-fade-up delay-5">
       {/* Main Chart */}
-      <div className="lg:col-span-8 glass-card p-5" id="sales-chart">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-          <div className="flex items-center gap-3">
-            <div
-              className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan/15 to-navy/15 flex items-center justify-center"
-              style={{ border: "1px solid var(--border-card)" }}
-            >
-              <BarChart3 className="w-4.5 h-4.5 text-cyan" />
-            </div>
-            <div>
-              <h2 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
-                Sales Performance
-              </h2>
-              <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-                Revenue & deals overview
-              </p>
-            </div>
-          </div>
+      <div className="lg:col-span-8 glass-card dash-card" id="sales-chart">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
+          <CardHeader icon={BarChart3} title="Sales Performance" subtitle="Revenue & deals overview" className="!mb-0" />
 
           <div className="flex items-center gap-2">
             {/* Chart View Toggle */}
@@ -133,7 +119,7 @@ export default function AnalyticsSection() {
 
         <div
           className="w-full min-w-0 relative h-[300px] min-h-[300px] flex-1"
-          style={{ width: "100%", height: "100%" }}
+          style={{ width: "100%" }}
         >
           {data.length === 0 && (
             <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
@@ -202,27 +188,12 @@ export default function AnalyticsSection() {
       </div>
 
       {/* Doughnut Chart */}
-      <div className="lg:col-span-4 glass-card p-5" id="closing-categories">
-        <div className="flex items-center gap-3 mb-5">
-          <div
-            className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan/15 to-navy/15 flex items-center justify-center"
-            style={{ border: "1px solid var(--border-card)" }}
-          >
-            <PieChartIcon className="w-4.5 h-4.5 text-cyan" />
-          </div>
-          <div>
-            <h2 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
-              Closing Categories
-            </h2>
-            <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-              Deal distribution
-            </p>
-          </div>
-        </div>
+      <div className="lg:col-span-4 glass-card dash-card" id="closing-categories">
+        <CardHeader icon={PieChartIcon} title="Closing Categories" subtitle="Deal distribution" />
 
         <div
-          className="w-full min-w-0 relative h-[220px] min-h-[220px] flex-1 mb-4"
-          style={{ width: "100%", height: "100%" }}
+          className="w-full min-w-0 relative h-[240px] min-h-[240px] lg:h-[300px] lg:min-h-[300px] flex-1"
+          style={{ width: "100%" }}
         >
           {doughnutData.length === 0 && (
             <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
@@ -262,7 +233,7 @@ export default function AnalyticsSection() {
         </div>
 
         {/* Legend */}
-        <div className="flex flex-col gap-2.5">
+        <div className={`flex flex-col gap-2.5 ${doughnutData.length ? "mt-4" : ""}`}>
           {doughnutData.map((item) => (
             <div key={item.name} className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">

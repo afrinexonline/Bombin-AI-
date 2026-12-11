@@ -26,6 +26,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  // Step 5B: lets the phone bottom bar sit above the iPhone home indicator (safe area).
+  viewportFit: "cover",
   themeColor: "#233067",
 };
 
@@ -39,7 +41,7 @@ export const viewport: Viewport = {
 const IOS_NO_AUTO_ZOOM = `(function(){try{
 var n=navigator,ios=/iPad|iPhone|iPod/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1);
 if(!ios)return;
-var c="width=device-width, initial-scale=1, maximum-scale=1";
+var c="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover";
 function fix(){var ms=document.querySelectorAll('meta[name="viewport"]');
 if(!ms.length){var m=document.createElement("meta");m.name="viewport";m.content=c;document.head.appendChild(m);return;}
 for(var i=0;i<ms.length;i++){if(ms[i].getAttribute("content")!==c)ms[i].setAttribute("content",c);}}

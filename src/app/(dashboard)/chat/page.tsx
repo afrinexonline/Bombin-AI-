@@ -4,6 +4,7 @@ import { MessageSquare, User as UserIcon, Send, Keyboard } from "lucide-react";
 import { Dove, DoveChat } from "../../components/icons/DoveIcons";
 import { useState, useRef, useEffect } from "react";
 import EmptyState from "../../components/EmptyState";
+import { PageHeader } from "../../components/CardHeader";
 
 interface Message {
   id: number;
@@ -28,29 +29,8 @@ export default function ChatPage() {
   }, [messages]);
 
   return (
-    <div className="space-y-6">
-      {/* Page Header */}
-      <div className="animate-fade-up">
-        <div className="flex items-center gap-3 mb-1">
-          <div
-            className="w-9 h-9 rounded-xl flex items-center justify-center"
-            style={{
-              background: "linear-gradient(135deg, rgba(1, 196, 250, 0.15), rgba(35, 48, 103, 0.15))",
-              border: "1px solid rgba(1, 196, 250, 0.2)",
-            }}
-          >
-            <MessageSquare className="w-4.5 h-4.5 text-cyan" />
-          </div>
-          <div>
-            <h1 className="text-xl font-bold tracking-tight" style={{ color: "var(--text-primary)" }}>
-              Live Chat Monitor
-            </h1>
-            <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-              Watch your AI handle customer conversations in real-time
-            </p>
-          </div>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <PageHeader icon={MessageSquare} title="Live Chat Monitor" subtitle="Watch your AI handle customer conversations in real-time" />
 
       {/* Toggle Bar */}
       <div className="glass-card p-4 rounded-2xl animate-fade-up delay-1">
@@ -89,7 +69,7 @@ export default function ChatPage() {
 
         {/* Status Text */}
         <div className="mt-3 text-center">
-          <p className="text-xs font-medium" style={{ color: "#FFB300" }}>
+          <p className="text-xs font-medium text-warning">
             AI chat not connected yet. This switch will work once WhatsApp is connected.
           </p>
         </div>

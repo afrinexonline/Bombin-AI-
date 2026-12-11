@@ -22,7 +22,7 @@ export default function AuthShell({ children }: { children: React.ReactNode }) {
           className="pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer mx-auto mb-6 flex w-fit items-center gap-2"
           aria-label="Bombin AI home"
         >
-          <Image src="/logo-mark.png" alt="" width={44} height={44} priority className="drop-shadow-[0_0_14px_rgba(1,196,250,0.45)]" />
+          <Image src="/logo-mark.png" alt="" width={44} height={44} priority className="brand-logo h-11 w-11 object-contain drop-shadow-[0_0_14px_rgba(1,196,250,0.45)]" />
           <span className="text-lg font-bold tracking-tight text-white light:text-[#233067]">Bombin AI</span>
         </Link>
 

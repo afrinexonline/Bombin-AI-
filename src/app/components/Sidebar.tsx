@@ -1,38 +1,12 @@
 "use client";
 
-import {
-  Home,
-  Zap,
-  BarChart3,
-  CreditCard,
-  User,
-  MessageSquare,
-} from "lucide-react";
-import { DoveBrain } from "./icons/DoveIcons";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-
-const navItems = [
-  { icon: Home, label: "Home", id: "home", href: "/dashboard" },
-  { icon: Zap, label: "Momentum", id: "momentum", href: "/momentum" },
-  { icon: DoveBrain, label: "AI Training", id: "training", href: "/training" },
-  { icon: BarChart3, label: "Analytics", id: "analytics", href: "/analytics" },
-  { icon: CreditCard, label: "Billing", id: "billing", href: "/billing" },
-  { icon: User, label: "Profile", id: "profile", href: "/profile" },
-  { icon: MessageSquare, label: "Chat", id: "chat", href: "/chat" },
-];
+import { NAV_ITEMS, isActivePath } from "./navItems";
 
 export default function Sidebar() {
   const pathname = usePathname();
-
-  // Determine which nav item is active based on current route
-  const getIsActive = (href: string) => {
-    if (href === "/dashboard") {
-      return pathname === "/" || pathname === "/dashboard";
-    }
-    return pathname.startsWith(href);
-  };
 
   return (
     <aside className="sidebar fixed left-0 top-0 bottom-0 w-[72px] z-40 hidden lg:flex flex-col items-center py-6 gap-2">
@@ -48,24 +22,25 @@ export default function Sidebar() {
           alt="Bombin AI"
           width={56}
           height={56}
-          className="h-14 w-14 max-w-none object-contain drop-shadow-[0_0_12px_rgba(1,196,250,0.35)]"
+          className="brand-logo h-14 w-14 max-w-none object-contain drop-shadow-[0_0_12px_rgba(1,196,250,0.35)]"
           priority
         />
       </Link>
 
-      {/* Nav Items */}
-      <nav className="flex flex-col gap-1 flex-1">
-        {navItems.map((item) => {
+      {/* Nav Items (same 7 pages as the phone Menu) */}
+      <nav className="flex flex-col gap-1.5 flex-1" aria-label="Main menu">
+        {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
-          const isActive = getIsActive(item.href);
-          const href = item.href;
+          const isActive = isActivePath(pathname, item.href);
           return (
             <Link
               key={item.id}
-              href={href}
+              href={item.href}
               prefetch={true}
               className={`sidebar-icon group pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer ${isActive ? "active" : ""}`}
               title={item.label}
+              aria-label={item.label}
+              aria-current={isActive ? "page" : undefined}
               id={`nav-${item.id}`}
             >
               <Icon className="w-5 h-5" />

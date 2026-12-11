@@ -3,33 +3,15 @@
 import { Package, Tag } from "lucide-react";
 import { products } from "../lib/dashboardData";
 import EmptyState from "./EmptyState";
+import { CardHeader } from "./CardHeader";
 
 export default function ProductCatalog() {
   return (
-    <div className="glass-card rounded-2xl p-5 h-full flex flex-col animate-fade-up">
-      {/* Header */}
-      <div className="flex items-center gap-2.5 mb-5">
-        <div
-          className="w-8 h-8 rounded-lg flex items-center justify-center"
-          style={{
-            background: "linear-gradient(135deg, rgba(1, 196, 250, 0.15), rgba(35, 48, 103, 0.15))",
-            border: "1px solid rgba(1, 196, 250, 0.2)",
-          }}
-        >
-          <Package className="w-4 h-4 text-cyan" />
-        </div>
-        <div>
-          <h3 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
-            Product Catalog
-          </h3>
-          <p className="text-[11px]" style={{ color: "var(--text-muted)" }}>
-            Inventory pricing sheet
-          </p>
-        </div>
-      </div>
+    <div className="glass-card dash-card animate-fade-up delay-3" id="product-catalog">
+      <CardHeader icon={Package} title="Product Catalog" subtitle="Inventory pricing sheet" />
 
       {/* Product List */}
-      <div className="flex-1 space-y-1 overflow-y-auto">
+      <div className="flex-1 flex flex-col space-y-1 overflow-y-auto">
         {products.length === 0 && (
           <EmptyState
             title="No products yet"
@@ -63,7 +45,7 @@ export default function ProductCatalog() {
 
       {/* Footer */}
       <div
-        className="mt-4 pt-4 flex items-center justify-between"
+        className="mt-4 pt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5"
         style={{ borderTop: "1px solid var(--border-card)" }}
       >
         <span className="text-[11px] font-medium" style={{ color: "var(--text-dimmed)" }}>

@@ -24,12 +24,12 @@ export default function DashboardLayout({
         <Sidebar />
 
         {/* Main Content */}
-        <div className="relative z-10 lg:pl-[72px] pb-20 lg:pb-6">
+        <div className="relative z-10 lg:pl-[72px]">
           {/* Top Bar */}
           <TopBar />
 
           {/* Page Content */}
-          <main className="px-4 sm:px-6 space-y-5">
+          <main className="dash-main px-4 sm:px-6 space-y-4 lg:space-y-5">
             {children}
           </main>
         </div>

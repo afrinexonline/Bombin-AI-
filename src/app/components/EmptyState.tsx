@@ -1,8 +1,10 @@
-import { Inbox, type LucideIcon } from "lucide-react";
+import { Inbox } from "lucide-react";
+import type { ComponentType } from "react";
 
 /**
  * Honest placeholder shown where real data will appear later.
- * Matches the glass style; sits inside an existing card.
+ * Fills the space it is given (flex-1) so empty cards keep the same height
+ * as the rest of their row and look intentional, not broken.
  */
 export default function EmptyState({
   title = "No data yet",
@@ -12,25 +14,19 @@ export default function EmptyState({
 }: {
   title?: string;
   message?: string;
-  icon?: LucideIcon;
+  icon?: ComponentType<{ className?: string }>;
   className?: string;
 }) {
   return (
-    <div
-      className={`flex flex-col items-center justify-center text-center gap-2 py-8 px-4 rounded-xl border border-dashed ${className}`}
-      style={{ borderColor: "var(--border-card)" }}
-    >
-      <div
-        className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan/10 to-navy/10 flex items-center justify-center"
-        style={{ border: "1px solid var(--border-card)" }}
-      >
-        <Icon className="w-5 h-5 text-cyan/70" />
+    <div className={`empty-state flex-1 flex flex-col items-center justify-center text-center gap-2.5 py-8 px-4 ${className}`}>
+      <div className="empty-state-icon">
+        <Icon className="w-5 h-5 text-cyan" />
       </div>
-      <p className="text-sm font-medium" style={{ color: "var(--text-secondary)" }}>
+      <p className="text-sm font-semibold" style={{ color: "var(--text-secondary)" }}>
         {title}
       </p>
       {message && (
-        <p className="text-xs max-w-xs" style={{ color: "var(--text-muted)" }}>
+        <p className="text-xs leading-relaxed max-w-[260px]" style={{ color: "var(--text-muted)" }}>
           {message}
         </p>
       )}

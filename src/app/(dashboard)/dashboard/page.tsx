@@ -9,32 +9,37 @@ export const metadata = {
   title: "Dashboard — BOMBIN AI",
 };
 
+/*
+ * Home layout (Step 5B), most important first:
+ *   1. today's numbers   2. activity (deals + AI assistant)
+ *   3. charts            4. setup (catalogue + AI training)
+ * Every card in a row stretches to the same height.
+ * The AI Assistant card shows on computers; phones use the floating dove button.
+ */
 export default function DashboardPage() {
   return (
     <>
-      {/* Row 1: Stat Cards */}
-      <section>
+      {/* Row 1: numbers */}
+      <section aria-label="Key numbers">
         <RevenueCard />
       </section>
 
-      {/* Row 2: Main Grid — Momentum + AI Training + Product Catalog + Hybrid Assistant */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-4 xl:col-span-3 order-1">
-          <MomentumTracker />
-        </div>
-        <div className="lg:col-span-4 xl:col-span-3 order-3 lg:order-2">
-          <AITrainingBox />
-        </div>
-        <div className="lg:col-span-4 xl:col-span-3 order-2 lg:order-3">
-          <ProductCatalog />
-        </div>
-        <div className="lg:col-span-4 xl:col-span-3 order-4 hidden lg:block">
+      {/* Row 2: activity */}
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5 items-stretch">
+        <MomentumTracker />
+        <div className="hidden lg:block min-w-0">
           <HybridAssistant />
         </div>
       </section>
 
-      {/* Row 3: Analytics Charts */}
+      {/* Row 3: charts */}
       <AnalyticsSection />
+
+      {/* Row 4: setup */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5 items-stretch">
+        <ProductCatalog />
+        <AITrainingBox />
+      </section>
     </>
   );
 }

@@ -51,8 +51,8 @@ html[data-forwarding] body { visibility: hidden; }
   --border-mobile-nav: rgba(255, 255, 255, 0.06);
   --text-primary: rgba(255, 255, 255, 0.9);
   --text-secondary: rgba(255, 255, 255, 0.7);
-  --text-muted: rgba(255, 255, 255, 0.4);
-  --text-dimmed: rgba(255, 255, 255, 0.3);
+  --text-muted: rgba(255, 255, 255, 0.58);
+  --text-dimmed: rgba(255, 255, 255, 0.52);
   --text-faint: rgba(255, 255, 255, 0.2);
   --text-body: #f0f0f0;
   --icon-muted: rgba(255, 255, 255, 0.4);
@@ -1458,3 +1458,181 @@ html[data-theme="light"] .hero-gradient-text {
 @media (prefers-reduced-motion: reduce) {
   .hero-breathe, .hero-spin, .hero-spin-rev, .hero-bob, .hero-float { animation: none !important; }
 }
+
+/* ── Step 5B: dashboard makeover (layout and look only) ───────────────── */
+
+/* Same icon box on every card and page header */
+.dash-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(1, 196, 250, 0.16), rgba(35, 48, 103, 0.22));
+  border: 1px solid rgba(1, 196, 250, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 18px -6px rgba(1, 196, 250, 0.45);
+}
+[data-theme="light"] .dash-icon-box {
+  background: linear-gradient(135deg, rgba(1, 196, 250, 0.14), rgba(35, 48, 103, 0.08));
+  border-color: rgba(35, 48, 103, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Dashboard cards fill their grid cell so every card in a row is the same height */
+.dash-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  min-width: 0;
+}
+
+/* Empty states: a calm, centred panel that fills the card */
+.empty-state {
+  border-radius: 14px;
+  border: 1px dashed var(--border-card);
+  background: radial-gradient(120% 90% at 50% 0%, rgba(1, 196, 250, 0.06), transparent 70%);
+  min-height: 160px;
+}
+.empty-state-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(1, 196, 250, 0.14), rgba(35, 48, 103, 0.2));
+  border: 1px solid rgba(1, 196, 250, 0.2);
+  box-shadow: 0 0 24px -8px rgba(1, 196, 250, 0.55);
+}
+[data-theme="light"] .empty-state-icon {
+  background: linear-gradient(135deg, rgba(1, 196, 250, 0.12), rgba(35, 48, 103, 0.06));
+  border-color: rgba(35, 48, 103, 0.14);
+  box-shadow: none;
+}
+
+/* Room at the bottom on phones so the bottom bar and dove button never cover content */
+.dash-main {
+  padding-bottom: calc(156px + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 1024px) {
+  .dash-main { padding-bottom: 32px; }
+}
+
+/* Phone bottom bar: respects the iPhone home indicator */
+.mobile-nav {
+  padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -10px 30px -12px rgba(0, 0, 0, 0.6);
+}
+[data-theme="light"] .mobile-nav { box-shadow: 0 -8px 24px -12px rgba(35, 48, 103, 0.18); }
+.fab { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+
+.nav-item {
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+.nav-item:hover { color: var(--icon-hover); }
+.nav-item[aria-current="page"],
+.nav-item[aria-expanded="true"] { color: #01C4FA; }
+[data-theme="light"] .nav-item[aria-current="page"],
+[data-theme="light"] .nav-item[aria-expanded="true"] { color: var(--accent-text); }
+.nav-item-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 26px;
+  height: 3px;
+  transform: translateX(-50%);
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, #01C4FA, #233067);
+  box-shadow: 0 0 12px 1px rgba(1, 196, 250, 0.65);
+}
+.nav-item[aria-current="page"] .nav-item-icon { filter: drop-shadow(0 0 6px rgba(1, 196, 250, 0.55)); }
+[data-theme="light"] .nav-item[aria-current="page"] .nav-item-icon { filter: none; }
+
+/* Full menu sheet (phone) */
+.sheet-backdrop {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: fade-in 0.2s ease forwards;
+}
+[data-theme="light"] .sheet-backdrop { background: rgba(18, 24, 51, 0.35); }
+.menu-sheet {
+  background: linear-gradient(180deg, #0E162C, #060A16);
+  border: 1px solid rgba(1, 196, 250, 0.18);
+  border-bottom: none;
+  border-radius: 24px 24px 0 0;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 -20px 60px -20px rgba(1, 196, 250, 0.25);
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  animation: sheet-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  touch-action: none;
+}
+[data-theme="light"] .menu-sheet {
+  background: linear-gradient(180deg, #FFFFFF, #F4F6FB);
+  border-color: rgba(35, 48, 103, 0.14);
+  box-shadow: 0 -16px 48px -16px rgba(35, 48, 103, 0.3);
+}
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--border-card-hover);
+}
+.sheet-item {
+  border: 1px solid var(--border-card);
+  background: var(--bg-pill);
+  color: var(--text-secondary);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.sheet-item:hover { border-color: rgba(1, 196, 250, 0.35); color: var(--text-primary); }
+.sheet-item[aria-current="page"] {
+  color: #01C4FA;
+  border-color: rgba(1, 196, 250, 0.45);
+  background: linear-gradient(135deg, rgba(1, 196, 250, 0.14), rgba(35, 48, 103, 0.18));
+  box-shadow: 0 0 24px -10px rgba(1, 196, 250, 0.7);
+}
+[data-theme="light"] .sheet-item[aria-current="page"] {
+  color: var(--accent-text);
+  background: linear-gradient(135deg, rgba(1, 196, 250, 0.12), rgba(35, 48, 103, 0.05));
+  box-shadow: none;
+}
+
+/* Connect WhatsApp: official WhatsApp green, white icon, bold very dark green words (5.9:1 to 4.8:1) */
+.btn-whatsapp {
+  background: linear-gradient(135deg, #25D366 0%, #1EBE5A 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #063F36;
+  font-weight: 700;
+  box-shadow: 0 0 20px rgba(37, 211, 102, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.btn-whatsapp svg { color: #fff; }
+.btn-whatsapp:hover { background: linear-gradient(135deg, #2BE070 0%, #22C95F 100%); box-shadow: 0 0 28px rgba(37, 211, 102, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+[data-theme="light"] .btn-whatsapp { border-color: rgba(7, 94, 84, 0.25); box-shadow: 0 6px 18px rgba(37, 211, 102, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+
+/* Respect "reduce motion": no fade-ups or sliding sheets */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up, .animate-fade-in { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .menu-sheet, .sheet-backdrop { animation: none !important; }
+  .shine-effect::after, .liquid-shimmer::before, .liquid-shimmer::after { animation: none !important; }
+}
+
+/* Hide the floating dove button while the phone Menu sheet is open */
+html[data-menu-open] .fab { opacity: 0; visibility: hidden; pointer-events: none; transform: scale(0.8); }
+.fab { transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease, box-shadow 0.3s ease; }
+
+/* With viewport-fit=cover, keep page content clear of the iPhone notch when the phone is sideways (0 everywhere else) */
+body {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Brand logo: one shared minimum size so it is always clearly visible (never smaller than this) */
+.brand-logo { min-width: 28px; min-height: 28px; max-width: none; flex-shrink: 0; }
+@media (min-width: 1024px) { .brand-logo { min-width: 32px; min-height: 32px; } }

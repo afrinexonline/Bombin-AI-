@@ -18,7 +18,7 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-50 w-full border-b border-[var(--border-card)] bg-[var(--bg-body)]/70 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2.5 sm:px-8">
         <Link href="/" style={{ touchAction: "manipulation" }} className={`${TOUCH} flex min-w-0 items-center gap-2`} aria-label="Bombin AI home">
-          <Image src="/logo-mark.png" alt="" width={48} height={48} className="-mx-1 h-10 w-10 shrink-0 object-contain drop-shadow-[0_0_12px_rgba(1,196,250,0.35)] sm:h-12 sm:w-12" priority />
+          <Image src="/logo-mark.png" alt="" width={48} height={48} className="brand-logo -mx-1 h-10 w-10 shrink-0 object-contain drop-shadow-[0_0_12px_rgba(1,196,250,0.35)] sm:h-12 sm:w-12" priority />
           <span className="truncate text-base font-extrabold tracking-tight text-white sm:text-lg light:text-[#233067]">
             Bombin <span className="text-[#01C4FA]">AI</span>
           </span>

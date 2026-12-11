@@ -327,7 +327,7 @@ export default function LandingPage() {
               alt="Bombin AI"
               width={56}
               height={56}
-              className="h-11 w-11 sm:h-14 sm:w-14 -mx-1.5 shrink-0 object-contain drop-shadow-[0_0_12px_rgba(1,196,250,0.35)]"
+              className="brand-logo h-11 w-11 sm:h-14 sm:w-14 -mx-1.5 shrink-0 object-contain drop-shadow-[0_0_12px_rgba(1,196,250,0.35)]"
               priority
             />
             <div>
@@ -951,7 +951,7 @@ export default function LandingPage() {
       <footer className="relative z-10 py-12 border-t border-white/[0.06] bg-transparent backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6 text-white/30 text-sm">
           <div className="flex items-center gap-2">
-            <Image src="/logo-mark.png" alt="" width={32} height={32} className="h-8 w-8 -mx-1 object-contain opacity-80" />
+            <Image src="/logo-mark.png" alt="" width={32} height={32} className="brand-logo h-8 w-8 -mx-1 object-contain opacity-80" />
             <span className="font-semibold text-white/40">Bombin AI</span>
           </div>
           <p>© 2026 Bombin AI. All rights reserved. Built for the modern Nigerian hustle.</p>

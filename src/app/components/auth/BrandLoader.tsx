@@ -28,7 +28,7 @@ export default function BrandLoader({ label = "Loading..." }: { label?: string }
             width={64}
             height={64}
             priority
-            className="relative animate-pulse [animation-duration:2.2s] drop-shadow-[0_0_18px_rgba(1,196,250,0.55)]"
+            className="brand-logo relative h-16 w-16 object-contain animate-pulse [animation-duration:2.2s] drop-shadow-[0_0_18px_rgba(1,196,250,0.55)]"
           />
         </div>
         <p className="text-sm font-medium tracking-wide text-white/60 light:text-[#233067]/70">{label}</p>

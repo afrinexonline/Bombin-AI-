@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { Dove } from "./icons/DoveIcons";
 import { useState } from "react";
+import { CardHeader } from "./CardHeader";
 
 /*
  * AI Assistant panel.
@@ -32,23 +33,8 @@ export default function HybridAssistant() {
   const ModeIcon = mode === "screenshot" ? ImageIcon : mode === "closer" ? MessageSquare : HelpCircle;
 
   return (
-    <div className="glass-card p-5 animate-fade-up delay-5 flex flex-col" id="hybrid-assistant">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan/15 to-navy/15 border flex items-center justify-center" style={{ borderColor: "var(--border-card)" }}>
-            <Dove className="w-4.5 h-4.5 text-cyan" />
-          </div>
-          <div>
-            <h2 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
-              AI Assistant
-            </h2>
-            <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-              Screenshot • Close • Help
-            </p>
-          </div>
-        </div>
-      </div>
+    <div className="glass-card dash-card animate-fade-up delay-4" id="hybrid-assistant">
+      <CardHeader icon={Dove} title="AI Assistant" subtitle="Screenshot • Close • Help" />
 
       {/* Mode Tabs */}
       <div className="flex gap-1 mb-3">
@@ -56,7 +42,7 @@ export default function HybridAssistant() {
           <button
             key={m}
             onClick={() => setMode(m)}
-            className={`mode-tab pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer ${mode === m ? "active" : ""}`}
+            className={`mode-tab flex-1 whitespace-nowrap pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer ${mode === m ? "active" : ""}`}
             id={`mode-${m}`}
           >
             {modeConfig[m].label}
@@ -65,7 +51,7 @@ export default function HybridAssistant() {
       </div>
 
       {/* Not-connected area (same place as the chat / drop zone) */}
-      <div className="flex-1 min-h-[160px] max-h-[300px] flex flex-col mb-3">
+      <div className="flex-1 min-h-[160px] flex flex-col mb-3">
         <div
           className="drop-zone flex-1 min-h-[120px] flex flex-col items-center justify-center gap-2.5 text-center px-3 cursor-default"
           id="screenshot-drop-zone"
@@ -76,7 +62,7 @@ export default function HybridAssistant() {
           <p className="text-sm font-medium" style={{ color: "var(--text-secondary)" }}>
             {AI_NOT_CONNECTED}
           </p>
-          <p className="text-[11px]" style={{ color: "var(--text-faint)" }}>
+          <p className="text-[11px]" style={{ color: "var(--text-muted)" }}>
             {modeConfig[mode].hint}. Coming soon.
           </p>
         </div>
@@ -98,7 +84,7 @@ export default function HybridAssistant() {
         <input
           type="text"
           disabled
-          className="glass-input flex-1 px-4 py-2.5 text-sm cursor-not-allowed opacity-60"
+          className="glass-input flex-1 min-w-0 px-4 py-2.5 text-sm cursor-not-allowed opacity-60"
           placeholder={AI_NOT_CONNECTED}
           id="assistant-input"
         />

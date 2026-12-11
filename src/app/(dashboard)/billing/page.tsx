@@ -2,6 +2,7 @@
 
 import { CreditCard, Check, Zap, Receipt } from "lucide-react";
 import EmptyState from "../../components/EmptyState";
+import { CardHeader, PageHeader } from "../../components/CardHeader";
 
 // Real invoices arrive with payments (later milestone). Never show fake ones.
 const invoices: { date: string; amount: string; status: string }[] = [];
@@ -51,29 +52,13 @@ const plans = [
 export default function BillingPage() {
   return (
     <>
-      {/* Page Header */}
-      <div className="flex items-center gap-3 animate-fade-up">
-        <div
-          className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan/15 to-navy/15 flex items-center justify-center"
-          style={{ border: "1px solid var(--border-card)" }}
-        >
-          <CreditCard className="w-5 h-5 text-cyan" />
-        </div>
-        <div>
-          <h2 className="text-lg font-semibold" style={{ color: "var(--text-primary)" }}>
-            Billing & Plans
-          </h2>
-          <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-            Manage your subscription and payment methods
-          </p>
-        </div>
-      </div>
+      <PageHeader icon={CreditCard} title="Billing & Plans" subtitle="Manage your subscription and payment methods" />
 
       {/* Current Plan Banner */}
-      <div className="glass-card p-5 animate-fade-up delay-1">
+      <div className="glass-card dash-card animate-fade-up delay-1">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan to-navy flex items-center justify-center">
+            <div className="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-cyan to-navy flex items-center justify-center shadow-[0_0_18px_-4px_rgba(1,196,250,0.6)]">
               <Zap className="w-4.5 h-4.5 text-white" />
             </div>
             <div>
@@ -98,11 +83,11 @@ export default function BillingPage() {
       </div>
 
       {/* Plans Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 animate-fade-up delay-2">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5 items-stretch animate-fade-up delay-2">
         {plans.map((plan) => (
           <div
             key={plan.name}
-            className={`glass-card p-6 flex flex-col relative overflow-hidden ${
+            className={`glass-card h-full p-5 sm:p-6 flex flex-col relative overflow-hidden ${
               plan.highlight ? "ring-1 ring-cyan/30" : ""
             }`}
           >
@@ -153,10 +138,8 @@ export default function BillingPage() {
       </div>
 
       {/* Invoice History */}
-      <div className="glass-card p-5 animate-fade-up delay-3">
-        <h3 className="text-sm font-semibold mb-4" style={{ color: "var(--text-primary)" }}>
-          Recent Invoices
-        </h3>
+      <div className="glass-card dash-card animate-fade-up delay-3">
+        <CardHeader icon={Receipt} title="Recent Invoices" />
         <div className="flex flex-col gap-2">
           {invoices.length === 0 && (
             <EmptyState title="No invoices yet" icon={Receipt} message="Invoices will appear here once payments are live." />
