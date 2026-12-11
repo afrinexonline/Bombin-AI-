@@ -153,7 +153,7 @@ export default function MobileNav() {
                 type="button"
                 onClick={close}
                 aria-label="Close menu"
-                className={`${tap} w-9 h-9 rounded-xl flex items-center justify-center glass-pill`}
+                className={`${tap} w-10 h-10 rounded-xl flex items-center justify-center glass-pill`}
                 style={{ touchAction: "manipulation", color: "var(--text-secondary)" }}
               >
                 <X className="w-4 h-4" />

@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useRef, useState } from "react";
+import Modal from "../../ui/Modal";
 import { ArrowDown, Expand, X } from "lucide-react";
 import { BrowserFrame, Carousel, LaptopFrame, PhoneFrame, Scaled, ShowcaseHeading } from "./Frames";
 import { DESK, MOB, WEBSITE_DESIGNS, type WebsiteDesign } from "./WebsiteDesigns";
@@ -50,42 +50,21 @@ function DeviceCard({ d, onOpen }: { d: WebsiteDesign; onOpen: () => void }) {
 }
 
 function FullView({ d, onClose, onPrice }: { d: WebsiteDesign; onClose: () => void; onPrice: () => void }) {
-  const card = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
 
-  useEffect(() => {
-    const html = document.documentElement;
-    const prev = [html.style.overflow, document.body.style.overflow];
-    html.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-    closeBtn.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { e.preventDefault(); closeRef.current(); return; }
-      if (e.key !== "Tab" || !card.current) return;
-      const els = card.current.querySelectorAll<HTMLElement>("button");
-      const first = els[0], last = els[els.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      html.style.overflow = prev[0];
-      document.body.style.overflow = prev[1];
-    };
-  }, []);
-
-  return createPortal(
-    <div className="fixed inset-0 z-[150] flex items-stretch justify-center bg-[rgba(3,6,18,0.7)] backdrop-blur-md sm:items-center sm:p-6" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div
-        ref={card}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="wd-title"
-        className="relative flex h-full w-full flex-col overflow-hidden border-[#01C4FA]/20 bg-[#070d22]/95 shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_40px_rgba(1,196,250,0.12)] backdrop-blur-2xl animate-fade-in sm:h-auto sm:max-h-[92vh] sm:max-w-5xl sm:rounded-3xl sm:border light:border-[#233067]/12 light:bg-[#f2f5fb]/97"
-      >
+  // Step 5E: the shared pop-up wrapper (components/ui/Modal) handles the outside tap,
+  // Escape, focus and the scroll lock. On phones a thin dimmed strip stays visible at the top
+  // so there is always somewhere "outside" to tap. The X stays in the header's top-right corner.
+  return (
+    <Modal
+      onClose={onClose}
+      labelledBy="wd-title"
+      initialFocus={closeBtn}
+      hideClose
+      layoutClassName="items-stretch pt-6 sm:items-center sm:p-6"
+      overlayClassName="bg-[rgba(3,6,18,0.7)] backdrop-blur-md"
+      panelClassName="relative flex h-full w-full flex-col overflow-hidden rounded-t-3xl border-t border-[#01C4FA]/20 bg-[#070d22]/95 shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_40px_rgba(1,196,250,0.12)] backdrop-blur-2xl animate-fade-in sm:h-auto sm:max-h-[92vh] sm:max-w-5xl sm:rounded-3xl sm:border light:border-[#233067]/12 light:bg-[#f2f5fb]/97"
+    >
         <div className="relative z-10 flex items-center justify-between gap-3 border-b border-[var(--border-card)] px-5 py-4 sm:px-7">
           <div className="min-w-0">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#01C4FA]">{d.brand}</p>
@@ -128,9 +107,7 @@ function FullView({ d, onClose, onPrice }: { d: WebsiteDesign; onClose: () => vo
             <ArrowDown className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
-      </div>
-    </div>,
-    document.body,
+    </Modal>
   );
 }
 

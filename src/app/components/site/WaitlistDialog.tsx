@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { BellRing, CircleCheck, Loader2, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { BellRing, CircleCheck, Loader2 } from "lucide-react";
+import Modal from "../ui/Modal";
 import { WAITLIST_CHANNELS, channelsFor, checkWaitlist, type WaitlistChannel, type WaitlistChoice, type WaitlistErrors } from "../../lib/waitlist";
 import { SocialIcon } from "./SocialIcons";
 
@@ -28,35 +28,9 @@ export default function WaitlistDialog({ initial, tone = "auto", onClose }: { in
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<"joined" | "already" | null>(null);
-  const card = useRef<HTMLDivElement>(null);
   const firstField = useRef<HTMLInputElement>(null);
   const sending = useRef(false);
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
-
-  // Lock the page, focus the first field, Escape closes, Tab stays inside.
-  useEffect(() => {
-    const html = document.documentElement;
-    const prev = [html.style.overflow, document.body.style.overflow];
-    html.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-    firstField.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !sending.current) { e.preventDefault(); closeRef.current(); return; }
-      if (e.key !== "Tab" || !card.current) return;
-      const els = card.current.querySelectorAll<HTMLElement>("button:not([disabled]), input");
-      if (!els.length) return;
-      const first = els[0], last = els[els.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      html.style.overflow = prev[0];
-      document.body.style.overflow = prev[1];
-    };
-  }, []);
+  // Step 5E: the shared pop-up wrapper (components/ui/Modal) handles closing, focus and scroll lock.
 
   const submit = async () => {
     if (sending.current) return;
@@ -96,29 +70,17 @@ export default function WaitlistDialog({ initial, tone = "auto", onClose }: { in
   const label = `mb-1.5 flex items-center justify-between text-sm font-semibold text-white/75 ${auto ? "light:text-[#233067]/80" : ""}`;
   const err = `mt-1.5 text-[13px] font-medium text-[#ff9b9b] ${auto ? "light:text-[#c0392b]" : ""}`;
 
-  return createPortal(
-    <div
-      className="fixed inset-0 z-[160] flex items-center justify-center bg-[rgba(3,6,18,0.62)] p-4 backdrop-blur-md"
-      onMouseDown={(e) => { if (e.target === e.currentTarget && !sending.current) onClose(); }}
+  return (
+    <Modal
+      onClose={onClose}
+      busy={busy}
+      labelledBy="wl-title"
+      zClassName="z-[160]"
+      initialFocus={firstField}
+      panelClassName={`relative max-h-[92vh] w-full max-w-md overflow-y-auto overscroll-contain rounded-3xl border border-[#01C4FA]/25 bg-[#0b1230]/[0.96] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.55),0_0_40px_rgba(1,196,250,0.14)] backdrop-blur-2xl animate-fade-in ${auto ? "light:border-[#233067]/12 light:bg-[#f7f9fc]/[0.98] light:shadow-[0_24px_60px_rgba(35,48,103,0.2)]" : ""}`}
+      closeClassName={`text-white/60 hover:bg-white/10 hover:text-white ${auto ? "light:text-[#233067]/60 light:hover:bg-[#233067]/10" : ""}`}
     >
-      <div
-        ref={card}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="wl-title"
-        className={`relative max-h-[92vh] w-full max-w-md overflow-y-auto overscroll-contain rounded-3xl border border-[#01C4FA]/25 bg-[#0b1230]/[0.96] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.55),0_0_40px_rgba(1,196,250,0.14)] backdrop-blur-2xl animate-fade-in ${auto ? "light:border-[#233067]/12 light:bg-[#f7f9fc]/[0.98] light:shadow-[0_24px_60px_rgba(35,48,103,0.2)]" : ""}`}
-      >
         <div className="pointer-events-none absolute -top-20 left-1/2 z-0 h-40 w-64 -translate-x-1/2 rounded-full bg-[#01C4FA]/20 blur-3xl" aria-hidden="true" />
-        <button
-          type="button"
-          onClick={onClose}
-          disabled={busy}
-          aria-label="Close"
-          style={{ touchAction: "manipulation" }}
-          className={`pointer-events-auto absolute right-3 top-3 z-30 flex h-10 w-10 cursor-pointer touch-action-manipulation items-center justify-center rounded-full text-white/60 hover:bg-white/10 hover:text-white disabled:opacity-40 ${auto ? "light:text-[#233067]/60 light:hover:bg-[#233067]/10" : ""}`}
-        >
-          <X className="h-5 w-5" aria-hidden="true" />
-        </button>
 
         <div className="relative z-10">
           {done ? (
@@ -217,8 +179,6 @@ export default function WaitlistDialog({ initial, tone = "auto", onClose }: { in
             </>
           )}
         </div>
-      </div>
-    </div>,
-    document.body,
+    </Modal>
   );
 }

@@ -5,9 +5,36 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, MessageCircle, Pause, Play } from "lucide-react";
 import { Dove } from "../icons/DoveIcons";
-import { LaptopFrame, PhoneFrame, Scaled } from "../services/showcase/Frames";
-import { DESK, MOB, WEBSITE_DESIGNS } from "../services/showcase/WebsiteDesigns";
-import { MARKETING_PREVIEWS, PREVIEW_H, PREVIEW_W } from "../services/showcase/MarketingShowcase";
+import { useOnScreen } from "../../lib/useOnScreen";
+import dynamic from "next/dynamic";
+import { Instrument_Serif } from "next/font/google";
+
+/* Step 5E: the elegant italic used only for "Sleeps / Tires / Forgets" on slide 4.
+   Not preloaded (slide 4 is never the first thing on screen); text shows at once and swaps in. */
+const serif = Instrument_Serif({ weight: "400", style: "italic", subsets: ["latin"], display: "swap", preload: false });
+
+/* Cyan highlight, exactly like slide 1's "Cash" / "Sleep" (alt = the second colour order). */
+function Hi({ children, alt }: { children: ReactNode; alt?: boolean }) {
+  return (
+    <span className={`bg-gradient-to-r ${alt ? "from-[#9BE9FF] via-[#01C4FA] to-[#9BE9FF]" : "from-[#01C4FA] via-[#9BE9FF] to-[#01C4FA]"} bg-[size:200%] bg-clip-text text-transparent [box-decoration-break:clone] motion-safe:animate-gradient-shift`}>
+      {children}
+    </span>
+  );
+}
+
+/* Highlight + italic serif (slide 4). Slightly larger so it matches the bold words' height. */
+function HiSerif({ children }: { children: ReactNode }) {
+  return (
+    <span className={`${serif.className} inline-block bg-gradient-to-r from-[#9BE9FF] via-[#01C4FA] to-[#9BE9FF] bg-[size:200%] bg-clip-text pr-[0.06em] text-[1.12em] font-normal italic leading-[0.9] tracking-normal text-transparent motion-safe:animate-gradient-shift`}>
+      {children}
+    </span>
+  );
+}
+
+/* Step 5E: the website and marketing mock-ups (slides 3 and 5) are downloaded only when
+   their slide is about to show, so they don't slow down the first load. */
+const WebsiteVisual = dynamic(() => import("./HeroShowcaseVisuals").then((m) => m.WebsiteVisual), { ssr: false });
+const MarketingVisual = dynamic(() => import("./HeroShowcaseVisuals").then((m) => m.MarketingVisual), { ssr: false });
 
 /*
  * Landing page hero: six slides (Step 4C). Wording is the founder's exact copy.
@@ -67,25 +94,6 @@ function PhotoVisual({ base, alt, load, priority, mobilePos = "object-top" }: { 
   );
 }
 
-function WebsiteVisual() {
-  const d = WEBSITE_DESIGNS[0];
-  return (
-    <div className="hero-float relative mx-auto w-full pb-[7%] pr-[13%]" aria-hidden="true">
-      <div className="absolute inset-[10%] rounded-full bg-[#01C4FA]/25 blur-3xl" />
-      <div className="relative">
-        <LaptopFrame>
-          <Scaled width={DESK.w} height={DESK.h}>{d.screens[0].render()}</Scaled>
-        </LaptopFrame>
-      </div>
-      <div className="absolute bottom-0 right-0 w-[27%]">
-        <PhoneFrame>
-          <Scaled width={MOB.w} height={MOB.h}>{d.mobile()}</Scaled>
-        </PhoneFrame>
-      </div>
-    </div>
-  );
-}
-
 const BUBBLES: { text: string; side: "l" | "r"; pos: string; delay: string }[] = [
   { text: "How much last?", side: "l", pos: "left-0 top-[4%]", delay: "0s" },
   { text: "₦45,000, and delivery is free today 😊", side: "r", pos: "right-0 top-[17%]", delay: "0.8s" },
@@ -127,26 +135,6 @@ function AIVisual() {
           style={{ animationDelay: b.delay }}
         >
           {b.text}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function MarketingVisual() {
-  const picks = [MARKETING_PREVIEWS[0], MARKETING_PREVIEWS[1], MARKETING_PREVIEWS[2]];
-  return (
-    <div className="relative h-full w-full" aria-hidden="true">
-      <div className="absolute inset-[15%] rounded-full bg-[#01C4FA]/20 blur-3xl" />
-      {picks.map((p, i) => (
-        <div
-          key={p.label}
-          className={`hero-float absolute w-[34%] ${i === 0 ? "left-[4%] top-[14%] -rotate-6" : i === 1 ? "z-10 left-[33%] top-[2%]" : "right-[4%] top-[14%] rotate-6"}`}
-          style={{ animationDelay: `${i * 0.7}s` }}
-        >
-          <PhoneFrame>
-            <Scaled width={PREVIEW_W} height={PREVIEW_H}>{p.render()}</Scaled>
-          </PhoneFrame>
         </div>
       ))}
     </div>
@@ -279,7 +267,7 @@ export default function HeroSlider({ onSignUp }: { onSignUp: () => void }) {
     {
       key: "dms-everywhere",
       label: "One AI for all your DMs",
-      headline: "DMs Everywhere? Let One AI Handle Them.",
+      headline: <>DMs <Hi>Everywhere</Hi>? Let <span className="whitespace-nowrap"><Hi alt>One AI</Hi></span> <span className="whitespace-nowrap">Handle Them.</span></>,
       sub: "Bombin replies to your WhatsApp customers, Instagram and TikTok in seconds.",
       buttons: [{ label: "Create your AI employee", kind: "primary", onClick: onSignUp, icon: true }],
       extra: (
@@ -297,7 +285,7 @@ export default function HeroSlider({ onSignUp }: { onSignUp: () => void }) {
     {
       key: "websites",
       label: "Website development",
-      headline: "Your Business Deserves a Website That Sells.",
+      headline: <>Your Business Deserves a <span className="whitespace-nowrap"><Hi>Website That Sells</Hi>.</span></>,
       sub: "Beautiful, fast websites for every kind of business, built by Bombin and ready for your customers.",
       buttons: [{ label: "Request a quote", kind: "primary", href: "/services/website-development#calculator", icon: true }],
       visual: () => <Fit ratio={1.6}><WebsiteVisual /></Fit>,
@@ -305,7 +293,14 @@ export default function HeroSlider({ onSignUp }: { onSignUp: () => void }) {
     {
       key: "ai-sales-rep",
       label: "AI sales rep",
-      headline: "AI Sales Rep That Speaks Pidgin and English. Never Sleeps. Never Tires. Never Forgets.",
+      headline: (
+        <>
+          AI Sales Rep That Speaks <Hi>Pidgin</Hi> and <Hi alt>English</Hi>.{" "}
+          <span className="whitespace-nowrap">Never <HiSerif>Sleeps</HiSerif>.</span>{" "}
+          <span className="whitespace-nowrap">Never <HiSerif>Tires</HiSerif>.</span>{" "}
+          <span className="whitespace-nowrap">Never <HiSerif>Forgets</HiSerif>.</span>
+        </>
+      ),
       sub: "Bombin AI qualifies every lead, handles 'last price' and follows up until payment received, so your WhatsApp keeps selling day and night.",
       buttons: [
         { label: "Get started", kind: "primary", onClick: onSignUp, icon: true },
@@ -316,7 +311,7 @@ export default function HeroSlider({ onSignUp }: { onSignUp: () => void }) {
     {
       key: "ai-marketing",
       label: "AI marketing",
-      headline: "Marketing That Thinks for You. Get millions of views and orders with the new AI marketing update.",
+      headline: <>Marketing That <Hi>Thinks</Hi> for You. Get millions of <Hi alt>views</Hi> and <Hi>orders</Hi> with new AI.</>,
       sub: "AI-powered content, SEO, ads and campaigns that bring real buyers to your door, 100% strategic.",
       buttons: [
         { label: "Request a quote", kind: "primary", href: "/services/ai-marketing#calculator", icon: true },
@@ -327,7 +322,7 @@ export default function HeroSlider({ onSignUp }: { onSignUp: () => void }) {
     {
       key: "how-much",
       label: "Instant replies",
-      headline: "Customer ask 'How much?' Bombin don already reply.",
+      headline: <>Customer ask <span className="whitespace-nowrap"><Hi>{"'How much?'"}</Hi></span> Bombin don <span className="whitespace-nowrap"><Hi alt>already reply</Hi>.</span></>,
       sub: "No more losing buyers because you were busy, having fun or sleeping. Your AI answers in seconds, in English or Pidgin, and keeps them talking till they pay.",
       buttons: [{ label: "Start selling with AI", kind: "primary", onClick: onSignUp, icon: true }],
       visual: (load) => <PhotoVisual base="vendor-happy" alt="A happy vendor smiling at her phone in her shop" load={load} />,
@@ -358,8 +353,9 @@ export default function HeroSlider({ onSignUp }: { onSignUp: () => void }) {
     return () => clearTimeout(t);
   }, []);
 
-  // Auto-advance.
-  const playing = !reduce && !userPaused && !hover;
+  // Auto-advance (Step 5E: only while the hero is on screen and the tab is visible).
+  const onScreen = useOnScreen(region, "0px");
+  const playing = !reduce && !userPaused && !hover && onScreen;
   useEffect(() => {
     if (!playing) return;
     const t = setInterval(() => {
@@ -432,7 +428,7 @@ export default function HeroSlider({ onSignUp }: { onSignUp: () => void }) {
               <div className={`relative z-10 mx-auto flex h-full max-w-7xl flex-col px-5 pb-16 pt-9 sm:px-8 sm:pt-12 md:flex-row md:items-center md:gap-8 md:pb-14 md:pt-0 ${s.slide1 ? "lg:justify-end" : ""}`}>
                 <div className={`max-w-[580px] shrink-0 md:max-w-none ${s.slide1 ? "md:w-[54%] lg:w-[40%] xl:w-[42%]" : "md:w-[48%]"}`}>
                   <h2
-                    className={`text-[clamp(25px,7.5vw,30px)] font-black leading-[1.12] tracking-tight text-white [overflow-wrap:normal] sm:text-4xl ${s.slide1 ? "lg:text-[40px] xl:text-5xl" : "lg:text-5xl"} ${reduce ? "" : "transition-all delay-150 duration-700"} ${on ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
+                    className={`text-[clamp(25px,7.5vw,30px)] font-black leading-[1.12] tracking-tight text-white [overflow-wrap:normal] sm:text-4xl lg:text-[40px] xl:text-5xl ${s.slide1 ? "" : "[text-wrap:balance]"} ${reduce ? "" : "transition-all delay-150 duration-700"} ${on ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
                   >
                     {s.headline}
                   </h2>
@@ -447,7 +443,8 @@ export default function HeroSlider({ onSignUp }: { onSignUp: () => void }) {
                   </div>
                 </div>
                 {s.slide1 && <Slide1PhonePhoto />}
-                {!s.photo && !s.slide1 && <div className="relative mt-6 min-h-0 flex-1 md:mt-0 md:h-[78%] md:max-h-[480px]">{s.visual(true)}</div>}
+                {/* Step 5E: drawn visuals are only built once their slide is next or showing (like the photos). */}
+                {!s.photo && !s.slide1 && <div className="relative mt-6 min-h-0 flex-1 md:mt-0 md:h-[78%] md:max-h-[480px]">{loaded.has(i) ? s.visual(true) : null}</div>}
               </div>
             </div>
           );

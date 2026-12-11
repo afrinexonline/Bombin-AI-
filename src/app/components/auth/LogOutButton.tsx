@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useCallback, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { LogOut, X } from "lucide-react";
+import { LogOut } from "lucide-react";
+import Modal from "../ui/Modal";
 import { logOut } from "../../lib/authEmail";
 import { useNavTransition } from "./NavTransition";
 
@@ -65,12 +65,13 @@ function LogOutDialog({ onClose }: { onClose: () => void }) {
   const router = useRouter();
   const { show } = useNavTransition();
   const busy = useRef(false);
-  const card = useRef<HTMLDivElement>(null);
+  const [leaving, setLeaving] = useState(false);
   const stayBtn = useRef<HTMLButtonElement>(null);
 
   const confirm = async () => {
     if (busy.current) return;
     busy.current = true;
+    setLeaving(true);
     show("Logging you out...");
     const clean = await logOut();
     if (clean) {
@@ -82,75 +83,22 @@ function LogOutDialog({ onClose }: { onClose: () => void }) {
     }
   };
 
-  useEffect(() => {
-    // Lock the page behind the pop-up (no background scrolling).
-    const html = document.documentElement;
-    const prevHtml = html.style.overflow;
-    const prevBody = document.body.style.overflow;
-    html.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-
-    // Focus moves into the pop-up, on the safe choice.
-    stayBtn.current?.focus();
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        if (!busy.current) onClose();
-        return;
-      }
-      if (e.key !== "Tab" || !card.current) return;
-      // Keep Tab inside the pop-up.
-      const items = card.current.querySelectorAll<HTMLElement>("button:not([disabled])");
-      if (!items.length) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      html.style.overflow = prevHtml;
-      document.body.style.overflow = prevBody;
-    };
-  }, [onClose]);
-
-  return createPortal(
-    <div
-      className="fixed inset-0 z-[150] flex items-center justify-center p-4 animate-fade-in"
-      onMouseDown={(e) => {
-        // Tapping the dimmed area (not the card) closes the pop-up.
-        if (e.target === e.currentTarget && !busy.current) onClose();
-      }}
-      style={{ background: "rgba(5, 8, 20, 0.65)", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" }}
+  // Step 5E: the shared pop-up wrapper (components/ui/Modal) handles the X, outside tap,
+  // Escape, focus (starts on "No, stay") and the scroll lock.
+  return (
+    <Modal
+      onClose={onClose}
+      busy={leaving}
+      role="alertdialog"
+      labelledBy="logout-title"
+      describedBy="logout-text"
+      initialFocus={stayBtn}
+      overlayClassName=""
+      overlayStyle={{ background: "rgba(5, 8, 20, 0.65)", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" }}
+      panelClassName="relative w-full max-w-sm overflow-hidden rounded-3xl border border-[#01C4FA]/25 bg-[#0b1230]/85 p-6 pt-8 text-center shadow-[0_20px_60px_rgba(0,0,0,0.55),0_0_40px_rgba(1,196,250,0.12)] backdrop-blur-2xl light:border-[#233067]/15 light:bg-white/90 light:shadow-[0_20px_60px_rgba(35,48,103,0.25)]"
     >
-      <div
-        ref={card}
-        role="alertdialog"
-        aria-modal="true"
-        aria-labelledby="logout-title"
-        aria-describedby="logout-text"
-        className="relative w-full max-w-sm overflow-hidden rounded-3xl border border-[#01C4FA]/25 bg-[#0b1230]/85 p-6 pt-8 text-center shadow-[0_20px_60px_rgba(0,0,0,0.55),0_0_40px_rgba(1,196,250,0.12)] backdrop-blur-2xl light:border-[#233067]/15 light:bg-white/90 light:shadow-[0_20px_60px_rgba(35,48,103,0.25)]"
-      >
         {/* Soft brand glow (decoration only) */}
         <div className="pointer-events-none absolute -top-16 left-1/2 z-0 h-32 w-56 -translate-x-1/2 rounded-full bg-[#01C4FA]/20 blur-3xl" aria-hidden="true" />
-
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          style={{ touchAction: "manipulation" }}
-          className="pointer-events-auto absolute right-3 top-3 z-30 touch-action-manipulation cursor-pointer flex h-9 w-9 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white light:text-[#233067]/60 light:hover:bg-[#233067]/10 light:hover:text-[#233067]"
-        >
-          <X className="h-5 w-5" />
-        </button>
 
         <div className="relative z-10">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#01C4FA]/30 bg-[#01C4FA]/10 text-[#01C4FA] shadow-[0_0_24px_rgba(1,196,250,0.25)] light:border-[#233067]/20 light:bg-[#233067]/[0.06] light:text-[#233067]">
@@ -184,8 +132,6 @@ function LogOutDialog({ onClose }: { onClose: () => void }) {
             </button>
           </div>
         </div>
-      </div>
-    </div>,
-    document.body,
+    </Modal>
   );
 }

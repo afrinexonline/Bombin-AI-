@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useOnScreen } from "../../lib/useOnScreen";
 import Image from "next/image";
 import { ClipboardList, Globe, Users } from "lucide-react";
 import { BRAND_ICONS, type BrandId } from "../services/brandIcons";
@@ -70,8 +71,10 @@ export function FlowNote({ children }: { children: ReactNode }) {
 
 export default function FlowDemo({ steps, label, soon }: { steps: FlowStep[]; label: string; soon?: boolean }) {
   const [lit, setLit] = useState(steps.length); // all lit before the page loads and with reduce motion
+  const box = useRef<HTMLElement>(null);
+  const onScreen = useOnScreen(box); // Step 5E: only animate while visible
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!onScreen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let i = steps.length + 1; // the first tick starts the run from step 0
     const tick = () => {
       i = (i + 1) % (steps.length + 2); // a short pause on the full picture
@@ -79,10 +82,10 @@ export default function FlowDemo({ steps, label, soon }: { steps: FlowStep[]; la
     };
     const t = setInterval(tick, 1300);
     return () => clearInterval(t);
-  }, [steps.length]);
+  }, [steps.length, onScreen]);
 
   return (
-    <figure className="relative mx-auto w-full max-w-5xl" aria-label={label}>
+    <figure ref={box} className="relative mx-auto w-full max-w-5xl" aria-label={label}>
       <div className="flex flex-col items-stretch md:flex-row md:items-stretch">
         {steps.map((s, i) => {
           const on = i < lit;

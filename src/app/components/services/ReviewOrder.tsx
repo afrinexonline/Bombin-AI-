@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useRef, useState } from "react";
+import Modal from "../ui/Modal";
 import { CircleCheck, Clock, Loader2, MessageCircle, X } from "lucide-react";
 import { SERVICES, headlinePrice, naira, quote as makeQuote, type Choices, type Quote, type ServiceId } from "../../lib/pricing";
 import { NOTES_MAX, checkContact, makeReference, orderMessage, whatsAppLink, type ContactErrors, type ContactInput } from "../../lib/orders";
@@ -42,33 +42,11 @@ export default function ReviewOrder({ service, choices, onClose }: { service: Se
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [done, setDone] = useState<{ reference: string; url: string; saved: boolean } | null>(null);
-  const card = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const sending = useRef(false);
-
-  // Lock the page behind, focus inside, Escape closes, Tab stays inside.
-  useEffect(() => {
-    const html = document.documentElement;
-    const prev = [html.style.overflow, document.body.style.overflow];
-    html.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-    closeBtn.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !sending.current) { e.preventDefault(); onClose(); return; }
-      if (e.key !== "Tab" || !card.current) return;
-      const els = card.current.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input, textarea');
-      if (!els.length) return;
-      const first = els[0], last = els[els.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      html.style.overflow = prev[0];
-      document.body.style.overflow = prev[1];
-    };
-  }, [onClose]);
+  // Step 5E: the shared pop-up wrapper (components/ui/Modal) handles the outside tap,
+  // Escape, focus and the scroll lock. On phones a thin dimmed strip stays visible at the top
+  // so there is always somewhere "outside" to tap (nothing closes it while the order is sending).
 
   const set = (k: keyof ContactInput) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -140,18 +118,16 @@ export default function ReviewOrder({ service, choices, onClose }: { service: Se
   const monthlyLines = q.lines.filter((l) => l.part === "monthly");
   const mainLabel = q.main === "monthly" ? "Estimated price per month" : "Estimated one-time price";
 
-  return createPortal(
-    <div
-      className="fixed inset-0 z-[150] flex items-stretch justify-center bg-[rgba(3,6,18,0.62)] backdrop-blur-md sm:items-center sm:p-6"
-      onMouseDown={(e) => { if (e.target === e.currentTarget && !sending.current && !done) onClose(); }}
+  return (
+    <Modal
+      onClose={onClose}
+      busy={busy}
+      labelledBy="review-title"
+      initialFocus={closeBtn}
+      hideClose
+      layoutClassName="items-stretch pt-6 sm:items-center sm:p-6"
+      panelClassName="relative flex h-full w-full flex-col overflow-hidden rounded-t-3xl border-t border-[#01C4FA]/20 bg-[#070d22]/95 shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_40px_rgba(1,196,250,0.12)] backdrop-blur-2xl animate-fade-in sm:h-auto sm:max-h-[92vh] sm:max-w-2xl sm:rounded-3xl sm:border light:border-[#233067]/12 light:bg-[#f7f9fc]/97"
     >
-      <div
-        ref={card}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="review-title"
-        className="relative flex h-full w-full flex-col overflow-hidden border-[#01C4FA]/20 bg-[#070d22]/95 shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_40px_rgba(1,196,250,0.12)] backdrop-blur-2xl animate-fade-in sm:h-auto sm:max-h-[92vh] sm:max-w-2xl sm:rounded-3xl sm:border light:border-[#233067]/12 light:bg-[#f7f9fc]/97"
-      >
         <div className="pointer-events-none absolute -top-24 left-1/2 z-0 h-48 w-80 -translate-x-1/2 rounded-full bg-[#01C4FA]/15 blur-3xl" aria-hidden="true" />
 
         {/* Header */}
@@ -338,8 +314,6 @@ export default function ReviewOrder({ service, choices, onClose }: { service: Se
             </>
           )}
         </div>
-      </div>
-    </div>,
-    document.body,
+    </Modal>
   );
 }

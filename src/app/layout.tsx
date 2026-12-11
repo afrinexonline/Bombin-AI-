@@ -4,6 +4,7 @@ import "./globals.css";
 import ThemeProvider from "./components/ThemeProvider";
 import OnboardingProvider from "./context/OnboardingContext";
 import { NavTransitionProvider } from "./components/auth/NavTransition";
+import MotionGuard from "./components/MotionGuard";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -82,6 +83,30 @@ d.style.background=t==="light"?"#F4F5F7":"#000";
 l.replace(dest+h);
 }catch(e){}})();`;
 
+/*
+ * Step 5E: every page starts at the top when it is first opened or refreshed.
+ * - A link to a section on purpose (an address with #something, e.g. #calculator) still
+ *   jumps there.
+ * - Back/Forward keep the browser's normal behaviour (returns to where you were).
+ * Turning restoration back on after load keeps Back natural for later steps.
+ */
+const START_AT_TOP = `(function(){try{
+var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];
+if(nav&&nav.type==="back_forward")return;
+var h=location.hash||"";
+if(h.length>1&&!/access_token=|error/.test(h))return;
+var hasSR="scrollRestoration" in history;
+if(hasSR)history.scrollRestoration="manual";
+var on=true;
+function stop(){on=false;}
+["wheel","touchstart","keydown","pointerdown"].forEach(function(e){addEventListener(e,stop,{once:true,passive:true});});
+function top(){if(on&&(window.scrollY||window.pageYOffset))window.scrollTo(0,0);}
+top();
+addEventListener("DOMContentLoaded",top);
+addEventListener("load",function(){top();requestAnimationFrame(top);
+setTimeout(function(){top();on=false;if(hasSR)history.scrollRestoration="auto";},700);});
+}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -97,8 +122,10 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: EMAIL_LINK_FORWARD }} />
         <script dangerouslySetInnerHTML={{ __html: IOS_NO_AUTO_ZOOM }} />
+        <script dangerouslySetInnerHTML={{ __html: START_AT_TOP }} />
       </head>
       <body className="min-h-full">
+        <MotionGuard />
         <ThemeProvider>
           <NavTransitionProvider>
             <OnboardingProvider>{children}</OnboardingProvider>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { Suspense, useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "./lib/supabaseClient";
 import { clearLocalLogin, clearLocalLoginIfAny, isEmailConfirmed, markEmailSent, markLinkKind, savePendingEmail } from "./lib/authEmail";
@@ -8,6 +8,7 @@ import { AUTH_MSG, isOffline, mayHaveReachedServer, networkMessage, waitUntilOnl
 import { useNavTransition } from "./components/auth/NavTransition";
 import PasswordField from "./components/auth/PasswordField";
 import SiteHeader from "./components/site/SiteHeader";
+import Modal from "./components/ui/Modal";
 import SiteFooter from "./components/site/SiteFooter";
 import WhatsAppSimulator from "./components/site/WhatsAppSimulator";
 import HeroSlider from "./components/site/HeroSlider";
@@ -124,6 +125,11 @@ export default function LandingPage() {
   const [signUpTried, setSignUpTried] = useState(false);
   // A throwaway / no-mail problem already shown under the email box.
   const [signUpEmailProblem, setSignUpEmailProblem] = useState<string | null>(null);
+
+  // Step 5E: closing a log-in / sign-up pop-up (X, tap outside, Escape) keeps what was typed
+  // for this visit, except passwords, which are always cleared.
+  const closeLogin = () => { setIsLoginModalOpen(false); setLoginPassword(""); };
+  const closeSignUp = () => { setIsSignUpModalOpen(false); setSignUpPassword(""); };
 
   // Links like /?signup=1 or /?login=1 (from the email screens) open the right pop-up.
   useEffect(() => {
@@ -329,9 +335,13 @@ export default function LandingPage() {
       <SiteHeader tone="dark" brandHeading sticky={false} onLogin={() => setIsLoginModalOpen(true)} onSignup={() => setIsSignUpModalOpen(true)} />
 
       {/* ── HERO: six-slide slider (Step 4C) ─────────────── */}
+      {/* Step 5E: each <Suspense> block below lets the phone set up the page in smaller steps (no freezing); nothing changes on screen. */}
+      <Suspense fallback={null}>
       <HeroSlider onSignUp={() => setIsSignUpModalOpen(true)} />
+      </Suspense>
 
       {/* ── LIVE DEMO: the WhatsApp chat simulator (moved out of the hero in Step 4C) ── */}
+      <Suspense fallback={null}>
       <section id="live-demo" aria-labelledby="live-demo-title" className="relative z-10 scroll-mt-4 overflow-hidden bg-black px-5 py-20 sm:px-8">
         <div className="pointer-events-none absolute left-1/2 top-1/3 z-0 h-80 w-[70%] -translate-x-1/2 rounded-full bg-[#01C4FA]/[0.08] blur-3xl" aria-hidden="true" />
         <div className="relative z-10 mx-auto max-w-5xl">
@@ -390,8 +400,11 @@ export default function LandingPage() {
         </section>
       </div>
 
+      </Suspense>
+      {/* Step 5E: "cv-auto" lets the browser skip drawing sections far below the screen until you scroll near them. */}
       {/* ── PROBLEM & AGONY SECTION [Node 4] (dark) ────────────── */}
-      <div className="lp-dark relative bg-gradient-to-b from-[#0a0a0c] via-[#0e162f]/40 to-[#0a0a0c]">
+      <Suspense fallback={null}>
+      <div className="cv-auto lp-dark relative bg-gradient-to-b from-[#0a0a0c] via-[#0e162f]/40 to-[#0a0a0c]">
         <section className="relative z-10 max-w-7xl mx-auto px-6 py-24">
           <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white leading-tight mb-12 text-center max-w-3xl mx-auto">
             Get an advanced{" "}
@@ -422,7 +435,7 @@ export default function LandingPage() {
       </div> {/* end Problem wrapper */}
 
       {/* ── MECHANICAL EDGE SECTION [Node 6] (white section, Step 5C) ─────────────── */}
-      <div className="lp-white lp-light">
+      <div className="cv-auto lp-white lp-light">
         {/* Faint blueprint grid (decoration) */}
         <div className="absolute inset-0 pointer-events-none z-0 [background-image:linear-gradient(to_right,rgba(35,48,103,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(35,48,103,0.045)_1px,transparent_1px)] [background-size:3rem_3rem] [mask-image:linear-gradient(to_bottom,transparent,#000_20%,#000_80%,transparent)]" aria-hidden="true" />
         <section className="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-28">
@@ -459,7 +472,7 @@ export default function LandingPage() {
       </div> {/* end Mechanical Edge wrapper */}
 
       {/* ── FEATURE SHOWCASE — 6-Card Grid ────────────── */}
-      <section className="lp-dark relative z-10 max-w-7xl mx-auto px-6 py-24">
+      <section className="cv-auto lp-dark relative z-10 max-w-7xl mx-auto px-6 py-24">
         <div className="text-center max-w-3xl mx-auto mb-14">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4">
             Engineered to Convert. Built for the{" "}
@@ -730,8 +743,10 @@ export default function LandingPage() {
         </div>
       </section>
 
+      </Suspense>
       {/* ── USE-CASE CAROUSEL — Auto-Sliding Marquee (white section, Step 5C) ──── */}
-      <div className="lp-white lp-light lp-join-bottom">
+      <Suspense fallback={null}>
+      <div className="cv-auto lp-white lp-light lp-join-bottom">
       <section className="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-16">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 animate-fade-up text-[#141A3A]">
@@ -772,7 +787,7 @@ export default function LandingPage() {
       </div>
 
       {/* ── FAQ ACCORDION (very light blue section, Step 5C) ───────────── */}
-      <div className="lp-white lp-light lp-tint lp-join-top">
+      <div className="cv-auto lp-white lp-light lp-tint lp-join-top">
       <section className="relative z-10 max-w-3xl mx-auto px-6 pt-16 pb-32">
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 animate-fade-up text-[#141A3A]">
@@ -825,7 +840,7 @@ export default function LandingPage() {
       </div>
 
       {/* ── CTA SECTION ───────────────────────────────── */}
-      <section className="relative z-10 max-w-5xl mx-auto px-6 py-28 text-center">
+      <section className="cv-auto relative z-10 max-w-5xl mx-auto px-6 py-28 text-center">
         <div className="absolute inset-0 bg-[#01C4FA]/[0.03] rounded-3xl filter blur-3xl pointer-events-none z-0" />
 
         <div className="glass-heavy liquid-shimmer neon-glow-cyan p-10 sm:p-16 border border-white/10 relative overflow-hidden shine-effect animate-shimmer animate-fade-up delay-1">
@@ -864,19 +879,20 @@ export default function LandingPage() {
       {/* ── FOOTER ────────────────────────────────────── */}
       {/* Shared footer (Step 5D-1) */}
       <SiteFooter tone="dark" />
+      </Suspense>
 
       {/* ── SIGN-IN MODAL ─────────────────────────────── */}
       {isLoginModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-transparent backdrop-blur-xl animate-fade-in">
-          <div className="glass-heavy w-full max-w-md p-8 relative animate-scale-in">
-            <button
-              onClick={() => setIsLoginModalOpen(false)}
-              style={{ touchAction: "manipulation" }}
-              className="pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer absolute top-4 right-4 text-white/40 hover:text-white transition-colors"
-            >
-              ✕
-            </button>
-            <h2 className="text-2xl font-bold mb-6 text-center text-white">Welcome Back</h2>
+        <Modal
+          onClose={closeLogin}
+          busy={loginLoading}
+          labelledBy="login-title"
+          zClassName="z-[100]"
+          overlayClassName="bg-transparent backdrop-blur-xl"
+          panelClassName="glass-heavy relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain p-8 pt-12 text-white animate-scale-in sm:pt-8"
+          closeClassName="text-white/55 hover:bg-white/10 hover:text-white"
+        >
+            <h2 id="login-title" className="text-2xl font-bold mb-6 text-center text-white">Welcome Back</h2>
             <form onSubmit={handleSignIn} className="space-y-4">
               <EmailField id="login-email" value={loginEmail} onChange={setLoginEmail} tone="dark" />
               <PasswordField
@@ -935,7 +951,7 @@ export default function LandingPage() {
               Don&apos;t have an account?{" "}
               <button
                 onClick={() => {
-                  setIsLoginModalOpen(false);
+                  closeLogin();
                   setIsSignUpModalOpen(true);
                 }}
                 style={{ touchAction: "manipulation" }}
@@ -944,22 +960,21 @@ export default function LandingPage() {
                 Start Selling
               </button>
             </p>
-          </div>
-        </div>
+        </Modal>
       )}
 
       {/* ── CREATE YOUR ACCOUNT MODAL ────────────────── */}
       {isSignUpModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-transparent backdrop-blur-xl animate-fade-in">
-          <div className="glass-heavy w-full max-w-md p-8 relative animate-scale-in">
-            <button
-              onClick={() => setIsSignUpModalOpen(false)}
-              style={{ touchAction: "manipulation" }}
-              className="pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer absolute top-4 right-4 text-white/40 hover:text-white transition-colors"
-            >
-              ✕
-            </button>
-            <h2 className="text-2xl font-bold mb-2 text-center bg-gradient-to-r from-[#01C4FA] via-white to-[#01C4FA] bg-[length:200%_auto] animate-gradient-shift bg-clip-text text-transparent drop-shadow-[0_0_16px_rgba(1,196,250,0.3)]">Create Your Account</h2>
+        <Modal
+          onClose={closeSignUp}
+          busy={signUpLoading}
+          labelledBy="signup-title"
+          zClassName="z-[100]"
+          overlayClassName="bg-transparent backdrop-blur-xl"
+          panelClassName="glass-heavy relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto overscroll-contain p-8 pt-12 text-white animate-scale-in sm:pt-8"
+          closeClassName="text-white/55 hover:bg-white/10 hover:text-white"
+        >
+            <h2 id="signup-title" className="text-2xl font-bold mb-2 text-center bg-gradient-to-r from-[#01C4FA] via-white to-[#01C4FA] bg-[length:200%_auto] animate-gradient-shift bg-clip-text text-transparent drop-shadow-[0_0_16px_rgba(1,196,250,0.3)]">Create Your Account</h2>
             <p className="text-xs text-center text-white/50 mb-6">Launch your AI sales engine in 5 minutes</p>
 
             <form onSubmit={handleSignUp} noValidate className="space-y-4">
@@ -1027,7 +1042,7 @@ export default function LandingPage() {
               Already have an account?{" "}
               <button
                 onClick={() => {
-                  setIsSignUpModalOpen(false);
+                  closeSignUp();
                   setIsLoginModalOpen(true);
                 }}
                 style={{ touchAction: "manipulation" }}
@@ -1036,8 +1051,7 @@ export default function LandingPage() {
                 Log In
               </button>
             </p>
-          </div>
-        </div>
+        </Modal>
       )}
     </main>
   );

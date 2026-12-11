@@ -324,9 +324,31 @@ body {
   cursor: pointer;
   position: relative;
   overflow: hidden;
+  isolation: isolate;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  animation: gradient-shift 4s ease infinite;
 }
+
+/* Step 5E: the slow colour drift is now a sliding layer the graphics chip moves (transform),
+   instead of repainting the background every frame. Same colours, same 4 s rhythm:
+   a 200% layer sliding left by half its width = background-position 0% -> 100%. */
+.btn-gradient::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(135deg, #01C4FA 0%, #0E7FC0 50%, #233067 100%);
+  z-index: -1;
+  pointer-events: none;
+  animation: btn-drift 4s ease infinite;
+  will-change: transform;
+}
+@keyframes btn-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-50%, 0, 0); }
+}
+.btn-gradient:disabled::after { animation: none; }
 
 .btn-gradient::before {
   content: '';
@@ -338,7 +360,6 @@ body {
   z-index: -1;
   filter: blur(12px);
   opacity: 0.5;
-  animation: gradient-shift 4s ease infinite;
   transition: opacity 0.3s;
 }
 
@@ -354,14 +375,14 @@ body {
 /* …and a soft breathing cyan glow the moment it's ready to press. */
 .btn-gradient.btn-ready {
   box-shadow: 0 0 18px rgba(1, 196, 250, 0.45), 0 0 42px rgba(1, 196, 250, 0.18);
-  animation: gradient-shift 4s ease infinite, btn-ready-glow 2.4s ease-in-out infinite;
+  animation: btn-ready-glow 2.4s ease-in-out infinite;
 }
 @keyframes btn-ready-glow {
   0%, 100% { box-shadow: 0 0 14px rgba(1, 196, 250, 0.35), 0 0 34px rgba(1, 196, 250, 0.12); }
   50% { box-shadow: 0 0 24px rgba(1, 196, 250, 0.6), 0 0 52px rgba(1, 196, 250, 0.25); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn-gradient.btn-ready { animation: none; }
+  .btn-gradient.btn-ready, .btn-gradient::after { animation: none; }
 }
 
 .btn-gradient:hover {
@@ -1884,4 +1905,24 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .btn-connect-apps, .btn-connect-soon, .app-pill { transition: none !important; }
   .connect-apps, .connect-apps * { animation: none !important; }
+}
+
+/* ===== Step 5E: speed ===== */
+/* Pause every animation that nobody can see: sections off screen (MotionGuard adds .motion-off),
+   hidden hero slides, and everything while the browser tab is in the background. */
+.motion-off, .motion-off *, .motion-off *::before, .motion-off *::after,
+[aria-roledescription="slide"][aria-hidden="true"] *,
+[aria-roledescription="slide"][aria-hidden="true"] *::before,
+[aria-roledescription="slide"][aria-hidden="true"] *::after,
+html.tab-hidden *, html.tab-hidden *::before, html.tab-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+/* Long pages: the browser skips drawing sections far below the screen until you scroll near them.
+   Nothing changes visually; `auto` remembers each section's real height once drawn. */
+.cv-auto { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* Phones: lighter frosted-glass blur (looks the same at phone size, far less work while scrolling). */
+@media (max-width: 767px) {
+  :root { --blur-xl: 16px; --blur-2xl: 24px; }
 }

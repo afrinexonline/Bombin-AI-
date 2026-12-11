@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useOnScreen } from "../../lib/useOnScreen";
 
 /*
  * The live WhatsApp chat simulator (moved here from the landing page in Step 4B so the
@@ -46,6 +47,9 @@ export default function WhatsAppSimulator() {
 
   const chatContainerRef = useRef<HTMLDivElement>(null);
   const lastAppliedStep  = useRef<number>(-1);
+  const rootRef = useRef<HTMLDivElement>(null);
+  // Step 5E: the chat only plays while it is on screen and the tab is visible.
+  const onScreen = useOnScreen(rootRef);
 
   // Auto-scroll the inner chat box only — never touches window scroll
   useEffect(() => {
@@ -56,7 +60,7 @@ export default function WhatsAppSimulator() {
 
   // Simulation loop — useRef gate ensures exactly-once execution per step
   useEffect(() => {
-    lastAppliedStep.current = -1;
+    if (!onScreen) return;
 
     const interval = setInterval(() => {
       lastAppliedStep.current = (lastAppliedStep.current + 1) % STEPS.length;
@@ -80,10 +84,10 @@ export default function WhatsAppSimulator() {
     }, 3800);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [onScreen]);
 
   return (
-    <div className="sim-glass w-full max-w-[420px] animate-floating pointer-events-auto relative z-30">
+    <div ref={rootRef} className="sim-glass w-full max-w-[420px] animate-floating pointer-events-auto relative z-30">
       <div className="sim-screen relative overflow-hidden rounded-[22px]">
         {/* WhatsApp header bar (frosted WhatsApp green) */}
         <div className="sim-header relative z-10 flex items-center justify-between px-4 py-3 shrink-0">

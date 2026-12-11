@@ -273,7 +273,7 @@ export function NavMobileButton({ tone = "auto", onLogin, onSignup }: { tone?: T
                     onClick={close}
                     aria-label="Close menu"
                     style={{ touchAction: "manipulation" }}
-                    className={`${TOUCH} flex h-9 w-9 items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-white ${auto ? "light:text-[#233067]/70 light:hover:bg-[#233067]/10" : ""}`}
+                    className={`${TOUCH} flex h-10 w-10 items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-white ${auto ? "light:text-[#233067]/70 light:hover:bg-[#233067]/10" : ""}`}
                   >
                     <X className="h-5 w-5" aria-hidden="true" />
                   </button>
