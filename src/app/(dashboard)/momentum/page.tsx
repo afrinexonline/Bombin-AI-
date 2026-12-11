@@ -5,6 +5,7 @@ import { deals as dealMomentum, formatNaira } from "../../lib/dashboardData";
 import EmptyState from "../../components/EmptyState";
 import NairaIcon from "../../components/NairaIcon";
 import { CardHeader, PageHeader, StatTile } from "../../components/CardHeader";
+import AppFilterGate from "../../components/apps/AppFilterGate";
 
 export default function MomentumPage() {
   const hasData = dealMomentum.length > 0;
@@ -32,6 +33,8 @@ export default function MomentumPage() {
         }
       />
 
+      {/* App filter (Step 5D-2) */}
+      <AppFilterGate what="deals">
       {/* Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 items-stretch animate-fade-up delay-1">
         <StatTile
@@ -124,6 +127,7 @@ export default function MomentumPage() {
           </div>
         )}
       </div>
+      </AppFilterGate>
     </>
   );
 }

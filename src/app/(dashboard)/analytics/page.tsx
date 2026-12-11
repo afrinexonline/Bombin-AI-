@@ -3,6 +3,7 @@ import { BarChart3, Percent, Trophy, Clock } from "lucide-react";
 import { analyticsSummary } from "../../lib/dashboardData";
 import NairaIcon from "../../components/NairaIcon";
 import { PageHeader, StatTile } from "../../components/CardHeader";
+import AppFilterGate from "../../components/apps/AppFilterGate";
 
 export const metadata = {
   title: "Analytics — BOMBIN AI",
@@ -15,6 +16,8 @@ export default function AnalyticsPage() {
     <>
       <PageHeader icon={BarChart3} title="Sales Analytics" subtitle="Performance metrics and closing insights" />
 
+      {/* App filter (Step 5D-2) */}
+      <AppFilterGate what="analytics">
       {/* Summary Stats Row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 items-stretch animate-fade-up delay-1">
         {analyticsSummary.map((stat, i) => (
@@ -30,6 +33,7 @@ export default function AnalyticsPage() {
 
       {/* Charts */}
       <AnalyticsSection />
+      </AppFilterGate>
     </>
   );
 }

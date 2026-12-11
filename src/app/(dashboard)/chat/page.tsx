@@ -5,6 +5,9 @@ import { Dove, DoveChat } from "../../components/icons/DoveIcons";
 import { useState, useRef, useEffect } from "react";
 import EmptyState from "../../components/EmptyState";
 import { PageHeader } from "../../components/CardHeader";
+import { AppLogo, AppPills, ComingSoonPanel, TOUCH } from "../../components/apps/AppUI";
+import { useConnectApps } from "../../components/apps/ConnectApps";
+import { appById, type AppId } from "../../lib/apps";
 
 interface Message {
   id: number;
@@ -12,6 +15,8 @@ interface Message {
   name?: string;
   text: string;
   time: string;
+  /** Which app the conversation came from (Step 5D-2: one inbox for all apps). */
+  app?: AppId;
 }
 
 // Real conversations arrive once WhatsApp and the AI engine are connected (M5/M6).
@@ -23,6 +28,11 @@ export default function ChatPage() {
   const [messages] = useState<Message[]>(preloadedMessages);
   const [inputText, setInputText] = useState("");
   const chatEndRef = useRef<HTMLDivElement>(null);
+  const [tab, setTab] = useState<"all" | AppId>("all");
+  const { openWaitlist } = useConnectApps();
+  const tabApp = tab === "all" ? null : appById(tab);
+  const soon = tabApp?.status === "coming_soon" ? tabApp : null;
+  const shown = messages.filter((m) => tab === "all" || (m.app ?? "whatsapp") === tab);
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -30,7 +40,12 @@ export default function ChatPage() {
 
   return (
     <div className="space-y-5">
-      <PageHeader icon={MessageSquare} title="Live Chat Monitor" subtitle="Watch your AI handle customer conversations in real-time" />
+      <PageHeader icon={MessageSquare} title="Live Chat Monitor" subtitle="One inbox for every app: watch your AI handle customer conversations" />
+
+      {/* App tabs (Step 5D-2) */}
+      <div className="animate-fade-up delay-1">
+        <AppPills mode="tabs" label="Conversations by app" value={tab} onChange={setTab} />
+      </div>
 
       {/* Toggle Bar */}
       <div className="glass-card p-4 rounded-2xl animate-fade-up delay-1">
@@ -80,8 +95,25 @@ export default function ChatPage() {
         className="glass-card rounded-2xl overflow-hidden animate-fade-up delay-2"
         style={{ maxHeight: "calc(100vh - 360px)", minHeight: "400px" }}
       >
-        <div className="overflow-y-auto p-5 space-y-5" style={{ maxHeight: "calc(100vh - 420px)", minHeight: "340px" }}>
-          {messages.length === 0 && (
+        <div role="tabpanel" aria-label={tabApp ? `${tabApp.name} conversations` : "All conversations"} className="overflow-y-auto p-5 space-y-5" style={{ maxHeight: "calc(100vh - 420px)", minHeight: "340px" }}>
+          {soon && (
+            <ComingSoonPanel
+              id={soon.id}
+              title={`${soon.name} is coming soon`}
+              message={`Bombin AI will reply to your ${soon.name} ${soon.id === "messenger" ? "messages" : "DMs and comments"} right here, next to WhatsApp.`}
+              action={
+                <button
+                  type="button"
+                  onClick={() => soon.waitlist && openWaitlist(soon.waitlist)}
+                  style={{ touchAction: "manipulation" }}
+                  className={`btn-connect-soon ${TOUCH} mt-1 inline-flex min-h-[42px] items-center rounded-xl px-5 text-sm font-semibold`}
+                >
+                  Join the waitlist
+                </button>
+              }
+            />
+          )}
+          {!soon && shown.length === 0 && (
             <EmptyState
               title="AI chat not connected yet"
               icon={MessageSquare}
@@ -89,7 +121,7 @@ export default function ChatPage() {
               className="min-h-[300px]"
             />
           )}
-          {messages.map((msg, index) => (
+          {!soon && shown.map((msg, index) => (
             <div
               key={msg.id}
               className={`chat-message ${msg.sender === "customer" ? "flex justify-start" : "flex justify-end"}`}
@@ -102,7 +134,7 @@ export default function ChatPage() {
                 >
                   {msg.sender === "customer" ? (
                     <>
-                      <UserIcon className="w-3 h-3" style={{ color: "var(--text-muted)" }} />
+                      {msg.app ? <AppLogo id={msg.app} size={14} /> : <UserIcon className="w-3 h-3" style={{ color: "var(--text-muted)" }} />}
                       <span className="text-[11px] font-semibold" style={{ color: "var(--text-muted)" }}>
                         {msg.name}
                       </span>

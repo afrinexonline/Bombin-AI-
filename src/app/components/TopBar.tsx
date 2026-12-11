@@ -1,19 +1,22 @@
 "use client";
 
-import { MessageCircle, Sun, Moon } from "lucide-react";
-import { useState } from "react";
+import { Sun, Moon } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useTheme } from "./ThemeProvider";
-import WhatsAppModal from "./WhatsAppModal";
 import Image from "next/image";
+import { useConnectApps } from "./apps/ConnectApps";
+import { AppStack } from "./apps/AppUI";
+import { anyConnected } from "../lib/apps";
 
 /*
  * Dashboard top bar (Step 5B: layout and look only).
- * Logo (phones), page title on Home, theme switch and the WhatsApp connect button.
+ * Logo (phones), page title on Home, theme switch and the Connect Apps button
+ * (Step 5D-2: opens the Connect Apps pop-up; replaces "Connect WhatsApp").
  * Other pages show their own title below, so the bar does not repeat "Dashboard" there.
  */
 export default function TopBar() {
-  const [isWhatsAppModalOpen, setIsWhatsAppModalOpen] = useState(false);
+  const { openApps } = useConnectApps();
+  const connected = anyConnected();
   const { theme, toggleTheme } = useTheme();
   const pathname = usePathname();
   const isHome = pathname === "/dashboard" || pathname === "/";
@@ -59,13 +62,15 @@ export default function TopBar() {
           </button>
 
           <button
-            onClick={() => setIsWhatsAppModalOpen(true)}
-            className="btn-whatsapp pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer flex items-center gap-1.5 sm:gap-2 text-[11px] min-[390px]:text-xs sm:text-sm whitespace-nowrap px-2.5 min-[390px]:px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl font-semibold transition-all hover:scale-[1.02]"
-            id="connect-whatsapp"
+            onClick={openApps}
+            className="btn-connect-apps pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer flex items-center gap-1.5 sm:gap-2.5 text-xs sm:text-sm whitespace-nowrap pl-2 pr-3 min-[390px]:pr-3.5 sm:pl-2.5 sm:pr-5 py-2 sm:py-2.5 rounded-xl font-semibold transition-all hover:scale-[1.02]"
+            id="connect-apps"
+            aria-haspopup="dialog"
+            aria-label={connected ? "Connect Apps (an app is connected)" : "Connect Apps"}
             style={{ touchAction: "manipulation" }}
           >
-            <MessageCircle className="w-3.5 sm:w-4 h-3.5 sm:h-4 shrink-0" />
-            <span>Connect WhatsApp</span>
+            <AppStack size={18} />
+            <span>Connect Apps</span>
           </button>
         </div>
         </div>
@@ -76,9 +81,6 @@ export default function TopBar() {
           </p>
         )}
       </header>
-
-      {/* WhatsApp QR Modal */}
-      <WhatsAppModal isOpen={isWhatsAppModalOpen} onClose={() => setIsWhatsAppModalOpen(false)} />
     </>
   );
 }

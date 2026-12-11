@@ -1830,3 +1830,58 @@ body {
 @keyframes nav-group-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .nav-sheet-group { animation: none; } }
 @keyframes soon-ring { 0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.6; } 50% { transform: translateX(-50%) scale(1.25); opacity: 0.15; } }
+
+/* ===== Step 5D-2: multi-app dashboard ===== */
+/* Connect Apps: brand cyan-to-navy gradient, white words (contrast 7:1+ on the navy half) */
+.btn-connect-apps {
+  background: linear-gradient(135deg, #01C4FA 0%, #0E7FC0 48%, #233067 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(10, 20, 60, 0.35);
+  box-shadow: 0 0 22px rgba(1, 196, 250, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.btn-connect-apps:hover { box-shadow: 0 0 30px rgba(1, 196, 250, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.btn-connect-apps:focus-visible, .btn-connect-soon:focus-visible, .app-pill:focus-visible { outline: 2px solid #01C4FA; outline-offset: 2px; }
+[data-theme="light"] .btn-connect-apps { border-color: rgba(35, 48, 103, 0.2); box-shadow: 0 6px 18px rgba(1, 140, 200, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+
+/* Coming-soon "Connect" (joins the waitlist): cyan glass */
+.btn-connect-soon {
+  color: #01C4FA;
+  background: rgba(1, 196, 250, 0.08);
+  border: 1px solid rgba(1, 196, 250, 0.4);
+  box-shadow: 0 0 16px rgba(1, 196, 250, 0.12);
+}
+.btn-connect-soon:hover { background: rgba(1, 196, 250, 0.16); box-shadow: 0 0 22px rgba(1, 196, 250, 0.28); }
+[data-theme="light"] .btn-connect-soon { color: #0A6E96; background: rgba(1, 196, 250, 0.08); border-color: rgba(1, 150, 200, 0.45); box-shadow: none; }
+
+/* Status chips */
+.app-chip-on { color: #6BF0A0; background: rgba(37, 211, 102, 0.12); border-color: rgba(37, 211, 102, 0.4); }
+.app-chip-on .app-chip-dot { background: #25D366; box-shadow: 0 0 8px #25D366; }
+.app-chip-off { color: var(--text-muted); background: var(--bg-pill); border-color: var(--border-card); }
+.app-chip-off .app-chip-dot { background: currentColor; opacity: 0.7; }
+.app-chip-soon { color: #01C4FA; background: rgba(1, 196, 250, 0.1); border-color: rgba(1, 196, 250, 0.35); }
+.app-chip-soon .app-chip-dot { background: #01C4FA; box-shadow: 0 0 6px #01C4FA; }
+[data-theme="light"] .app-chip-on { color: #11713A; }
+[data-theme="light"] .app-chip-soon { color: #0A6E96; }
+
+/* App tabs / filter */
+.app-pills-wrap { scrollbar-width: none; }
+.app-pills-wrap::-webkit-scrollbar { display: none; }
+.app-pills { background: var(--bg-pill); border: 1px solid var(--border-card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.app-pill { color: var(--text-muted); border: 1px solid transparent; }
+.app-pill:hover { color: var(--text-primary); }
+.app-pill.is-on {
+  color: var(--text-primary);
+  background: linear-gradient(135deg, rgba(1, 196, 250, 0.18), rgba(35, 48, 103, 0.22));
+  border-color: rgba(1, 196, 250, 0.45);
+  box-shadow: 0 0 16px rgba(1, 196, 250, 0.2);
+}
+[data-theme="light"] .app-pill.is-on { background: linear-gradient(135deg, rgba(1, 196, 250, 0.14), rgba(35, 48, 103, 0.06)); box-shadow: 0 4px 12px rgba(1, 140, 200, 0.15); }
+.app-pill-soon { color: #01C4FA; opacity: 0.85; }
+[data-theme="light"] .app-pill-soon { color: #0A6E96; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-connect-apps, .btn-connect-soon, .app-pill { transition: none !important; }
+  .connect-apps, .connect-apps * { animation: none !important; }
+}

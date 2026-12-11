@@ -4,6 +4,7 @@ import { User, Building2, MapPin, Mail, CreditCard, Landmark, Mic, Shield, Edit3
 import { useOnboarding } from "../../context/OnboardingContext";
 import LogOutButton from "../../components/auth/LogOutButton";
 import { CardHeader, PageHeader } from "../../components/CardHeader";
+import { ConnectedAppsSection } from "../../components/apps/YourApps";
 
 /* Same edit button as before (it has no action yet), now placed in the card header. */
 function EditButton() {
@@ -173,6 +174,9 @@ export default function ProfilePage() {
           </div>
         </div>
       </div>
+
+      {/* Connected apps (Step 5D-2) */}
+      <ConnectedAppsSection />
 
       {/* Log out (Step 3E): asks first, then logs out safely */}
       {/* The dashboard layout leaves room for the bottom bar and dove button */}
