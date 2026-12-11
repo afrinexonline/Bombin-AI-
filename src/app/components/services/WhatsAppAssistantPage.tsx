@@ -2,9 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { BellRing, Camera, Clock, Flame, Languages, MessageCircle, Music, ReceiptText, Tag, type LucideIcon } from "lucide-react";
+import type { ComponentType } from "react";
+import { BellRing, Clock, Flame, Languages, MessageCircle, ReceiptText, Tag, type LucideIcon } from "lucide-react";
+import { InstagramIcon, MessengerIcon, TikTokIcon } from "../site/SocialIcons";
 import { DoveSpark } from "../icons/DoveIcons";
 import SiteHeader from "../site/SiteHeader";
+import SiteFooter from "../site/SiteFooter";
 import WhatsAppSimulator from "../site/WhatsAppSimulator";
 import WaitlistDialog from "../site/WaitlistDialog";
 import { interestLink } from "../../lib/orders";
@@ -26,10 +29,11 @@ const FEATURES: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Flame, title: "Hands hot chats to you", text: "When a buyer is ready or needs a human touch, it passes the chat straight to you." },
 ];
 
-const SOON: { icon: LucideIcon; title: string; text: string; waitlist?: WaitlistChoice }[] = [
+const SOON: { icon: ComponentType<{ className?: string }>; title: string; text: string; waitlist?: WaitlistChoice }[] = [
   { icon: ReceiptText, title: "Receipt checking", text: "Reads payment screenshots and receipts for you." },
-  { icon: Camera, title: "Instagram assistant", text: "AI replies to Instagram DMs and comments.", waitlist: "instagram" },
-  { icon: Music, title: "TikTok assistant", text: "Turns TikTok comments and DMs into sales.", waitlist: "tiktok" },
+  { icon: InstagramIcon, title: "Instagram assistant", text: "AI replies to Instagram DMs and comments.", waitlist: "instagram" },
+  { icon: TikTokIcon, title: "TikTok assistant", text: "Turns TikTok comments and DMs into sales.", waitlist: "tiktok" },
+  { icon: MessengerIcon, title: "Messenger assistant", text: "AI answers your Facebook Messenger chats and closes sales.", waitlist: "messenger" },
 ];
 
 export default function WhatsAppAssistantPage() {
@@ -129,7 +133,7 @@ export default function WhatsAppAssistantPage() {
         {/* ── Coming soon ── */}
         <section aria-labelledby="soon-title" className="mx-auto mt-20 max-w-6xl px-4 sm:px-6">
           <h2 id="soon-title" className="text-center text-2xl font-extrabold tracking-tight sm:text-3xl">Coming soon</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {SOON.map((f) => {
               const Icon = f.icon;
               return (
@@ -172,6 +176,8 @@ export default function WhatsAppAssistantPage() {
           </div>
         </section>
       </main>
+
+      <SiteFooter tone="auto" />
 
       {waitlist && <WaitlistDialog initial={waitlist} onClose={() => setWaitlist(null)} />}
     </div>

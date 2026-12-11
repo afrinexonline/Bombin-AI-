@@ -4,6 +4,7 @@ import { useCallback, useMemo, useState } from "react";
 import { ArrowDown, Clock, MessageCircle } from "lucide-react";
 import { DoveSpark } from "../icons/DoveIcons";
 import SiteHeader from "../site/SiteHeader";
+import SiteFooter from "../site/SiteFooter";
 import CalculatorCard from "./CalculatorCard";
 import AnimatedPrice from "./AnimatedPrice";
 import ReviewOrder from "./ReviewOrder";
@@ -206,6 +207,11 @@ export default function ServicePage({ service, headline, subheadline }: { servic
           </div>
         </section>
       </main>
+
+      {/* Room at the bottom on phones/tablets so the sticky price bar never covers the footer */}
+      <div className="pb-24 lg:pb-0 light:bg-[#F3F6FC]">
+        <SiteFooter tone="auto" />
+      </div>
 
       {/* Sticky price bar (phones and tablets) */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#01C4FA]/20 bg-[#070d22]/85 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_40px_rgba(0,0,0,0.45)] backdrop-blur-2xl lg:hidden light:border-[#233067]/12 light:bg-white/85 light:shadow-[0_-12px_40px_rgba(35,48,103,0.12)]">

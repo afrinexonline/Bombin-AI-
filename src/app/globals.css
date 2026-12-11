@@ -1806,3 +1806,27 @@ body {
 .sim-bubble-out { background: linear-gradient(160deg, rgba(225, 252, 206, 0.96), rgba(196, 240, 176, 0.88)); border-color: rgba(220, 255, 200, 0.7); box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.5), 0 0 16px -6px rgba(37, 211, 102, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.85); }
 .sim-footer { background: linear-gradient(180deg, rgba(7, 20, 42, 0.92), rgba(5, 14, 30, 0.96)); border-top: 1px solid rgba(1, 196, 250, 0.18); }
 @media (prefers-reduced-motion: reduce) { .animate-floating { animation: none !important; } }
+
+/* ═══ Step 5D-1: site menus and footer ═══ */
+/* Footer social icons: white (navy on light), each lights up in its own app colour on hover/tap/focus */
+.social-chip { transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, transform 0.25s ease; }
+.social-chip:hover, .social-chip:focus-visible, .social-chip:active {
+  color: var(--brand);
+  border-color: color-mix(in srgb, var(--brand) 55%, transparent);
+  background-color: color-mix(in srgb, var(--brand) 12%, transparent);
+  box-shadow: 0 0 18px -2px color-mix(in srgb, var(--brand) 60%, transparent);
+  transform: translateY(-1px);
+  outline: none;
+}
+/* X is black and white: white glow on dark, black on light */
+[data-theme="light"] .site-footer .social-x:hover, [data-theme="light"] .site-footer .social-x:focus-visible, [data-theme="light"] .site-footer .social-x:active { --brand: #000000; }
+/* TikTok: its red with a hint of its cyan */
+.social-tiktok:hover, .social-tiktok:focus-visible, .social-tiktok:active { box-shadow: -2px 0 14px -2px rgba(37, 244, 238, 0.55), 2px 0 14px -2px rgba(254, 44, 85, 0.6); }
+@media (prefers-reduced-motion: reduce) {
+  .social-chip, .nav-panel { transition: none !important; }
+  .social-chip:hover, .social-chip:focus-visible { transform: none; }
+}
+.nav-sheet-group { animation: nav-group-in 0.22s ease-out; }
+@keyframes nav-group-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-sheet-group { animation: none; } }
+@keyframes soon-ring { 0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.6; } 50% { transform: translateX(-50%) scale(1.25); opacity: 0.15; } }

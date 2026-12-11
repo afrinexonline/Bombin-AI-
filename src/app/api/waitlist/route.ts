@@ -1,15 +1,17 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { checkWaitlist, channelsFor } from "../../lib/waitlist";
+import { checkWaitlist } from "../../lib/waitlist";
 import { underRateLimit, visitorKey } from "../../lib/emailServerChecks";
 import { getSupabaseAdmin } from "../../lib/supabaseAdmin";
 
 /*
- * POST /api/waitlist  { name, whatsapp, email, choice: "instagram" | "tiktok" | "both" }
+ * POST /api/waitlist  { name, whatsapp, email, channels: ("instagram" | "tiktok" | "messenger")[] }
  * Step 4B: join the waitlist for the coming-soon Instagram / TikTok assistants.
+ * Step 5D-1: Messenger added, and the visitor can tick several. The old
+ * { choice: "instagram" | "tiktok" | "both" } is still accepted.
  *
  * - Rate-limited per visitor, like orders. Everything is checked here.
  * - Saves with the server-only admin client into "waitlist" (no public access at all).
- * - "Both" is saved as one row per channel. A number already on a channel's list is
+ * - Each ticked channel is saved as its own row. A number already on a channel's list is
  *   not added again (the table forbids it too).
  * - Answers { result: "joined" } or { result: "already" }; errors say what to fix.
  * - Nothing personal is ever logged.
@@ -33,7 +35,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 400 });
   }
 
-  const checked = checkWaitlist(body as Record<string, string>);
+  const checked = checkWaitlist(body);
   if (!checked.ok) {
     return NextResponse.json({ error: "Please check the form.", errors: checked.errors }, { status: 400 });
   }
@@ -45,7 +47,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "We couldn't save that right now. Please try again in a moment." }, { status: 503 });
   }
 
-  const channels = channelsFor(v.choice);
+  const channels = v.channels;
   const { data: existing, error: readError } = await admin
     .from("waitlist")
     .select("channel")

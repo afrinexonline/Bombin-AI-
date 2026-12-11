@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { BellRing, CircleCheck, Loader2, X } from "lucide-react";
-import { WAITLIST_CHOICES, checkWaitlist, type WaitlistChoice, type WaitlistErrors } from "../../lib/waitlist";
+import { WAITLIST_CHANNELS, channelsFor, checkWaitlist, type WaitlistChannel, type WaitlistChoice, type WaitlistErrors } from "../../lib/waitlist";
+import { SocialIcon } from "./SocialIcons";
 
 /*
  * "Be the first to know" pop-up for the coming-soon Instagram / TikTok assistants (Step 4B).
@@ -14,7 +15,12 @@ const TOUCH = "pointer-events-auto relative z-30 touch-action-manipulation curso
 
 export default function WaitlistDialog({ initial, tone = "auto", onClose }: { initial: WaitlistChoice; tone?: "dark" | "auto"; onClose: () => void }) {
   const auto = tone === "auto";
-  const [choice, setChoice] = useState<WaitlistChoice>(initial);
+  // Step 5D-1: tick any of Instagram, TikTok, Messenger (the button that opened this pre-ticks one).
+  const [picked, setPicked] = useState<WaitlistChannel[]>(() => channelsFor(initial));
+  const toggle = (c: WaitlistChannel) => {
+    setPicked((p) => (p.includes(c) ? p.filter((x) => x !== c) : [...p, c]));
+    setErrors((e) => ({ ...e, choice: undefined }));
+  };
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [email, setEmail] = useState("");
@@ -55,7 +61,7 @@ export default function WaitlistDialog({ initial, tone = "auto", onClose }: { in
   const submit = async () => {
     if (sending.current) return;
     setProblem(null);
-    const checked = checkWaitlist({ name, whatsapp, email, choice });
+    const checked = checkWaitlist({ name, whatsapp, email, channels: picked });
     if (!checked.ok) {
       setErrors(checked.errors);
       const first = (["name", "whatsapp", "email"] as const).find((k) => checked.errors[k]);
@@ -143,32 +149,40 @@ export default function WaitlistDialog({ initial, tone = "auto", onClose }: { in
                 </span>
                 <div>
                   <h2 id="wl-title" className={`text-xl font-extrabold text-white ${auto ? "light:text-[#233067]" : ""}`}>Be the first to know</h2>
-                  <p className={`text-sm text-white/60 ${auto ? "light:text-[#233067]/65" : ""}`}>Our Instagram and TikTok assistants are coming soon.</p>
+                  <p className={`text-sm text-white/60 ${auto ? "light:text-[#233067]/65" : ""}`}>Our Instagram, TikTok and Messenger assistants are coming soon.</p>
                 </div>
               </div>
 
               <form className="grid gap-4" noValidate onSubmit={(e) => { e.preventDefault(); submit(); }}>
                 <fieldset>
-                  <legend className={label}>Which one?</legend>
-                  <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Which one?">
-                    {WAITLIST_CHOICES.map((c) => (
-                      <button
-                        key={c.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={choice === c.id}
-                        onClick={() => setChoice(c.id)}
-                        style={{ touchAction: "manipulation" }}
-                        className={`${TOUCH} rounded-xl border px-2 py-2.5 text-[15px] font-semibold transition-all ${
-                          choice === c.id
-                            ? "border-[#01C4FA]/70 bg-[#01C4FA]/12 text-white shadow-[0_0_16px_rgba(1,196,250,0.22)]"
-                            : "border-white/12 text-white/70 hover:border-[#01C4FA]/40"
-                        } ${auto ? (choice === c.id ? "light:text-[#233067]" : "light:border-[#233067]/15 light:text-[#233067]/70") : ""}`}
-                      >
-                        {c.label}
-                      </button>
-                    ))}
+                  <legend className={label}>Which ones? <span className={`font-normal text-white/50 ${auto ? "light:text-[#233067]/55" : ""}`}>(tick one or more)</span></legend>
+                  <div className="grid grid-cols-3 gap-2" role="group" aria-label="Which ones?">
+                    {WAITLIST_CHANNELS.map((c) => {
+                      const on = picked.includes(c.id);
+                      return (
+                        <button
+                          key={c.id}
+                          type="button"
+                          role="checkbox"
+                          aria-checked={on}
+                          onClick={() => toggle(c.id)}
+                          style={{ touchAction: "manipulation" }}
+                          className={`${TOUCH} flex flex-col items-center gap-1.5 rounded-xl border px-1 py-2.5 text-[14px] font-semibold transition-all ${
+                            on
+                              ? "border-[#01C4FA]/70 bg-[#01C4FA]/12 text-white shadow-[0_0_16px_rgba(1,196,250,0.22)]"
+                              : "border-white/12 text-white/70 hover:border-[#01C4FA]/40"
+                          } ${auto ? (on ? "light:text-[#233067]" : "light:border-[#233067]/15 light:text-[#233067]/70") : ""}`}
+                        >
+                          <span className="relative">
+                            <SocialIcon id={c.id} className={`h-5 w-5 ${on ? "text-[#01C4FA]" : "text-current opacity-70"} ${auto && on ? "light:text-[#0a6e96]" : ""}`} />
+                            {on && <span className="absolute -right-2 -top-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#01C4FA] text-[9px] font-black text-[#03111f]" aria-hidden="true">✓</span>}
+                          </span>
+                          {c.label}
+                        </button>
+                      );
+                    })}
                   </div>
+                  {errors.choice && <p className={err} role="alert">{errors.choice}</p>}
                 </fieldset>
 
                 <div>

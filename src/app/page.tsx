@@ -1,14 +1,14 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { supabase } from "./lib/supabaseClient";
 import { clearLocalLogin, clearLocalLoginIfAny, isEmailConfirmed, markEmailSent, markLinkKind, savePendingEmail } from "./lib/authEmail";
 import { AUTH_MSG, isOffline, mayHaveReachedServer, networkMessage, waitUntilOnline, withTimeout } from "./lib/authMessages";
 import { useNavTransition } from "./components/auth/NavTransition";
 import PasswordField from "./components/auth/PasswordField";
-import { ServicesDropdown, ServicesMobileButton } from "./components/site/ServicesMenu";
+import SiteHeader from "./components/site/SiteHeader";
+import SiteFooter from "./components/site/SiteFooter";
 import WhatsAppSimulator from "./components/site/WhatsAppSimulator";
 import HeroSlider from "./components/site/HeroSlider";
 import { isValidEmailFormat, normalizeEmail } from "./lib/emailChecks";
@@ -325,50 +325,8 @@ export default function LandingPage() {
     <main className="relative min-h-screen bg-[#0a0a0c] overflow-x-hidden text-white font-sans selection:bg-[#01C4FA]/30 selection:text-white">
 
       {/* ── TOP-BAR NAVIGATION ────────────────────────── */}
-      <header className="relative z-50 w-full border-b border-white/[0.07] bg-transparent backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-2 px-4 sm:px-8 py-3 min-h-[4.5rem]">
-          {/* Left: Logo + Brand */}
-          <div className="flex items-center gap-2 sm:gap-4">
-            <Image
-              src="/logo-mark.png"
-              alt="Bombin AI"
-              width={56}
-              height={56}
-              className="brand-logo h-11 w-11 sm:h-14 sm:w-14 -mx-1.5 shrink-0 object-contain drop-shadow-[0_0_12px_rgba(1,196,250,0.35)]"
-              priority
-            />
-            <div>
-              <h1 className="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-[#01C4FA] via-white to-[#01C4FA] bg-[length:200%_auto] animate-gradient-shift bg-clip-text text-transparent drop-shadow-[0_0_16px_rgba(1,196,250,0.3)]">
-                Bombin AI
-              </h1>
-              <p className="text-[10px] sm:text-xs text-slate-400 mt-0.5">AI Sales Closer</p>
-            </div>
-          </div>
-
-          {/* Middle: Services menu (computers) */}
-          <ServicesDropdown tone="dark" />
-
-          {/* Right: CTAs */}
-          <div className="flex items-center gap-1.5 sm:gap-3">
-            <button
-              onClick={() => setIsLoginModalOpen(true)}
-              style={{ touchAction: "manipulation" }}
-              className="pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer px-2.5 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-sm font-medium border border-white/10 bg-white/[0.04] backdrop-blur-md text-white rounded-xl transition-all hover:bg-white/[0.08] hover:border-white/20"
-            >
-              Log In
-            </button>
-            <button
-              onClick={() => setIsSignUpModalOpen(true)}
-              style={{ touchAction: "manipulation" }}
-              className="btn-gradient pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer px-3 sm:px-6 py-1.5 sm:py-2 text-xs sm:text-sm font-bold text-white hover:scale-[1.02] transition-all transform hover:-translate-y-[1px] shadow-[0_0_15px_rgba(59,130,246,0.3)]"
-            >
-              Start Selling
-            </button>
-            {/* Services menu (phones) */}
-            <ServicesMobileButton tone="dark" />
-          </div>
-        </div>
-      </header>
+      {/* Shared top bar (Step 5D-1): Products · Solutions · Pricing · Resources. Log In / Start Selling open the pop-ups here. */}
+      <SiteHeader tone="dark" brandHeading sticky={false} onLogin={() => setIsLoginModalOpen(true)} onSignup={() => setIsSignUpModalOpen(true)} />
 
       {/* ── HERO: six-slide slider (Step 4C) ─────────────── */}
       <HeroSlider onSignUp={() => setIsSignUpModalOpen(true)} />
@@ -904,19 +862,8 @@ export default function LandingPage() {
       </section>
 
       {/* ── FOOTER ────────────────────────────────────── */}
-      <footer className="relative z-10 py-12 border-t border-white/[0.06] bg-transparent backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6 text-white/30 text-sm">
-          <div className="flex items-center gap-2">
-            <Image src="/logo-mark.png" alt="" width={32} height={32} className="brand-logo h-8 w-8 -mx-1 object-contain opacity-80" />
-            <span className="font-semibold text-white/40">Bombin AI</span>
-          </div>
-          <p>© 2026 Bombin AI. All rights reserved. Built for the modern Nigerian hustle.</p>
-          <div className="flex gap-4">
-            <a href="#" className="hover:text-white/60 transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white/60 transition-colors">Terms of Service</a>
-          </div>
-        </div>
-      </footer>
+      {/* Shared footer (Step 5D-1) */}
+      <SiteFooter tone="dark" />
 
       {/* ── SIGN-IN MODAL ─────────────────────────────── */}
       {isLoginModalOpen && (
