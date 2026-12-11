@@ -87,7 +87,7 @@ export function orderMessage(q: Quote, contact: ContactInput, reference: string)
       // Plain words: "×1.35" → "+35%"; adjustments with no extra cost are left out.
       const pct = Math.round((Number(tag.slice(1)) - 1) * 100);
       if (!pct) continue;
-      tag = `+${pct}%`;
+      tag = `+${pct}%${l.appliesTo ? ` on ${l.appliesTo}` : ""}`; // Step 5D-3: same words as the review screen
     }
     const price = tag ? tag : l.amount !== undefined ? naira(l.amount) + (l.part === "monthly" ? " / month" : "") : "";
     out.push(`• ${l.label}${l.detail ? `: ${l.detail}` : ""}${price ? ` (${price})` : ""}`);

@@ -9,8 +9,22 @@
        { id: "landing", label: "Landing page", price: 270_000, ... }
      The underscore in 270_000 is only there to make big numbers easy to read.
 
-   ► How a price is worked out (all three calculators):
-       total = (base price + all extras) × every multiplier
+   ► How a price is worked out (Step 5D-3):
+       Every calculator has a "build" part and fixed add-ons.
+         Website:    build = website type + extra pages.
+                     Add-ons (features, products, logo, SEO, copywriting,
+                     images, domain) are added at exactly their card price.
+         Automation: build = automation type + extra workflows.
+                     Add-ons (tools, custom systems, security, training)
+                     are added at exactly their card price.
+         Marketing:  the package price is NEVER changed, nor are the one-time
+                     fees (ads setup, strategy session). Brand complexity and
+                     turnaround apply to the extras (videos, content,
+                     services); video quality applies to videos only.
+       Adjustments ADD together, they don't multiply each other:
+         adjustment = 1 + (each multiplier − 1) added up
+         e.g. Premium 1.35 + Advanced testing 1.12 + Fast 1.25 → ×1.72
+       total = build × adjustment + add-ons
        → rounded to the nearest ₦5,000 (ROUND_TO below)
        → never below the service's minimum
        → above the maximum, we show "Custom project: let's talk on WhatsApp"
@@ -147,7 +161,7 @@ export const WEBSITE: ServiceInfo = {
       options: [
         { id: "clean", label: "Clean & professional", mult: 1.0 },
         { id: "premium", label: "Premium custom design", mult: 1.35 },
-        { id: "luxury", label: "Luxury & futuristic", hint: "With animations", mult: 1.7 },
+        { id: "luxury", label: "Luxury & futuristic", hint: "With animations", mult: 1.5 },
       ],
     },
     {
@@ -329,7 +343,7 @@ export const MARKETING: ServiceInfo = {
       options: [
         { id: "standard", label: "Standard", mult: 1.0 },
         { id: "premium", label: "Premium", hint: "Motion graphics, custom voice, sound design", mult: 1.3 },
-        { id: "cinematic", label: "Cinematic", mult: 1.7 },
+        { id: "cinematic", label: "Cinematic", mult: 1.5 },
       ],
     },
     {
@@ -434,8 +448,8 @@ export const AUTOMATION: ServiceInfo = {
       options: [
         { id: "rules", label: "Simple rules", mult: 1.0 },
         { id: "ai", label: "AI reads and decides", mult: 1.4 },
-        { id: "agents", label: "Advanced AI agents", hint: "Multi-step, with human approval", mult: 1.9 },
-        { id: "critical", label: "Mission-critical", hint: "Finance, health, audit logs, high security", mult: 2.5 },
+        { id: "agents", label: "Advanced AI agents", hint: "Multi-step, with human approval", mult: 1.6 },
+        { id: "critical", label: "Mission-critical", hint: "Finance, health, audit logs, high security", mult: 1.8 },
       ],
     },
     {
@@ -449,7 +463,7 @@ export const AUTOMATION: ServiceInfo = {
         { id: "v1", label: "Up to 1,000", mult: 1.0 },
         { id: "v2", label: "1,000 – 10,000", mult: 1.15 },
         { id: "v3", label: "10,000 – 100,000", mult: 1.35 },
-        { id: "v4", label: "100,000+", mult: 1.6 },
+        { id: "v4", label: "100,000+", mult: 1.4 },
       ],
     },
     {
@@ -626,6 +640,8 @@ export interface QuoteLine {
   tag?: string;
   /** Which total it belongs to. */
   part: "oneTime" | "monthly" | "multiplier" | "info";
+  /** Adjustment lines: what the adjustment is applied to, e.g. "the website build". */
+  appliesTo?: string;
 }
 
 export interface Quote {
@@ -660,6 +676,11 @@ function scaleWeeks(w: [number, number], factor: number): [number, number] {
   return [a, b];
 }
 
+/** Adjustments add together: 1 + (each multiplier − 1). e.g. 1.35, 1.12, 1.25 → 1.72 */
+export function addAdjustments(...factors: number[]): number {
+  return Math.round((1 + factors.reduce((t, f) => t + (f - 1), 0)) * 10_000) / 10_000;
+}
+
 /** Apply rounding and the minimum/maximum to the headline price. */
 function limit(service: ServiceInfo, raw: number): { value: number; atMinimum: boolean; custom: boolean } {
   const rounded = roundPrice(raw);
@@ -676,13 +697,16 @@ function quoteWebsite(ch: Choices): Quote {
   const pages = Number(ch.pages);
   const word = type.pageWord ?? "pages";
   lines.push({ label: "Website type", detail: `${type.label} (${type.includedPages} ${word} included)`, amount: type.price!, part: "oneTime" });
-  let sum = type.price!;
+  // The website build (design, testing and delivery speed adjust only this part).
+  let build = type.price!;
+  // Add-ons, always at their card price.
+  let sum = 0;
 
   const extra = Math.max(0, pages - (type.includedPages ?? 0));
   if (extra > 0) {
     const a = extra * (type.extraPagePrice ?? 0);
     lines.push({ label: `Extra ${word}`, detail: `${extra} × ${naira(type.extraPagePrice ?? 0)}`, amount: a, part: "oneTime" });
-    sum += a;
+    build += a;
   }
 
   const feats = ch.features as Record<string, number>;
@@ -713,12 +737,12 @@ function quoteWebsite(ch: Choices): Quote {
   const testing = option(S, "testing", ch.testing);
   const speed = option(S, "speed", ch.speed);
   const multipliers = [
-    { label: `Design: ${design.label}`, factor: design.mult!, appliesTo: "the whole price" },
-    { label: `Testing: ${testing.label}`, factor: testing.mult!, appliesTo: "the whole price" },
-    { label: `Delivery: ${speed.label}`, factor: speed.mult!, appliesTo: "the whole price" },
+    { label: `Design: ${design.label}`, factor: design.mult!, appliesTo: "the website build" },
+    { label: `Testing: ${testing.label}`, factor: testing.mult!, appliesTo: "the website build" },
+    { label: `Delivery: ${speed.label}`, factor: speed.mult!, appliesTo: "the website build" },
   ];
-  for (const m of multipliers) lines.push({ label: m.label, tag: `×${m.factor}`, part: "multiplier" });
-  const raw = sum * design.mult! * testing.mult! * speed.mult!;
+  for (const m of multipliers) lines.push({ label: m.label, tag: `×${m.factor}`, part: "multiplier", appliesTo: m.appliesTo });
+  const raw = build * addAdjustments(design.mult!, testing.mult!, speed.mult!) + sum;
   const lim = limit(S, raw);
 
   const care = option(S, "care", ch.care);
@@ -752,8 +776,11 @@ function quoteMarketing(ch: Choices): Quote {
   const turnaround = option(S, "turnaround", ch.turnaround);
   const period = monthlyMode ? "monthly" : "oneTime";
 
-  let recurring = 0; // extras that repeat each month in monthly mode
-  let setup = 0; // always one-time
+  // Extras (repeat each month in monthly mode). Videos and other extras are kept apart
+  // because video quality only adjusts videos.
+  let videos = 0;
+  let recurring = 0; // extras that are not videos
+  let setup = 0; // always one-time, never adjusted
   if (pkg.monthly) lines.push({ label: "Package", detail: `${pkg.label}${pkg.priceNote ? " (from)" : ""}`, amount: pkg.monthly, part: "monthly" });
 
   const content = ch.content as Record<string, number>;
@@ -761,9 +788,10 @@ function quoteMarketing(ch: Choices): Quote {
     const q = content[it.id] ?? 0;
     if (!q) continue;
     const isVideo = MARKETING_VIDEO_ITEMS.includes(it.id);
-    const a = q * it.price * (isVideo ? quality.mult! : 1);
-    lines.push({ label: it.label, detail: `${q} × ${naira(it.price)}${isVideo && quality.mult !== 1 ? ` × ${quality.mult}` : ""}`, amount: a, part: period });
-    recurring += a;
+    const a = q * it.price;
+    lines.push({ label: it.label, detail: `${q} × ${naira(it.price)}`, amount: a, part: period });
+    if (isVideo) videos += a;
+    else recurring += a;
   }
 
   const svc = ch.services as Record<string, number>;
@@ -797,22 +825,27 @@ function quoteMarketing(ch: Choices): Quote {
   }
 
   const multipliers: Quote["multipliers"] = [];
-  if (quality.mult !== 1) multipliers.push({ label: `Video quality: ${quality.label}`, factor: quality.mult!, appliesTo: "videos only" });
-  multipliers.push({ label: `Brand complexity: ${complexity.label}`, factor: complexity.mult!, appliesTo: "everything" });
-  multipliers.push({ label: `Turnaround: ${turnaround.label}`, factor: turnaround.mult!, appliesTo: "everything" });
-  if (monthlyMode && recurring > 0) {
+  if (quality.mult !== 1) multipliers.push({ label: `Video quality: ${quality.label}`, factor: quality.mult!, appliesTo: "videos" });
+  multipliers.push({ label: `Brand complexity: ${complexity.label}`, factor: complexity.mult!, appliesTo: "extras" });
+  multipliers.push({ label: `Turnaround: ${turnaround.label}`, factor: turnaround.mult!, appliesTo: "extras" });
+  const extrasTotal = videos + recurring;
+  if (monthlyMode && extrasTotal > 0) {
     lines.push({ label: "Monthly saving on extras", tag: `−${MARKETING_MONTHLY_DISCOUNT * 100}%`, part: "multiplier" });
   }
-  for (const m of multipliers) if (m.appliesTo !== "videos only") lines.push({ label: m.label, tag: `×${m.factor}`, part: "multiplier" });
+  for (const m of multipliers) lines.push({ label: m.label, tag: `×${m.factor}`, part: "multiplier", appliesTo: m.appliesTo });
 
-  const both = complexity.mult! * turnaround.mult!;
+  // Adjustments add together. Videos: quality + complexity + turnaround.
+  // Other extras: complexity + turnaround. Package and one-time fees: never adjusted.
+  const extrasAdjusted =
+    videos * addAdjustments(quality.mult!, complexity.mult!, turnaround.mult!) +
+    recurring * addAdjustments(complexity.mult!, turnaround.mult!);
   let main: number;
   let other: number | null;
   if (monthlyMode) {
-    main = ((pkg.monthly ?? 0) + recurring * (1 - MARKETING_MONTHLY_DISCOUNT)) * both;
-    other = setup > 0 ? roundPrice(setup * both) : null;
+    main = (pkg.monthly ?? 0) + extrasAdjusted * (1 - MARKETING_MONTHLY_DISCOUNT);
+    other = setup > 0 ? roundPrice(setup) : null;
   } else {
-    main = (recurring + setup) * both;
+    main = extrasAdjusted + setup;
     other = null;
   }
   const lim = limit(S, main);
@@ -843,13 +876,16 @@ function quoteAutomation(ch: Choices): Quote {
   const lines: QuoteLine[] = [];
   const type = option(S, "type", ch.type);
   lines.push({ label: "Automation", detail: type.label, amount: type.price!, part: "oneTime" });
-  let sum = type.price!;
+  // The automation build (intelligence, volume and delivery speed adjust only this part).
+  let build = type.price!;
+  // Add-ons, always at their card price.
+  let sum = 0;
 
   const wf = Number(ch.workflows);
   if (wf > 1) {
     const a = (wf - 1) * AUTOMATION_EXTRA_WORKFLOW;
     lines.push({ label: "Extra workflows", detail: `${wf - 1} × ${naira(AUTOMATION_EXTRA_WORKFLOW)}`, amount: a, part: "oneTime" });
-    sum += a;
+    build += a;
   }
   const tools = ch.tools as Record<string, number>;
   const extraTools = Math.max(0, (tools.standard ?? 0) - AUTOMATION_INCLUDED_TOOLS);
@@ -875,12 +911,12 @@ function quoteAutomation(ch: Choices): Quote {
   const volume = option(S, "volume", ch.volume);
   const speed = option(S, "speed", ch.speed);
   const multipliers = [
-    { label: `Intelligence: ${smart.label}`, factor: smart.mult!, appliesTo: "the whole price" },
-    { label: `Work per month: ${volume.label}`, factor: volume.mult!, appliesTo: "the whole price" },
-    { label: `Delivery: ${speed.label}`, factor: speed.mult!, appliesTo: "the whole price" },
+    { label: `Intelligence: ${smart.label}`, factor: smart.mult!, appliesTo: "the automation build" },
+    { label: `Work per month: ${volume.label}`, factor: volume.mult!, appliesTo: "the automation build" },
+    { label: `Delivery: ${speed.label}`, factor: speed.mult!, appliesTo: "the automation build" },
   ];
-  for (const m of multipliers) lines.push({ label: m.label, tag: `×${m.factor}`, part: "multiplier" });
-  const lim = limit(S, sum * smart.mult! * volume.mult! * speed.mult!);
+  for (const m of multipliers) lines.push({ label: m.label, tag: `×${m.factor}`, part: "multiplier", appliesTo: m.appliesTo });
+  const lim = limit(S, build * addAdjustments(smart.mult!, volume.mult!, speed.mult!) + sum);
 
   const care = option(S, "care", ch.care);
   if (care.monthly) lines.push({ label: "Care plan", detail: care.label, amount: care.monthly, part: "monthly" });
