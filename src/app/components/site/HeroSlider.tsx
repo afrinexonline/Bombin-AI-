@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Pause, Play } from "lucide-react";
+import { ArrowRight, CheckCircle2, MessageCircle, Pause, Play } from "lucide-react";
+import { Dove } from "../icons/DoveIcons";
 import { LaptopFrame, PhoneFrame, Scaled } from "../services/showcase/Frames";
 import { DESK, MOB, WEBSITE_DESIGNS } from "../services/showcase/WebsiteDesigns";
 import { MARKETING_PREVIEWS, PREVIEW_H, PREVIEW_W } from "../services/showcase/MarketingShowcase";
@@ -14,6 +15,8 @@ import { MARKETING_PREVIEWS, PREVIEW_H, PREVIEW_W } from "../services/showcase/M
  * - Swipe on phones, arrow keys on computers, cyan pill dots.
  * - "Reduce motion": no auto-advance and no animations.
  * - Same height on every slide; photos (slides 2 and 6) load only when needed.
+ * - Slide 1 (Step 5C): photo of a relaxed vendor with floating chat bubbles. Words on the
+ *   right on computers (she stays fully visible on the left), on top on phones.
  * - Screen readers aren't told about automatic changes, only ones the person makes.
  */
 
@@ -41,20 +44,6 @@ function Fit({ ratio, children }: { ratio: number; children: ReactNode }) {
   return (
     <div className="absolute inset-0 flex items-center justify-center [container-type:size]">
       <div className="relative" style={{ width: `min(100cqw, calc(100cqh * ${ratio}))`, aspectRatio: String(ratio) }}>{children}</div>
-    </div>
-  );
-}
-
-function GlowVisual() {
-  return (
-    <div className="relative flex h-full w-full items-center justify-center" aria-hidden="true">
-      <div className="absolute h-[78%] w-[78%] rounded-full bg-[#01C4FA]/[0.14] blur-3xl" />
-      {[100, 76, 52].map((s, i) => (
-        <div key={s} className="hero-breathe absolute rounded-full border border-[#01C4FA]/20" style={{ width: `${s}%`, aspectRatio: "1", animationDelay: `${i * 0.6}s` }} />
-      ))}
-      <div className="relative flex h-[34%] w-[34%] items-center justify-center rounded-[28%] border border-[#01C4FA]/30 bg-gradient-to-br from-[#0d1a3d]/90 to-[#060b1c]/90 shadow-[0_0_60px_rgba(1,196,250,0.35)] backdrop-blur-xl">
-        <Image src="/logo-mark.png" alt="" width={160} height={160} className="h-[70%] w-[70%] object-contain drop-shadow-[0_0_22px_rgba(1,196,250,0.6)]" />
-      </div>
     </div>
   );
 }
@@ -164,6 +153,72 @@ function MarketingVisual() {
   );
 }
 
+/* ── Slide 1: photo + floating chat bubbles ── */
+
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+const WIDE = "/hero/slide1-wide-640.webp 640w, /hero/slide1-wide-960.webp 960w, /hero/slide1-wide-1344.webp 1344w";
+const TALL = "/hero/slide1-tall-540.webp 540w, /hero/slide1-tall-756.webp 756w";
+const S1_ALT = "A young Nigerian businesswoman relaxing in her chair with her eyes closed, smiling, while her phone receives messages";
+
+const S1_BUBBLES: { k: string; who: "customer" | "ai" | "note"; text: string }[] = [
+  { k: "q", who: "customer", text: "How much for the blue bag? 😍" },
+  { k: "a", who: "ai", text: "₦25,000 sis 😊 Black or blue?" },
+  { k: "c", who: "customer", text: "Blue. I don pay!" },
+  { k: "n", who: "note", text: "Payment received · Order confirmed" },
+];
+
+/** The floating bubbles. Positions per screen size live in globals.css (.s1-b-*). */
+function Slide1Bubbles({ where }: { where: "s1-side" | "s1-full" }) {
+  return (
+    <div className={`s1-geom ${where} pointer-events-none z-[5]`} aria-hidden="true">
+      {S1_BUBBLES.map((b, i) => (
+        <div key={b.k} className={`s1-bubble-wrap s1-b-${b.k}`} style={{ ["--d" as string]: `${0.5 + i * 0.9}s` }}>
+          <div className={`s1-bubble s1-bubble-${b.who}`}>
+            {b.who === "ai" && <Dove className="h-3.5 w-3.5 shrink-0 text-[#9BE9FF]" aria-hidden="true" />}
+            {b.who === "note" && <CheckCircle2 className="h-4 w-4 shrink-0 text-[#25D366]" aria-hidden="true" />}
+            <span>{b.text}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Tablets and computers: the photo fills one side of the slide (left on computers, right on tablets). */
+function Slide1Backdrop() {
+  return (
+    <>
+      <div className="s1-geom s1-side s1-photo-side pointer-events-none z-0">
+        <picture>
+          <source media="(min-width: 1024px)" srcSet={WIDE} sizes="64vw" />
+          <source media="(min-width: 768px)" srcSet={TALL} sizes="48vw" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- art-directed <picture>; only one photo downloads */}
+          <img src={BLANK} alt={S1_ALT} fetchPriority="high" decoding="async" className="s1-img" />
+        </picture>
+      </div>
+      {/* Navy fade + soft cyan glow behind the words */}
+      <div className="s1-fade pointer-events-none absolute inset-0 z-0" aria-hidden="true" />
+      <div className="pointer-events-none absolute right-[4%] top-1/2 z-0 hidden h-[70%] w-[38%] -translate-y-1/2 rounded-full bg-[#01C4FA]/[0.10] blur-3xl lg:block" aria-hidden="true" />
+      <Slide1Bubbles where="s1-side" />
+    </>
+  );
+}
+
+/** Phones: the photo sits under the words and fills the rest of the slide. */
+function Slide1PhonePhoto() {
+  return (
+    <div className="s1-phone relative -mx-5 -mb-16 mt-3 min-h-0 flex-1 overflow-hidden sm:-mx-8 md:hidden">
+      <picture>
+        <source media="(min-width: 768px)" srcSet={BLANK} />
+        <source media="(min-width: 640px)" srcSet={WIDE} sizes="100vw" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- art-directed <picture>; only one photo downloads */}
+        <img src="/hero/slide1-tall-756.webp" srcSet={TALL} sizes="100vw" alt={S1_ALT} fetchPriority="high" decoding="async" className="s1-phone-img" />
+      </picture>
+      <Slide1Bubbles where="s1-full" />
+    </div>
+  );
+}
+
 /* ── The slides ── */
 
 interface SlideDef {
@@ -175,6 +230,7 @@ interface SlideDef {
   extra?: ReactNode;
   visual: (load: boolean) => ReactNode;
   photo?: boolean;
+  slide1?: boolean;
 }
 
 export default function HeroSlider({ onSignUp }: { onSignUp: () => void }) {
@@ -217,7 +273,8 @@ export default function HeroSlider({ onSignUp }: { onSignUp: () => void }) {
           </div>
         </>
       ),
-      visual: () => <Fit ratio={1}><GlowVisual /></Fit>,
+      visual: () => null,
+      slide1: true,
     },
     {
       key: "dms-everywhere",
@@ -353,7 +410,7 @@ export default function HeroSlider({ onSignUp }: { onSignUp: () => void }) {
         <div className="absolute -bottom-40 -left-24 h-[480px] w-[520px] rounded-full bg-[#233067]/60 blur-[120px]" />
       </div>
 
-      <div className="relative z-10 h-[760px] min-[400px]:h-[740px] sm:h-[700px] md:h-[600px] lg:h-[640px]" aria-live={announce ? "polite" : "off"}>
+      <div className="relative z-10 h-[835px] min-[400px]:h-[815px] sm:h-[775px] md:h-[680px] lg:h-[640px]" aria-live={announce ? "polite" : "off"}>
         {slides.map((s, i) => {
           const on = i === active;
           return (
@@ -364,17 +421,18 @@ export default function HeroSlider({ onSignUp }: { onSignUp: () => void }) {
               aria-label={`${i + 1} of ${n}: ${s.label}`}
               aria-hidden={!on}
               inert={!on}
-              className={`absolute inset-0 ${reduce ? "" : "transition-[opacity,transform] duration-700 ease-out"} ${on ? "z-10 scale-100 opacity-100" : "pointer-events-none z-0 scale-[1.03] opacity-0"}`}
+              className={`absolute inset-0 ${s.slide1 && on ? "s1-on" : ""} ${reduce ? "" : "transition-[opacity,transform] duration-700 ease-out"} ${on ? "z-10 scale-100 opacity-100" : "pointer-events-none z-0 scale-[1.03] opacity-0"}`}
             >
               {/* Photos fill the slide behind the words. */}
               {s.photo && s.visual(loaded.has(i))}
+              {s.slide1 && <Slide1Backdrop />}
 
               {/* Words first; a drawn visual fills whatever space is left (below on phones,
                   to the right on computers), so the two can never overlap. */}
-              <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col px-5 pb-16 pt-9 sm:px-8 sm:pt-12 md:flex-row md:items-center md:gap-8 md:pb-14 md:pt-0">
-                <div className="max-w-[580px] shrink-0 md:w-[48%] md:max-w-none">
+              <div className={`relative z-10 mx-auto flex h-full max-w-7xl flex-col px-5 pb-16 pt-9 sm:px-8 sm:pt-12 md:flex-row md:items-center md:gap-8 md:pb-14 md:pt-0 ${s.slide1 ? "lg:justify-end" : ""}`}>
+                <div className={`max-w-[580px] shrink-0 md:max-w-none ${s.slide1 ? "md:w-[54%] lg:w-[40%] xl:w-[42%]" : "md:w-[48%]"}`}>
                   <h2
-                    className={`text-[clamp(25px,7.5vw,30px)] font-black leading-[1.12] tracking-tight text-white [overflow-wrap:normal] sm:text-4xl lg:text-5xl ${reduce ? "" : "transition-all delay-150 duration-700"} ${on ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
+                    className={`text-[clamp(25px,7.5vw,30px)] font-black leading-[1.12] tracking-tight text-white [overflow-wrap:normal] sm:text-4xl ${s.slide1 ? "lg:text-[40px] xl:text-5xl" : "lg:text-5xl"} ${reduce ? "" : "transition-all delay-150 duration-700"} ${on ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
                   >
                     {s.headline}
                   </h2>
@@ -388,7 +446,8 @@ export default function HeroSlider({ onSignUp }: { onSignUp: () => void }) {
                     {s.extra}
                   </div>
                 </div>
-                {!s.photo && <div className="relative mt-6 min-h-0 flex-1 md:mt-0 md:h-[78%] md:max-h-[480px]">{s.visual(true)}</div>}
+                {s.slide1 && <Slide1PhonePhoto />}
+                {!s.photo && !s.slide1 && <div className="relative mt-6 min-h-0 flex-1 md:mt-0 md:h-[78%] md:max-h-[480px]">{s.visual(true)}</div>}
               </div>
             </div>
           );

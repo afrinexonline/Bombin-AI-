@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 
 /*
  * The live WhatsApp chat simulator (moved here from the landing page in Step 4B so the
- * landing page and the WhatsApp AI Assistant page share one copy). Looks and behaves
- * exactly as before.
+ * landing page and the WhatsApp AI Assistant page share one copy).
+ * Step 5C: liquid-glass look (frosted glossy frame, light reflections, cyan glow edges).
+ * The conversation, timing and behaviour are unchanged.
  */
 
 interface ChatMsg {
@@ -82,64 +83,63 @@ export default function WhatsAppSimulator() {
   }, []);
 
   return (
-    <div className="w-full max-w-[420px] overflow-hidden shadow-2xl relative border border-white/10 animate-floating bg-white/[0.04] backdrop-blur-2xl rounded-[20px] pointer-events-auto z-30" style={{ height: '520px' }}>
-      {/* WhatsApp header bar */}
-      <div className="flex items-center justify-between px-4 py-3 bg-[#128C7E] shrink-0">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#128C7E] font-bold text-sm">B</div>
-          <div className="flex flex-col">
-            <span className="text-sm font-semibold tracking-wide text-white">Bombin AI Assistant</span>
-            <span className="text-[10px] text-emerald-100 font-medium">Active Auto-Closer</span>
+    <div className="sim-glass w-full max-w-[420px] animate-floating pointer-events-auto relative z-30">
+      <div className="sim-screen relative overflow-hidden rounded-[22px]">
+        {/* WhatsApp header bar (frosted WhatsApp green) */}
+        <div className="sim-header relative z-10 flex items-center justify-between px-4 py-3 shrink-0">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-full bg-white/95 flex items-center justify-center text-[#128C7E] font-bold text-sm shadow-[0_0_0_2px_rgba(255,255,255,0.25),0_4px_12px_rgba(0,0,0,0.25)]">B</div>
+            <div className="flex flex-col">
+              <span className="text-sm font-semibold tracking-wide text-white">Bombin AI Assistant</span>
+              <span className="text-[10px] text-emerald-100 font-medium">Active Auto-Closer</span>
+            </div>
           </div>
         </div>
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-white/90 bg-white/15 border border-white/25 px-2 py-0.5 rounded-full">
-          Example chat
-        </span>
-      </div>
 
-      {/* Chat stream — locked, no page scroll */}
-      <div
-        ref={chatContainerRef}
-        className="p-4 space-y-4 flex flex-col justify-start overflow-y-auto bg-[#ece5dd] scrollbar-none pointer-events-auto relative z-30 touch-action-manipulation"
-        style={{ height: '420px', maxHeight: '420px', touchAction: 'manipulation' }}
-      >
-        {simulationMessages.map((msg, idx) => (
-          <div
-            key={`${idx}-${msg.time}`}
-            style={{ touchAction: "manipulation" }}
-            className={`flex flex-col max-w-[85%] chat-message pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer ${
-              msg.sender === "customer" ? "self-start items-start" : "self-end items-end"
-            }`}
-          >
+        {/* Chat stream — locked, no page scroll */}
+        <div
+          ref={chatContainerRef}
+          className="sim-chat p-4 space-y-4 flex flex-col justify-start overflow-y-auto scrollbar-none pointer-events-auto relative z-30 touch-action-manipulation"
+          style={{ height: '420px', maxHeight: '420px', touchAction: 'manipulation' }}
+        >
+          {simulationMessages.map((msg, idx) => (
             <div
-              className={`p-3.5 text-sm leading-relaxed text-slate-900 shadow-sm ${
-                msg.sender === "customer"
-                  ? "bg-white rounded-2xl rounded-tl-sm"
-                  : "bg-[#dcf8c6] rounded-2xl rounded-tr-sm"
+              key={`${idx}-${msg.time}`}
+              style={{ touchAction: "manipulation" }}
+              className={`flex flex-col max-w-[85%] chat-message pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer ${
+                msg.sender === "customer" ? "self-start items-start" : "self-end items-end"
               }`}
             >
-              {msg.text}
+              <div
+                className={`sim-bubble p-3.5 text-sm leading-relaxed text-slate-900 ${
+                  msg.sender === "customer"
+                    ? "sim-bubble-in rounded-2xl rounded-tl-sm"
+                    : "sim-bubble-out rounded-2xl rounded-tr-sm"
+                }`}
+              >
+                {msg.text}
+              </div>
+              <span className="text-[10px] text-white/55 mt-1 px-1">{msg.time}</span>
             </div>
-            <span className="text-[10px] text-slate-500 mt-1 px-1">{msg.time}</span>
-          </div>
-        ))}
+          ))}
 
-        {isTyping && (
-          <div
-            style={{ touchAction: "manipulation" }}
-            className="self-end flex items-center gap-1.5 bg-[#dcf8c6] p-3 rounded-2xl rounded-tr-sm text-xs text-slate-700 shadow-sm pointer-events-auto relative z-30 touch-action-manipulation"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-slate-500 animate-bounce" />
-            <span className="w-1.5 h-1.5 rounded-full bg-slate-500 animate-bounce delay-75" />
-            <span className="w-1.5 h-1.5 rounded-full bg-slate-500 animate-bounce delay-150" />
-            <span>typing...</span>
-          </div>
-        )}
-      </div>
+          {isTyping && (
+            <div
+              style={{ touchAction: "manipulation" }}
+              className="sim-bubble sim-bubble-out self-end flex items-center gap-1.5 p-3 rounded-2xl rounded-tr-sm text-xs text-slate-700 pointer-events-auto relative z-30 touch-action-manipulation"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-slate-500 animate-bounce" />
+              <span className="w-1.5 h-1.5 rounded-full bg-slate-500 animate-bounce delay-75" />
+              <span className="w-1.5 h-1.5 rounded-full bg-slate-500 animate-bounce delay-150" />
+              <span>typing...</span>
+            </div>
+          )}
+        </div>
 
-      {/* Footer hint */}
-      <div className="bg-white px-4 py-3 text-center text-xs text-slate-500 border-t border-slate-200 shrink-0 pointer-events-auto relative z-30">
-        ⚡ Simulated Live WhatsApp Deal
+        {/* Footer hint */}
+        <div className="sim-footer relative z-30 px-4 py-3 text-center text-xs text-white/70 shrink-0 pointer-events-auto">
+          ⚡ Simulated Live WhatsApp Deal
+        </div>
       </div>
     </div>
   );
