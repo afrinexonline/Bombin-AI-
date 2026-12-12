@@ -72,12 +72,22 @@ export default function ReviewOrder({ service, choices, onClose }: { service: Se
     let reference = "";
     let finalQuote: Quote = q;
     let saved = false;
+    // Step 5F: if the person is logged in, send their log-in token so the server can link
+    // the order to their account ("My orders"). Logged-out orders work exactly as before.
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    try {
+      const { supabase } = await import("../../lib/supabaseClient");
+      const { data } = await supabase.auth.getSession();
+      if (data.session?.access_token) headers.Authorization = `Bearer ${data.session.access_token}`;
+    } catch {
+      /* not logged in, or Supabase unavailable: send the order without a log-in */
+    }
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 15_000);
       const res = await fetch("/api/orders", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({ service, choices, contact: checked.value }),
         signal: ctrl.signal,
       });

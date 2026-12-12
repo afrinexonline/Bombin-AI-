@@ -8,7 +8,7 @@ import { NAV_ITEMS, isActivePath } from "./navItems";
 
 /*
  * Phone bottom bar (Step 5B): Home, Momentum, Analytics, Profile + Menu.
- * Menu opens a glass sheet with all 7 pages. The sheet closes on a page tap,
+ * Menu opens a glass sheet with all 8 pages. The sheet closes on a page tap,
  * a tap outside, a swipe down or Escape. While it is open the page behind
  * cannot scroll and the floating dove button hides (html[data-menu-open]).
  */
@@ -160,8 +160,10 @@ export default function MobileNav() {
               </button>
             </div>
             <nav className="grid grid-cols-2 gap-2.5" aria-label="All pages">
-              {NAV_ITEMS.map((item) => {
+              {NAV_ITEMS.map((item, i) => {
                 const Icon = item.icon;
+                // An odd last item stretches across both columns (with 8 pages none does).
+                const wide = NAV_ITEMS.length % 2 === 1 && i === NAV_ITEMS.length - 1;
                 const isActive = isActivePath(pathname, item.href);
                 return (
                   <Link
@@ -170,7 +172,7 @@ export default function MobileNav() {
                     prefetch={true}
                     onClick={close}
                     aria-current={isActive ? "page" : undefined}
-                    className={`sheet-item ${tap} flex items-center gap-3 rounded-2xl px-3.5 min-h-[56px] ${item.id === "chat" ? "col-span-2" : ""}`}
+                    className={`sheet-item ${tap} flex items-center gap-3 rounded-2xl px-3.5 min-h-[56px] ${wide ? "col-span-2" : ""}`}
                     style={{ touchAction: "manipulation" }}
                     id={`menu-${item.id}`}
                   >

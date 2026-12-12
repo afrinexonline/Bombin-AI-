@@ -1926,3 +1926,35 @@ html.tab-hidden *, html.tab-hidden *::before, html.tab-hidden *::after {
 @media (max-width: 767px) {
   :root { --blur-xl: 16px; --blur-2xl: 24px; }
 }
+
+/* Step 5F: dashboard calculators. The price bar sits just above the phone bottom bar,
+   and the floating AI button steps aside so it never covers "Review order". */
+.dash-price-bar { bottom: calc(65px + env(safe-area-inset-bottom, 0px)); }
+body:has(.dash-calculator) .fab { display: none; }
+
+/* Step 5F: order status chips (My orders) */
+.order-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.order-chip::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+.order-chip-new { color: #01C4FA; background: rgba(1, 196, 250, 0.12); border-color: rgba(1, 196, 250, 0.4); }
+.order-chip-new::before { box-shadow: 0 0 8px #01C4FA; }
+.order-chip-contacted { color: #A5B4FC; background: rgba(129, 140, 248, 0.12); border-color: rgba(129, 140, 248, 0.38); }
+.order-chip-confirmed { color: #5EEAD4; background: rgba(45, 212, 191, 0.12); border-color: rgba(45, 212, 191, 0.38); }
+.order-chip-completed { color: #6EE7B7; background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.38); }
+.order-chip-cancelled { color: rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.16); }
+[data-theme="light"] .order-chip-new { color: #0A6E96; background: rgba(1, 196, 250, 0.1); border-color: rgba(1, 150, 200, 0.4); }
+[data-theme="light"] .order-chip-contacted { color: #3730A3; background: rgba(99, 102, 241, 0.09); border-color: rgba(99, 102, 241, 0.32); }
+[data-theme="light"] .order-chip-confirmed { color: #0F766E; background: rgba(20, 184, 166, 0.1); border-color: rgba(20, 184, 166, 0.35); }
+[data-theme="light"] .order-chip-completed { color: #047857; background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.35); }
+[data-theme="light"] .order-chip-cancelled { color: #5B6280; background: rgba(35, 48, 103, 0.06); border-color: rgba(35, 48, 103, 0.18); }

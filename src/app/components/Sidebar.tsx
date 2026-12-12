@@ -27,7 +27,7 @@ export default function Sidebar() {
         />
       </Link>
 
-      {/* Nav Items (same 7 pages as the phone Menu) */}
+      {/* Nav Items (same 8 pages as the phone Menu) */}
       <nav className="flex flex-col gap-1.5 flex-1" aria-label="Main menu">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;

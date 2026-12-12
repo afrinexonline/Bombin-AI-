@@ -1,9 +1,9 @@
-import { Home, Zap, BarChart3, CreditCard, User, MessageSquare } from "lucide-react";
+import { Home, Zap, BarChart3, CreditCard, User, MessageSquare, Rocket } from "lucide-react";
 import type { ComponentType } from "react";
 import { DoveBrain } from "./icons/DoveIcons";
 
 /*
- * The 7 dashboard pages, shared by the computer sidebar, the phone bottom bar
+ * The 8 dashboard pages (Services added in Step 5F), shared by the computer sidebar, the phone bottom bar
  * and the phone Menu sheet so they always match (Step 5B). Same addresses as before.
  */
 export type NavItem = {
@@ -23,6 +23,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "billing", href: "/billing", label: "Billing", short: "Billing", icon: CreditCard, inBottomBar: false },
   { id: "profile", href: "/profile", label: "Profile", short: "Profile", icon: User, inBottomBar: true },
   { id: "chat", href: "/chat", label: "Chat", short: "Chat", icon: MessageSquare, inBottomBar: false },
+  { id: "services", href: "/dashboard/services", label: "Services", short: "Services", icon: Rocket, inBottomBar: false },
 ];
 
 /** Same rule the sidebar and bottom bar used before. */

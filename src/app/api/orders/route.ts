@@ -3,6 +3,7 @@ import { quote, cleanChoices, SERVICES, type ServiceId } from "../../lib/pricing
 import { checkContact, makeReference } from "../../lib/orders";
 import { underRateLimit, visitorKey } from "../../lib/emailServerChecks";
 import { getSupabaseAdmin } from "../../lib/supabaseAdmin";
+import { getSignedInUserId } from "../../lib/serverAuth";
 
 /*
  * POST /api/orders  { service, choices, contact: { name, business, whatsapp, email, notes } }
@@ -16,6 +17,8 @@ import { getSupabaseAdmin } from "../../lib/supabaseAdmin";
  * - Answers { reference, quote, saved }. If saving fails, saved is false but the reference
  *   and quote still come back, so the browser can still open WhatsApp and nothing is lost.
  * - Nothing personal is ever logged.
+ * - Step 5F: if the browser sends a log-in token, the server checks it with Supabase and
+ *   saves that user's id with the order (for "My orders"). No token = saved as before.
  */
 
 export const runtime = "nodejs";
@@ -57,13 +60,17 @@ export async function POST(request: NextRequest) {
 
   const admin = getSupabaseAdmin();
   let reference = makeReference(serviceId);
+  // Step 5F: link the order to the logged-in customer, only after the server has checked the log-in.
+  const userId = await getSignedInUserId(request.headers);
   if (!admin) {
     console.error("orders: not saved (server key not set)");
     return NextResponse.json({ reference, quote: q, saved: false });
   }
 
+  let withUser = userId !== null;
   for (let attempt = 0; attempt < 3; attempt++) {
     const { error } = await admin.from("service_orders").insert({
+      ...(withUser ? { user_id: userId } : {}),
       reference,
       service: serviceId,
       choices,
@@ -81,6 +88,11 @@ export async function POST(request: NextRequest) {
     if (!error) return NextResponse.json({ reference, quote: q, saved: true });
     if (error.code === "23505") {
       reference = makeReference(serviceId); // reference already used: try a new one
+      continue;
+    }
+    if (withUser && (error.code === "PGRST204" || error.code === "42703")) {
+      // The user_id column isn't in the database yet (Step 5F migration not applied): save without it.
+      withUser = false;
       continue;
     }
     console.error("orders: insert failed", error.code ?? "unknown");

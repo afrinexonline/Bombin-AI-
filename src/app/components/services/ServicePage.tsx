@@ -13,6 +13,7 @@ import MarketingShowcase from "./showcase/MarketingShowcase";
 import AutomationShowcase from "./showcase/AutomationShowcase";
 import { DEFAULT_CHOICES, SERVICES, WEBSITE, cleanChoices, naira, quote, visibleCards, type Choices, type ServiceId } from "../../lib/pricing";
 import { interestLink } from "../../lib/orders";
+import { applyChoice } from "../../lib/calculatorChoices";
 
 /*
  * A public service page (Step 4A): short premium intro, then the price calculator with a
@@ -31,21 +32,8 @@ export default function ServicePage({ service, headline, subheadline }: { servic
 
   const setChoice = useCallback(
     (cardId: string, value: Choices[string]) => {
-      setChoices((prev) => {
-        const next: Choices = { ...prev, [cardId]: value };
-        // Website: a new type starts with the pages it already includes.
-        // If the person had added extra pages, keep that number (never below what's included).
-        if (service === "website" && cardId === "type") {
-          const types = WEBSITE.cards[0].options!;
-          const oldIncluded = types.find((o) => o.id === prev.type)?.includedPages ?? 1;
-          const newIncluded = types.find((o) => o.id === value)?.includedPages ?? 1;
-          const hadExtra = Number(prev.pages) > oldIncluded;
-          next.pages = hadExtra ? Math.max(newIncluded, Number(prev.pages)) : newIncluded;
-        }
-        // Marketing: picking a package means monthly.
-        if (service === "marketing" && cardId === "package" && value !== "none") next.billing = "monthly";
-        return cleanChoices(service, next);
-      });
+      // Shared rule (Step 5F): same behaviour on the public page and in the dashboard.
+      setChoices((prev) => applyChoice(service, prev, cardId, value));
     },
     [service],
   );
