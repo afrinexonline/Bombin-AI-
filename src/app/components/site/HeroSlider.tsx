@@ -7,27 +7,11 @@ import { ArrowRight, CheckCircle2, MessageCircle, Pause, Play } from "lucide-rea
 import { Dove } from "../icons/DoveIcons";
 import { useOnScreen } from "../../lib/useOnScreen";
 import dynamic from "next/dynamic";
-import { Unbounded } from "next/font/google";
-
-/* Step 5D-3: bold, wide, futuristic font used only for "Sleeps / Tires / Forgets" on slide 4.
-   Only the ExtraBold (800) weight loads. Not preloaded (slide 4 is never the first thing
-   on screen); text shows at once and swaps in. */
-const wide = Unbounded({ weight: "800", subsets: ["latin"], display: "swap", preload: false });
 
 /* Cyan highlight, exactly like slide 1's "Cash" / "Sleep" (alt = the second colour order). */
 function Hi({ children, alt }: { children: ReactNode; alt?: boolean }) {
   return (
     <span className={`bg-gradient-to-r ${alt ? "from-[#9BE9FF] via-[#01C4FA] to-[#9BE9FF]" : "from-[#01C4FA] via-[#9BE9FF] to-[#01C4FA]"} bg-[size:200%] bg-clip-text text-transparent [box-decoration-break:clone] motion-safe:animate-gradient-shift`}>
-      {children}
-    </span>
-  );
-}
-
-/* Highlight + Unbounded ExtraBold (slide 4). Unbounded is very wide, so it is set a little
-   smaller to sit at the same height as the other words and still fit on phones. */
-function HiWide({ children }: { children: ReactNode }) {
-  return (
-    <span className={`${wide.className} inline-block bg-gradient-to-r from-[#9BE9FF] via-[#01C4FA] to-[#9BE9FF] bg-[size:200%] bg-clip-text text-[0.8em] font-extrabold leading-[1.1] tracking-[-0.01em] text-transparent motion-safe:animate-gradient-shift`}>
       {children}
     </span>
   );
@@ -215,8 +199,6 @@ interface SlideDef {
   key: string;
   label: string;
   headline: ReactNode;
-  /** Optional headline size for one slide (replaces the shared size scale). */
-  headlineSize?: string;
   sub: string;
   buttons: Btn[];
   extra?: ReactNode;
@@ -299,16 +281,9 @@ export default function HeroSlider({ onSignUp }: { onSignUp: () => void }) {
       label: "AI sales rep",
       headline: (
         <>
-          AI That Speaks <Hi>Pidgin</Hi> and <span className="whitespace-nowrap"><Hi alt>English</Hi>.</span>{" "}
-          {/* Each "Never ___." on its own line, with a little space above the group. */}
-          <span className="mt-2 block sm:mt-3">
-            <span className="block whitespace-nowrap">Never <HiWide>Sleeps</HiWide>.</span>
-            <span className="block whitespace-nowrap">Never <HiWide>Tires</HiWide>.</span>
-            <span className="block whitespace-nowrap">Never <HiWide>Forgets</HiWide>.</span>
-          </span>
+          AI That Speaks <Hi>Pidgin</Hi> and <Hi alt>English</Hi>. Never <Hi>Sleeps</Hi>, Never <Hi alt>Tires</Hi>, Never <Hi>Forgets</Hi>.
         </>
       ),
-      headlineSize: "text-[clamp(23px,6.6vw,28px)] sm:text-[32px] lg:text-[36px] xl:text-[42px]",
       sub: "Bombin AI qualifies every lead, handles 'last price' and follows up until payment received, so your WhatsApp keeps selling day and night.",
       buttons: [
         { label: "Get started", kind: "primary", onClick: onSignUp, icon: true },
@@ -436,7 +411,7 @@ export default function HeroSlider({ onSignUp }: { onSignUp: () => void }) {
               <div className={`relative z-10 mx-auto flex h-full max-w-7xl flex-col px-5 pb-16 pt-9 sm:px-8 sm:pt-12 md:flex-row md:items-center md:gap-8 md:pb-14 md:pt-0 ${s.slide1 ? "lg:justify-end" : ""}`}>
                 <div className={`max-w-[580px] shrink-0 md:max-w-none ${s.slide1 ? "md:w-[54%] lg:w-[40%] xl:w-[42%]" : "md:w-[48%]"}`}>
                   <h2
-                    className={`${s.headlineSize ?? "text-[clamp(25px,7.5vw,30px)] sm:text-4xl lg:text-[40px] xl:text-5xl"} font-black leading-[1.12] tracking-tight text-white [overflow-wrap:normal] ${s.slide1 ? "" : "[text-wrap:balance]"} ${reduce ? "" : "transition-all delay-150 duration-700"} ${on ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
+                    className={`text-[clamp(25px,7.5vw,30px)] font-black leading-[1.12] tracking-tight text-white [overflow-wrap:normal] sm:text-4xl lg:text-[40px] xl:text-5xl ${s.slide1 ? "" : "[text-wrap:balance]"} ${reduce ? "" : "transition-all delay-150 duration-700"} ${on ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
                   >
                     {s.headline}
                   </h2>
