@@ -1,5 +1,6 @@
 import { isAuthRetryableFetchError, type User } from "@supabase/supabase-js";
 import { supabase, supabaseUrl } from "./supabaseClient";
+import { stopGoogleAutoSelect } from "./googleSignIn";
 
 /*
  * Shared helpers for email confirmation (Step 3).
@@ -72,6 +73,8 @@ export async function clearLocalLoginIfAny() {
  * the caller should then do a full page load so nothing stays in memory).
  */
 export async function logOut(): Promise<boolean> {
+  // Step 6A: Google must not pick the last account by itself next time.
+  stopGoogleAutoSelect();
   const clean = await clearLocalLogin();
   try {
     for (const key of ["bombin-onboarding", "bombin-pending-email", "bombin-link-kind"]) {
