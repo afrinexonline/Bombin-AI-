@@ -134,8 +134,8 @@ export default function SiteFooter({ tone = "dark" }: { tone?: "dark" | "auto" }
             NDPR &amp; GDPR Compliant Architecture
           </p>
           <div className="flex gap-4">
-            <a href="#" className={`${TOUCH} transition-colors hover:text-white/70 ${auto ? "light:hover:text-[#233067]" : ""}`}>Privacy Policy</a>
-            <a href="#" className={`${TOUCH} transition-colors hover:text-white/70 ${auto ? "light:hover:text-[#233067]" : ""}`}>Terms of Service</a>
+            <Link href="/privacy" style={{ touchAction: "manipulation" }} className={`${TOUCH} transition-colors hover:text-white/70 ${auto ? "light:hover:text-[#233067]" : ""}`}>Privacy Policy</Link>
+            <Link href="/terms" style={{ touchAction: "manipulation" }} className={`${TOUCH} transition-colors hover:text-white/70 ${auto ? "light:hover:text-[#233067]" : ""}`}>Terms of Service</Link>
           </div>
         </div>
       </div>

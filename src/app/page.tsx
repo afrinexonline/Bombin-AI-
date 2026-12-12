@@ -985,6 +985,13 @@ export default function LandingPage() {
                 </span>
               </button>
             </form>
+            {/* Step 6B: consent line (links open in a new tab so the form isn't lost) */}
+            <p className="mt-4 text-center text-xs leading-relaxed text-white/55">
+              By signing up, you agree to our{" "}
+              <a href="/terms" target="_blank" rel="noopener noreferrer" style={{ touchAction: "manipulation" }} className="pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer font-semibold text-[#01C4FA] hover:underline">Terms of Service</a>{" "}
+              and{" "}
+              <a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ touchAction: "manipulation" }} className="pointer-events-auto relative z-30 touch-action-manipulation cursor-pointer font-semibold text-[#01C4FA] hover:underline">Privacy Policy</a>.
+            </p>
             <p className="text-xs text-center text-white/30 mt-6">
               Already have an account?{" "}
               <button
